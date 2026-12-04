@@ -1468,7 +1468,7 @@ fun HomeScreen(
                     // Row 2: Section title — large editorial for iOS-inspired, sleek branded bar for Classic, slim for Compact
                     if (currentTab != 3) {
                         val titleText = when (currentTab) {
-                            0 -> if (homeAppearance.layoutPreset == HomeLayoutPreset.CLASSIC) "Wupp" else stringResource(R.string.nav_chats)
+                            0 -> if (homeAppearance.layoutPreset == HomeLayoutPreset.CLASSIC) "GlassX" else stringResource(R.string.nav_chats)
                             4 -> stringResource(R.string.nav_groups)
                             1 -> stringResource(R.string.nav_updates)
                             6 -> stringResource(R.string.nav_channels)
@@ -8061,7 +8061,7 @@ private fun ToolsVaultTab(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Wupp · v${BuildConfig.VERSION_NAME}",
+                        text = "GlassX · v${BuildConfig.VERSION_NAME}",
                         color = colors.textSecondary.copy(alpha = 0.6f),
                         fontSize = WuppTextSize.BodySmall,
                         fontWeight = FontWeight.Medium
@@ -8882,7 +8882,7 @@ private fun LinkCompanionDialog(
             ) {
                 Image(
                     painter = painterResource(R.drawable.wupp_logo),
-                    contentDescription = "Wupp",
+                    contentDescription = "GlassX",
                     modifier = Modifier.size(28.dp)
                 )
                 Text(stringResource(R.string.ui_home_link_companion_device), color = colors.textPrimary, fontWeight = FontWeight.Bold)

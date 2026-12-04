@@ -495,7 +495,7 @@ object VoiceNotePlaybackManager {
             if (!pm.isWakeLockLevelSupported(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK)) return
             val lock = proximityWakeLock ?: pm.newWakeLock(
                 PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK,
-                "Wupp:VoiceNoteProximityLock"
+                "GlassX:VoiceNoteProximityLock"
             ).apply {
                 setReferenceCounted(false)
                 proximityWakeLock = this

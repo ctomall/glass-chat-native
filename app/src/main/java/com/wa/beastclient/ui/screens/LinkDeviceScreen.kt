@@ -177,7 +177,7 @@ fun LinkDeviceScreen(
 
             Image(
                 painter = painterResource(R.drawable.wupp_logo),
-                contentDescription = "Wupp",
+                contentDescription = "GlassX",
                 modifier = Modifier
                     .size(56.dp)
                     .clip(RoundedCornerShape(WuppRadius.Large))

@@ -16,8 +16,8 @@
                 android:endX="54"
                 android:endY="90"
                 android:tileMode="clamp"
-                android:startColor="#0C7E6D"
-                android:endColor="#19BD90" />
+                android:startColor="#7C5CFF"
+                android:endColor="#C86BFF" />
         </aapt:attr>
     </path>
 </vector>

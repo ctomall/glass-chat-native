@@ -135,7 +135,7 @@ fun GitHubFeedbackDialog(
         buildString {
             appendLine("---")
             appendLine("**Environment**")
-            appendLine("- App: Wupp v${BuildConfig.VERSION_NAME} (code ${BuildConfig.VERSION_CODE})")
+            appendLine("- App: GlassX v${BuildConfig.VERSION_NAME} (code ${BuildConfig.VERSION_CODE})")
             appendLine("- Repo: `${BuildConfig.GITHUB_REPO}`")
             appendLine("- Android: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
             append("- Device: ${Build.MANUFACTURER} ${Build.MODEL}")
@@ -388,7 +388,7 @@ fun AppUpdateDialog(
             !t.equals(release.versionName, ignoreCase = true) &&
             !t.equals("v${release.versionName}", ignoreCase = true)
     }
-    val apkDisplayName = release.apkFileName?.takeIf { it.isNotBlank() } ?: "Wupp-${release.versionName}.apk"
+    val apkDisplayName = release.apkFileName?.takeIf { it.isNotBlank() } ?: "GlassX-${release.versionName}.apk"
     val apkMetaSubtitle = buildString {
         append(context.packageName)
         if (apkSizeLabel.isNotBlank()) {
@@ -425,7 +425,7 @@ fun AppUpdateDialog(
             ) {
                 Image(
                     painter = painterResource(R.drawable.wupp_logo),
-                    contentDescription = "Wupp",
+                    contentDescription = "GlassX",
                     modifier = Modifier
                         .size(34.dp)
                         .clip(RoundedCornerShape(WuppRadius.Medium))

@@ -321,7 +321,7 @@ fun ProfilePhotoLightbox(
                     @OptIn(ExperimentalMaterial3ExpressiveApi::class)
                     LoadingIndicator(
                         modifier = Modifier.size(16.dp),
-                        color = Color(0xFF2BC46D)
+                        color = Color(0xFF7C5CFF)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(

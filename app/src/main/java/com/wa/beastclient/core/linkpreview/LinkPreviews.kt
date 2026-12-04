@@ -73,7 +73,7 @@ object LinkPreviewStore {
  */
 object LinkPreviewFetcher {
     private const val TIMEOUT_MS = 6_000
-    private const val TAG = "WuppLinkPreview"
+    private const val TAG = "GlassXLinkPreview"
     // Some pages (YouTube, news sites) put megabytes of inline script before their
     // preview tags, so allow a large page but stop reading as soon as </head> arrives.
     private const val MAX_HTML_BYTES = 3 * 1024 * 1024

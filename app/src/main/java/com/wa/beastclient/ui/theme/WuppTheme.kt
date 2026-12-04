@@ -122,7 +122,7 @@ enum class WuppAccentColor(
     val brightArgb: Long
 ) {
     DEFAULT("default", R.string.wupp_accent_color_default_label, 0L, 0L),
-    EMERALD("emerald", R.string.theme_picker_emerald, 0xFF0FA58AL, 0xFF2BC46DL),
+    EMERALD("emerald", R.string.theme_picker_emerald, 0xFF0FA58AL, 0xFF7C5CFFL),
     OCEAN("ocean", R.string.wupp_accent_color_ocean_label, 0xFF2563EBL, 0xFF3B82F6L),
     VIOLET("violet", R.string.wupp_accent_color_violet_label, 0xFF7C3AEDL, 0xFFA855F7L),
     ROSE("rose", R.string.wupp_accent_color_rose_label, 0xFFE11D48L, 0xFFF43F5EL),
@@ -266,7 +266,7 @@ val WaAmoledColors = WaColors(
     outgoingBubble = Color(0xFF194A36),
     incomingBubble = Color(0xFF1E2226),
     accentGreen = Color(0xFF00C49A),
-    brightGreen = Color(0xFF2BC46D),
+    brightGreen = Color(0xFF7C5CFF),
     blueTick = Color(0xFF4FB3E8),
     textPrimary = Color(0xFFF5F7FA),
     textSecondary = Color(0xFF9AA3AB),

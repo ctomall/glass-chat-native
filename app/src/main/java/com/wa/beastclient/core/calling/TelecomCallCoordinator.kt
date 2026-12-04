@@ -108,7 +108,7 @@ class TelecomCallCoordinator(
         latestCurrentEndpoint = null
 
         val callAttributes = CallAttributesCompat(
-            displayName = displayName.ifBlank { "Wupp Call" },
+            displayName = displayName.ifBlank { "GlassX Call" },
             address = Uri.parse(buildTelecomAddressString(phoneDigits, peerJid)),
             direction = if (direction == CallDirection.OUTGOING) {
                 CallAttributesCompat.DIRECTION_OUTGOING

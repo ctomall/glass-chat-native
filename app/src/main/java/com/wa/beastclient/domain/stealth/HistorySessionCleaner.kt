@@ -8,7 +8,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 /**
- * "Clear history when I close Wupp" (#272).
+ * "Clear history when I close GlassX" (#272).
  *
  * Wupp notes the time its screen was last closed. The next time it is opened fresh (after you
  * backed out, swiped it away, or the phone restarted), everything Message History logged up to

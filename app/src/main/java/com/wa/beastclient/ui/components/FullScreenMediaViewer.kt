@@ -354,7 +354,7 @@ fun FullScreenMediaViewer(
                                 if (current.isViewOnce) {
                                     Text(
                                         text = stringResource(R.string.ui_full_screen_media_viewer_view_once),
-                                        color = Color(0xFF2BC46D),
+                                        color = Color(0xFF7C5CFF),
                                         fontSize = WuppTextSize.Caption,
                                         fontWeight = FontWeight.SemiBold,
                                         maxLines = 1,
@@ -804,8 +804,8 @@ private fun VideoLightboxStage(
                 ProgressSlider(
                     player = player,
                     colors = SliderDefaults.colors(
-                        thumbColor = Color(0xFF2BC46D),
-                        activeTrackColor = Color(0xFF2BC46D),
+                        thumbColor = Color(0xFF7C5CFF),
+                        activeTrackColor = Color(0xFF7C5CFF),
                         inactiveTrackColor = Color.White.copy(alpha = 0.3f)
                     )
                 )
@@ -886,7 +886,7 @@ private fun AudioLightboxStage(
                 Icon(
                     imageVector = Icons.Rounded.GraphicEq,
                     contentDescription = appString(R.string.full_screen_media_viewer_voice_message),
-                    tint = Color(0xFF2BC46D),
+                    tint = Color(0xFF7C5CFF),
                     modifier = Modifier.size(56.dp)
                 )
             }
@@ -900,7 +900,7 @@ private fun AudioLightboxStage(
                 modifier = Modifier
                     .size(64.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFF2BC46D))
+                    .background(Color(0xFF7C5CFF))
                     .clickable { playPauseState.onClick() },
                 contentAlignment = Alignment.Center
             ) {
@@ -919,8 +919,8 @@ private fun AudioLightboxStage(
                 ProgressSlider(
                     player = player,
                     colors = SliderDefaults.colors(
-                        thumbColor = Color(0xFF2BC46D),
-                        activeTrackColor = Color(0xFF2BC46D),
+                        thumbColor = Color(0xFF7C5CFF),
+                        activeTrackColor = Color(0xFF7C5CFF),
                         inactiveTrackColor = Color.White.copy(alpha = 0.3f)
                     )
                 )

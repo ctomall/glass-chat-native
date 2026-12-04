@@ -277,7 +277,7 @@ class CallAudioController(
             val pm = powerManager ?: return
             @Suppress("DEPRECATION")
             val created = if (pm.isWakeLockLevelSupported(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK)) {
-                pm.newWakeLock(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK, "Wupp:CallProximityLock")
+                pm.newWakeLock(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK, "GlassX:CallProximityLock")
             } else null
             proximityWakeLock = created
             created

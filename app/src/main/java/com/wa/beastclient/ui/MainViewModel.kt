@@ -2986,7 +2986,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val isGalleryMedia = resolvedMime.startsWith("image/") || resolvedMime.startsWith("video/")
             EagerMediaVault.exportToGallery(appContext, File(localPath), displayName, resolvedMime)
                 .onSuccess {
-                    val where = if (isGalleryMedia) appString(R.string.chat_gallery) else "Downloads/Wupp"
+                    val where = if (isGalleryMedia) appString(R.string.chat_gallery) else "Downloads/GlassX"
                     showToast(appString(R.string.main_view_model_saved_to, where, displayName))
                 }
                 .onFailure { showToast(appString(R.string.main_view_model_export_failed, it.message)) }

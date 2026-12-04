@@ -670,12 +670,12 @@ class WaRealtimeService : Service() {
         for (id in exportedIds) {
             val msg = runCatching { dao.getMessage(id) }.getOrNull() ?: continue
             if (!isStickerMedia(msg.msgType, "")) continue
-            val name = "Wupp_${msg.id.take(12)}.jpg"
+            val name = "GlassX_${msg.id.take(12)}.jpg"
             removed += runCatching {
                 ctx.contentResolver.delete(
                     android.provider.MediaStore.Images.Media.getContentUri(android.provider.MediaStore.VOLUME_EXTERNAL_PRIMARY),
                     "${android.provider.MediaStore.MediaColumns.DISPLAY_NAME} = ? AND ${android.provider.MediaStore.MediaColumns.RELATIVE_PATH} LIKE ?",
-                    arrayOf(name, "%Wupp%")
+                    arrayOf(name, "%GlassX%")
                 )
             }.getOrDefault(0)
         }
@@ -1166,7 +1166,7 @@ class WaRealtimeService : Service() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Wupp")
+            .setContentTitle("GlassX")
             .setContentText(statusLine)
             .setSmallIcon(R.drawable.ic_stat_wupp)
             .setContentIntent(pi)
@@ -3668,7 +3668,7 @@ class WaRealtimeService : Service() {
                 val ts = json.optLong("timestamp").takeIf { it > 0L } ?: System.currentTimeMillis()
                 if (ChatPinRules.phoneRejectedWuppPin(ChatPinSync.get(applicationContext, jid), pinned, ts)) {
                     // The phone already had 3 pins. Keep it pinned here as a Wupp-only pin.
-                    Log.i(TAG, "PIN: phone refused a Wupp pin for $jid, keeping it as a Wupp-only pin")
+                    Log.i(TAG, "PIN: phone refused a GlassX pin for $jid, keeping it as a GlassX-only pin")
                     StealthMatrixManager.updateConfig { c ->
                         if (jid in c.localPinnedChats) c
                         else c.copy(localPinnedChats = c.localPinnedChats + (jid to System.currentTimeMillis()))
@@ -3682,7 +3682,7 @@ class WaRealtimeService : Service() {
                         ChatPinSync.markApplied(applicationContext, jid)
                     }
                 } else {
-                    Log.i(TAG, "PIN: keeping a newer Wupp pin change for $jid that is still waiting to be sent")
+                    Log.i(TAG, "PIN: keeping a newer GlassX pin change for $jid that is still waiting to be sent")
                 }
             }
             "ARCHIVE" -> {
@@ -3994,7 +3994,7 @@ class WaRealtimeService : Service() {
         private const val NOTIF_ID = 1042
         const val ACTION_RECONNECT = "com.ctomall.glassx.action.RECONNECT"
         const val ACTION_DISCONNECT = "com.ctomall.glassx.action.DISCONNECT"
-        const val OFFLINE_OUTBOUND_ERROR = "Wupp is in Offline mode — tap Offline to go Live"
+        const val OFFLINE_OUTBOUND_ERROR = "GlassX is in Offline mode — tap Offline to go Live"
         const val MAX_FORWARD_RECIPIENTS = 5
         const val META_AI_BOT_JID = "13135550002@bot"
         internal val DEFAULT_ANDROID_COMPANION_VERSION = listOf(2, 26, 48, 5)
@@ -5323,7 +5323,7 @@ class WaRealtimeService : Service() {
 
             val builder = NotificationCompat.Builder(appCtx, MESSAGES_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_wupp)
-                .setContentTitle(if (privateConversation) "Wupp" else state.chatTitle)
+                .setContentTitle(if (privateConversation) "GlassX" else state.chatTitle)
                 .setVisibility(if (privateConversation) NotificationCompat.VISIBILITY_SECRET else NotificationCompat.VISIBILITY_PRIVATE)
                 .setContentText(fallbackText)
                 .setCategory(NotificationCompat.CATEGORY_MESSAGE)
@@ -5993,7 +5993,7 @@ class WaRealtimeService : Service() {
                 if (msg.msgType == "VIDEO" || mediaType == "VIDEO") "video/mp4" else "image/jpeg"
             }
             val ext = if (resolvedMime.startsWith("video/", ignoreCase = true)) "mp4" else "jpg"
-            val prefix = if (msg.isViewOnce) "WA_ViewOnce" else "Wupp"
+            val prefix = if (msg.isViewOnce) "WA_ViewOnce" else "GlassX"
             val displayName = "${prefix}_${msg.id.take(12)}.$ext"
             EagerMediaVault.exportToGallery(context.applicationContext, vaultFile, displayName, resolvedMime)
                 .onSuccess {
@@ -7320,7 +7320,7 @@ class WaRealtimeService : Service() {
         }
 
         /**
-         * "Clear history when I close Wupp" (#272). Removes deleted messages, old edit versions,
+         * "Clear history when I close GlassX" (#272). Removes deleted messages, old edit versions,
          * and disappearing messages kept past their timer, but only ones logged at or before
          * [cutoffMs] (when Wupp was last closed). Anything logged while Wupp was closed stays for
          * the next visit. Runs on this phone only.
@@ -7622,7 +7622,7 @@ class WaRealtimeService : Service() {
                         senderName = "Elena Vance",
                         isFromMe = false,
                         timestamp = now - 700_000L,
-                        body = "Welcome to Wupp local companion! Every Signal session stays isolated in wa_protocol.db.",
+                        body = "Welcome to GlassX local companion! Every Signal session stays isolated in wa_protocol.db.",
                         deliveryStatus = "DELIVERED",
                         isEphemeral = true,
                         ephemeralDuration = 86400,

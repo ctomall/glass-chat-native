@@ -167,7 +167,7 @@ enum class PhotoFilterPreset(@androidx.annotation.StringRes val labelRes: Int, v
 }
 
 val EDITOR_PALETTE_COLORS = listOf(
-    Color(0xFF2BC46D), // WhatsApp Green
+    Color(0xFF7C5CFF), // WhatsApp Green
     Color(0xFFFFCC00), // Yellow
     Color(0xFFFF9500), // Orange
     Color(0xFFFF3B30), // Red
@@ -500,12 +500,12 @@ fun PhotoEditorFilterBar(
                 modifier = Modifier
                     .clip(RoundedCornerShape(WuppRadius.Large))
                     .background(
-                        if (isSelected) Color(0xFF2BC46D).copy(alpha = 0.28f)
+                        if (isSelected) Color(0xFF7C5CFF).copy(alpha = 0.28f)
                         else Color.White.copy(alpha = 0.16f)
                     )
                     .border(
                         width = 1.2.dp,
-                        color = if (isSelected) Color(0xFF2BC46D) else Color.White.copy(alpha = 0.35f),
+                        color = if (isSelected) Color(0xFF7C5CFF) else Color.White.copy(alpha = 0.35f),
                         shape = RoundedCornerShape(WuppRadius.Large)
                     )
                     .clickable { onFilterSelected(filter) }
@@ -513,7 +513,7 @@ fun PhotoEditorFilterBar(
             ) {
                 Text(
                     text = filter.label,
-                    color = if (isSelected) Color(0xFF2BC46D) else Color.White,
+                    color = if (isSelected) Color(0xFF7C5CFF) else Color.White,
                     fontSize = WuppTextSize.BodySmall,
                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                 )
@@ -570,7 +570,7 @@ fun PhotoEditorTextInputDialog(
                         Icon(
                             Icons.Rounded.Check,
                             appString(R.string.common_done),
-                            tint = if (text.isNotBlank()) Color(0xFF2BC46D) else Color.Gray
+                            tint = if (text.isNotBlank()) Color(0xFF7C5CFF) else Color.Gray
                         )
                     }
                 }

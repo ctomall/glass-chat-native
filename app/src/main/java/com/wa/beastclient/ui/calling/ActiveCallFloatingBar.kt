@@ -84,7 +84,7 @@ fun ActiveCallFloatingBar(
                     modifier = Modifier
                         .size(9.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFF2BC46D))
+                        .background(Color(0xFF7C5CFF))
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(

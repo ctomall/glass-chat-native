@@ -487,7 +487,7 @@ fun ContactQrCodeSheet(
                         OutlinedButton(
                             onClick = {
                                 val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                                cm?.setPrimaryClip(ClipData.newPlainText("Wupp QR Link", myQrLink))
+                                cm?.setPrimaryClip(ClipData.newPlainText("GlassX QR Link", myQrLink))
                                 Toast.makeText(context, appString(R.string.contact_qr_code_copied_contact_link), Toast.LENGTH_SHORT).show()
                             },
                             shape = RoundedCornerShape(WuppRadius.Large),
@@ -501,7 +501,7 @@ fun ContactQrCodeSheet(
                             onClick = {
                                 val sendIntent = Intent(Intent.ACTION_SEND).apply {
                                     type = "text/plain"
-                                    putExtra(Intent.EXTRA_TEXT, "Message me on WhatsApp / Wupp: $myQrLink")
+                                    putExtra(Intent.EXTRA_TEXT, "Message me on WhatsApp / GlassX: $myQrLink")
                                 }
                                 runCatching {
                                     context.startActivity(Intent.createChooser(sendIntent, appString(R.string.contact_qr_code_share_contact_link)))

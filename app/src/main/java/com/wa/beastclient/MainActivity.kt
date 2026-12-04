@@ -511,7 +511,7 @@ open class MainActivity : FragmentActivity() {
                         ) {
                             Image(
                                 painter = painterResource(R.drawable.wupp_logo),
-                                contentDescription = "Wupp",
+                                contentDescription = "GlassX",
                                 modifier = Modifier
                                     .size(76.dp)
                                     .clip(RoundedCornerShape(WuppRadius.XXLarge))
