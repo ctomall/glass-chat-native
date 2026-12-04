@@ -1,0 +1,9 @@
+{
+    "versionCode":  3,
+    "versionName":  "0.1.0",
+    "size":  27728016,
+    "sha256":  "384ae0efa5ba0ba84b9885bbc65e980dc40a784e33b2330afd4768ee9739f353",
+    "apkUrl":  "https://github.com/ctomall/glass-chat-native/releases/download/v0.1.0/GlassX.apk",
+    "notes":  "GlassX v0.1.0 首个公开版本：Kotlin + Jetpack Compose 原生界面，独立包名 com.ctomall.glassx，可与 Glass Chat 同机共存；支持应用内 GitHub OTA 更新。",
+    "publishedAt":  "2026-12-04T15:01:37.5577306+08:00"
+}
