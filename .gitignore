@@ -1,0 +1,26 @@
+# Gradle
+.gradle/
+build/
+app/build/
+local.properties
+.kotlin/
+
+# Kotlin DSL / IDE
+*.iml
+.idea/
+.vscode/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# The Rust bridge is copied in from ../android/jniLibs at build time
+app/src/main/jniLibs/
+app/libs/
+dist/
+
+# Signing material: NEVER commit. Back these up somewhere safe instead.
+keystore/keystore.properties
+keystore/*.jks
+keystore/*.old
+*.keystore
+*.p12
