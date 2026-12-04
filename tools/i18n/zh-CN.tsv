@@ -613,6 +613,42 @@ git_hub_what_broke_and_what_did_you	e474ebe66f8e7074	什么出了问题，你原
 git_hub_what_changed_on	cd5afdbe26fb68e9	%1$s 的更新内容
 glass_chrome_community	bfd58ee3a270f3a9	社区
 glass_chrome_quick_action	9478546ea847e4f0	快捷操作
+glassx_ai_bad_response	db43a799394ac8f5	接口没有返回有效的聊天补全结果。
+glassx_ai_base	1dbd61f556fe3f92	接口地址
+glassx_ai_cue_ok	7a85f4764bbd6daf	好
+glassx_ai_cue_sorry	dd7b1d0288f0f511	抱歉
+glassx_ai_cue_thanks	6e3f5ad7c10972ae	谢谢
+glassx_ai_error	4c7a8d14589cd600	请求失败：%1$s
+glassx_ai_http_error	0ba46d59721dc364	接口返回 HTTP %1$d：%2$s
+glassx_ai_key	cf678cab87dc1f7d	密钥
+glassx_ai_local	5557826af034affb	本地规则结果（未配置接口）。
+glassx_ai_local_summary_head	a125abbde184cf6b	共 %1$d 条消息，%2$d 条来自对方。要点：
+glassx_ai_me	94563ec383e29aa3	我
+glassx_ai_mode_polish	10cf125ea8ab61be	润色草稿
+glassx_ai_mode_replies	dcce5e23bfe09636	回复建议
+glassx_ai_mode_summary	03bf678ac8e83c32	摘要
+glassx_ai_mode_translate	2be17aa181d8226b	中英互译
+glassx_ai_model	68c2cc7f0ceaa3e4	模型
+glassx_ai_needs_api	607b707138ee91f8	在下方配置 OpenAI 兼容接口后才有真正的 AI 结果。翻译和润色必须依赖它。
+glassx_ai_no_draft	3263b284d200fc71	先在输入框里写点内容，才能润色或翻译。
+glassx_ai_prompt_polish	8ca57ef4510d3dba	把用户的草稿改写得清晰、得体、自然，保持原语言和原意。只输出改写后的文字。
+glassx_ai_prompt_replies	ac0f1f62009f335c	替用户写出 3 条可以直接发送的简短回复，使用对方的语言，每条不超过 20 个字，每行一条，不要编号和引号。
+glassx_ai_prompt_reply_target	aa2096149f4142bf	需要回复的是最后这一句：%1$s
+glassx_ai_prompt_summary	473b649f4c455a0a	你是聊天记录摘要助手。用对话本身的语言给出 3 到 5 条要点，每条不超过 25 个字，不要寒暄。
+glassx_ai_prompt_translate	04c8d1068e515d4c	如果原文是中文就译成英文，否则译成简体中文。只输出译文。
+glassx_ai_reply_ok	b8d0fc4b8caaef49	好，到时候见！
+glassx_ai_reply_placeholder_1	2fb227b90adcbcd8	收到，谢谢！
+glassx_ai_reply_placeholder_2	ac3530abdb339da4	我稍后回复你。
+glassx_ai_reply_q	f8362a7899c61544	问得好，我确认一下再回复你。
+glassx_ai_reply_sorry	2c1b004cd59659b9	没事的。
+glassx_ai_reply_thanks	81e8361d8a20c94c	不客气！
+glassx_ai_save	efc007a393f66cdb	保存
+glassx_ai_settings	a0387ca3e438927f	接口设置
+glassx_ai_settings_hint	a9018bf1018ce976	OpenAI 兼容接口。只保存在本机，除了你填的接口不会发往别处。
+glassx_ai_title	d11eb7ba10f441e0	AI 助手
+glassx_ai_too_short	f001ba64d412fc6b	目前只有 %1$d 条消息，直接看一遍更快。
+glassx_ai_use_hint	486a77c70250dcda	点一下结果即可放进输入框。在你按下发送之前，什么都不会发出去。
+glassx_ai_working	13b7bfcac438e273	生成中…
 hide_read_receipts_still_see_others	2b0eabb42d8b8570	只要你的 WhatsApp 隐私设置里「已读回执」是开着的，别人读了你的消息时你仍然能看到蓝勾。GlassX 只是停止发送你的回执。
 history_clear_on_close_desc	14536a9348f98c1b	已删除和已编辑的消息，以及被保留的限时消息，会一直显示到你关闭并重新打开 GlassX 为止，之后被清空。
 history_clear_on_close_title	d2bc92171fc60600	关闭 GlassX 时清空历史

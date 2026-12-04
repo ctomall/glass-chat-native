@@ -345,6 +345,8 @@ import com.wa.beastclient.ui.components.deleteBeforeSelection
 import com.wa.beastclient.ui.components.expressivePressScale
 import com.wa.beastclient.ui.components.resolveMentionsInText
 import com.wa.beastclient.domain.scheduling.ScheduledMessage
+import com.wa.beastclient.ui.components.GlassxAi
+import com.wa.beastclient.ui.components.GlassxAiSheet
 import com.wa.beastclient.ui.components.ScheduleMessageDialog
 import com.wa.beastclient.ui.components.ScheduledMessagesSheet
 import com.wa.beastclient.ui.components.formatMessageClock
@@ -1312,6 +1314,7 @@ fun ChatScreen(
     var callInfoDialogTarget by remember { mutableStateOf<MessageEntity?>(null) }
     var showScheduleDialog by remember { mutableStateOf(false) }
     var showScheduledSheet by remember { mutableStateOf(false) }
+    var showAiSheet by remember { mutableStateOf(false) } // GlassX AI assistant
     var editingScheduledMessage by remember { mutableStateOf<ScheduledMessage?>(null) }
     // Multi-selection: keyed by message id so toggling is O(1).
     var selectedMessages by remember(chatJid) { mutableStateOf<Map<String, MessageEntity>>(emptyMap()) }
@@ -4637,6 +4640,10 @@ fun ChatScreen(
                                 showAttachTray = false
                                 showCreatePollDialog = true
                             },
+                            ComposerAttachItem(WuppGlyphs.Bulb, appString(R.string.glassx_ai_title)) {
+                                showAttachTray = false
+                                showAiSheet = true
+                            },
                             ComposerAttachItem(WuppGlyphs.AttachAudio, appString(R.string.ui_contact_info_audio)) {
                                 showAttachTray = false
                                 AppLockManager.suspendNextBackgroundLock()
@@ -4970,6 +4977,28 @@ fun ChatScreen(
                 showScheduleDialog = false
                 editingScheduledMessage = null
             }
+        )
+    }
+
+    if (showAiSheet) {
+        // GlassX AI assistant: reads the loaded transcript and the draft, only ever hands text back.
+        val transcript = remember(draftValue.text) {
+            pagedItems.itemSnapshotList.items.asSequence()
+                .filter { !it.isDeletedBySender && it.body.isNotBlank() }
+                .map { GlassxAi.Line(it.isFromMe, it.senderName, it.body) }
+                .toList()
+                .asReversed()
+        }
+        GlassxAiSheet(
+            chatTitle = chat?.name?.takeIf { it.isNotBlank() } ?: chatJid.substringBefore("@"),
+            lines = transcript.takeLast(80),
+            draft = draftValue.text,
+            colors = colors,
+            onDismiss = { showAiSheet = false },
+            onUseDraft = { text ->
+                draftValue = TextFieldValue(text, TextRange(text.length))
+                showAiSheet = false
+            },
         )
     }
 
