@@ -7340,6 +7340,7 @@ private fun ToolsVaultTab(
                             LocaleHelper.LANG_FR -> stringResource(R.string.language_french)
                             LocaleHelper.LANG_IT -> stringResource(R.string.language_italian)
                             LocaleHelper.LANG_AR -> stringResource(R.string.language_arabic)
+                            LocaleHelper.LANG_ZH -> stringResource(R.string.language_chinese)
                             else -> stringResource(R.string.language_system)
                         }
                         val reactionPreview = stealth.quickReactionEmojis

@@ -1,0 +1,9 @@
+{
+  "invite_link_followers": {"one": "%1$s 位关注者", "other": "%1$s 位关注者"},
+  "invite_link_members": {"one": "%1$s 位成员", "other": "%1$s 位成员"},
+  "announcement_replies_count": {"one": "%1$d 条回复", "other": "%1$d 条回复"},
+  "camera_selected_count": {"one": "已选 %1$d 项", "other": "已选 %1$d 项"},
+  "chat_lists_selected_count": {"one": "已选 %1$d 个聊天", "other": "已选 %1$d 个聊天"},
+  "poll_voters_count": {"one": "%1$d 人已投票", "other": "%1$d 人已投票"},
+  "poll_votes_count": {"one": "%1$d 票", "other": "%1$d 票"}
+}
