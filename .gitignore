@@ -39,3 +39,11 @@ app/src/main/jniLibs/
 
 # JVM crash logs
 hs_err_pid*.log
+
+# GlassX local signing material and build outputs (never commit)
+keystore/keystore.properties
+keystore/*.old
+dist/
+.workbuddy/
+app/src/main/jniLibs/
+rustbridge/target/

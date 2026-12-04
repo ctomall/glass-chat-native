@@ -3992,8 +3992,8 @@ class WaRealtimeService : Service() {
         const val CHANNEL_ID = "wa_realtime_channel"
         const val MESSAGES_CHANNEL_ID = "wa_messages_channel"
         private const val NOTIF_ID = 1042
-        const val ACTION_RECONNECT = "com.wupp.app.action.RECONNECT"
-        const val ACTION_DISCONNECT = "com.wupp.app.action.DISCONNECT"
+        const val ACTION_RECONNECT = "com.ctomall.glassx.action.RECONNECT"
+        const val ACTION_DISCONNECT = "com.ctomall.glassx.action.DISCONNECT"
         const val OFFLINE_OUTBOUND_ERROR = "Wupp is in Offline mode — tap Offline to go Live"
         const val MAX_FORWARD_RECIPIENTS = 5
         const val META_AI_BOT_JID = "13135550002@bot"

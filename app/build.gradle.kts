@@ -59,7 +59,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.wupp.app"
+        applicationId = "com.ctomall.glassx"
         minSdk = 26
         // Play Protect warns about apps whose target is more than two Android versions behind
         // the phone ("built for an older version of Android"). Keep this within two of the latest.
@@ -168,7 +168,7 @@ androidComponents {
             val abiLabel = abiFilter ?: "universal"
             (output as? com.android.build.api.variant.impl.VariantOutputImpl)
                 ?.outputFileName
-                ?.set("Wupp-${wuppVersionName}-${abiLabel}${suffix}.apk")
+                ?.set("GlassX-${wuppVersionName}-${abiLabel}${suffix}.apk")
         }
     }
 }
