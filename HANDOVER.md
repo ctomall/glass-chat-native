@@ -11,11 +11,11 @@
 | 安装包 | `dist/GlassX-arm64.apk` (15.3 MB, 手机用) |
 | 备用包 | `dist/GlassX-universal.apk` (23.1 MB, 含 x86_64) |
 | 版本 | `0.2.14` / versionCode `201132` |
-| arm64 sha256 | `AA10EFC1FAF48AAF38549C9D598DF1BCC4B4E4D591CA580A7484D178D1DE81FF` |
-| universal sha256 | `0126070B1FDEC9BFF5A4174471742521222F59426937B44371DE9523544812DF` |
+| arm64 sha256 | `10590D686C8C4F63AE433C393F4CCFE68AE3C8DAA9EFCB6CD02F652192AAFF4C` |
+| universal sha256 | `172AC95A67B38A9FEAFF8F69D0BB8CF5B60E09371C75A112CBB408E3D00BD6C6` |
 | 签名证书 SHA-256 | `0CD2DA4346C970DF89045FE670366BDE2CEC683F32EF1D3B6D43843BD6719A02` |
 | 在线版本 | https://github.com/ctomall/glass-chat-native/releases/tag/v0.2.14 |
-| 生成时间 | 2026-12-05 21:55 |
+| 生成时间 | 2026-12-05 22:21 |
 
 <!-- install-info:end -->
 ## 一键命令
@@ -101,3 +101,8 @@
 | 未验证 | 真机扫码后的会话列表、发送、媒体、设置 |
 
 待决策项见 `DECISIONS.md`（远端历史、universal-only、PackageInstaller、自动重试、主题色联动、升级路径冒烟）。
+## 发布流程的一条硬规则（2026-12-05）
+
+只有本机 `-Publish` 能产出可安装的 Release：CI runner 没有 GlassX 签名密钥，`release.yml` 已改为仅手动触发。发布脚本在上传后会下载资产、比对 sha256 **并比对 APK 签名证书**，两者任一不符即失败。
+
+远端 main 的历史对齐在 2026-12-05 完成，原 main 备份在分支 `legacy-0.1.0`。
