@@ -11,6 +11,9 @@
 
 # 顺带发布到 GitHub Release（应用内 OTA 使用）
 .\tools\build-glassx.ps1 -VersionName 0.2.2 -VersionCode 20101 -Publish -Notes "更新说明"
+
+# 构建后立刻在模拟器上冒烟（装包 + 等二维码 + UI 断言）
+.\tools\build-glassx.ps1 -SkipRust -Smoke
 ```
 
 产物：`dist/GlassX-arm64.apk`（手机）、`dist/GlassX-universal.apk`（模拟器）。`dist/` 不入库。
