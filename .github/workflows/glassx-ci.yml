@@ -43,7 +43,7 @@ jobs:
           packages: platform-tools
 
       - name: Install SDK pieces
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" > /dev/null
+        run: sdkmanager "platforms;android-37.2" "build-tools;36.0.0" > /dev/null
 
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -76,7 +76,7 @@ jobs:
           packages: platform-tools
 
       - name: Install SDK and NDK
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.0.12077973" > /dev/null
+        run: sdkmanager "platforms;android-37.2" "build-tools;36.0.0" "ndk;27.0.12077973" > /dev/null
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
