@@ -9,11 +9,11 @@
 | 项 | 值 |
 |---|---|
 | 安装包 | `dist/GlassX-universal.apk` (23.1 MB, 含 x86_64) |
-| 版本 | `0.2.18` / versionCode `201172` |
-| universal sha256 | `55518716E9065A4CA6BCB2068D463E14240CE1DBA5421E4195410F1605D342BB` |
+| 版本 | `0.2.19` / versionCode `201182` |
+| universal sha256 | `37AD442754424BEC68685F5192791A6CEB19531E58B1C6117F2197176D051154` |
 | 签名证书 SHA-256 | `` |
-| 在线版本 | https://github.com/ctomall/glass-chat-native/releases/tag/v0.2.18 |
-| 生成时间 | 2026-12-06 02:19 |
+| 在线版本 | https://github.com/ctomall/glass-chat-native/releases/tag/v0.2.19 |
+| 生成时间 | 2026-12-06 02:29 |
 
 <!-- install-info:end -->
 ## 一键命令
