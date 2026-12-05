@@ -62,10 +62,20 @@ class LinkDeviceScreenUiTest {
     }
 
     @Test
+    fun slowConnectHintStaysHiddenBeforeTheThreshold() {
+        render()
+
+        compose.mainClock.advanceTimeBy((LINK_SLOW_CONNECT_SECONDS - 5) * 1_000L)
+        compose.waitForIdle()
+
+        compose.onNodeWithText(text(R.string.link_device_connection_hint)).assertDoesNotExist()
+    }
+
+    @Test
     fun slowConnectHintAppearsWhileWaitingForQr() {
         render()
 
-        compose.mainClock.advanceTimeBy(16_000)
+        compose.mainClock.advanceTimeBy((LINK_SLOW_CONNECT_SECONDS + 1) * 1_000L)
         compose.waitForIdle()
 
         compose.onNodeWithText(text(R.string.link_device_connection_hint)).assertExists()

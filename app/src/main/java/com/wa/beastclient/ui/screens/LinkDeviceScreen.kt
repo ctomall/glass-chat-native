@@ -88,7 +88,14 @@ import com.wa.beastclient.ui.theme.LocalWaMonoFamily
 import com.wa.beastclient.ui.theme.WuppTextSize
 import com.wa.beastclient.ui.theme.WuppRadius
 
+/**
+ * How long the link screen waits before telling the user that connecting is
+ * taking longer than usual. Shared with the UI test so both use one value.
+ */
+const val LINK_SLOW_CONNECT_SECONDS = 15
+
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
+
 @Composable
 fun LinkDeviceScreen(
     bridgeStatus: BridgeStatus,
@@ -449,7 +456,7 @@ fun LinkDeviceScreen(
                                         fontSize = WuppTextSize.BodySmall,
                                         fontWeight = FontWeight.Medium
                                     )
-                                    if (qrBitmap == null && qrWaitSeconds >= 15) {
+                                    if (qrBitmap == null && qrWaitSeconds >= LINK_SLOW_CONNECT_SECONDS) {
                                         Text(
                                             text = appString(R.string.link_device_connection_hint),
                                             color = Color(0xFF7A6A6A),

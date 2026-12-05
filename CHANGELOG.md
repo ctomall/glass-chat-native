@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.13] - 2026-12-05
+
+### Build
+- The link screen waits a named number of seconds before telling you that connecting is slow; the UI test now checks both sides of that threshold.
 ## [0.2.12] - 2026-12-05
 
 ### Build
