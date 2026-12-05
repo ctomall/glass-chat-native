@@ -68,6 +68,7 @@ adb shell iptables -t nat -A OUTPUT -p tcp --dport 5222 -j DNAT --to-destination
 | Web 档案出码 | 日志 `Handshake complete (XX)` + `[DIAG] QR_ISSUED timeoutSecs=59` |
 | OTA 发布 | Release `v0.2.2` 两资产，sha256 与本地一致 |
 | 应用内更新 | 0.2.1 上弹出 `0.2.2 的更新内容` 与安装按钮 |
+| OTA 闭环 | 0.2.0 → 提示 → 下载 15.3 MB → 系统安装器 → `versionName=0.2.2` |
 | 伴侣模式开关 | 写入配置后日志 `INIT mode=NATIVE_MOBILE_COMPANION_XX`、界面出现"阅后即焚模式" |
 
 ## 未验证
