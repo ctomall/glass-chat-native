@@ -4,13 +4,13 @@
 
 ```powershell
 # 完整（Rust 桥 + APK + dist 归档）
-.\tools\build-glassx.ps1 -VersionName 0.2.2 -VersionCode 20101
+.\tools\build-glassx.ps1 -VersionName <版本> -VersionCode <代码>
 
 # 只改界面（跳过 Rust）
 .\tools\build-glassx.ps1 -SkipRust
 
 # 顺带发布到 GitHub Release（应用内 OTA 使用）
-.\tools\build-glassx.ps1 -VersionName 0.2.2 -VersionCode 20101 -Publish -Notes "更新说明"
+.\tools\build-glassx.ps1 -VersionName <版本> -VersionCode <代码> -Publish -Notes "更新说明"
 
 # 构建后立刻在模拟器上冒烟（装包 + 等二维码 + UI 断言）
 .\tools\build-glassx.ps1 -SkipRust -Smoke

@@ -10,25 +10,25 @@
 |---|---|
 | 安装包 | `dist/GlassX-arm64.apk` (15.3 MB, 手机用) |
 | 备用包 | `dist/GlassX-universal.apk` (23.1 MB, 含 x86_64) |
-| 版本 | `0.2.10` / versionCode `201092` |
-| arm64 sha256 | `618387D65F5F19AD62170423F8838D0D21FB3606DE91BE3193A04EFC3C9756F3` |
-| universal sha256 | `2877EB0DD4F2A2598811817115751634C21DB67209D7D1D627548CB5720176AF` |
+| 版本 | `0.2.11` / versionCode `201102` |
+| arm64 sha256 | `EAA1887403D49BA86E6A3B4B33DDA83D34D00BF0EBA8A8A991513EEF474409A0` |
+| universal sha256 | `12C16E3C5AFACA50EEB9386CFEF9952E91D3CE5A734864150BCCF38697049642` |
 | 签名证书 SHA-256 | `0CD2DA4346C970DF89045FE670366BDE2CEC683F32EF1D3B6D43843BD6719A02` |
-| 在线版本 | https://github.com/ctomall/glass-chat-native/releases/tag/v0.2.10 |
-| 生成时间 | 2026-12-05 20:00 |
+| 在线版本 | https://github.com/ctomall/glass-chat-native/releases/tag/v0.2.11 |
+| 生成时间 | 2026-12-05 20:09 |
 
 <!-- install-info:end -->
 ## 一键命令
 
 ```powershell
 # 构建（Rust 桥双 ABI + Gradle + dist）
-.\tools\build-glassx.ps1 -VersionName 0.2.6 -VersionCode 20105
+.\tools\build-glassx.ps1 -VersionName <版本> -VersionCode <代码>
 
 # 构建后立刻在模拟器冒烟（装包 + 等二维码 + UI 断言）
 .\tools\build-glassx.ps1 -SkipRust -Smoke
 
 # 构建并发布到 GitHub Release（应用内 OTA 数据源）
-.\tools\build-glassx.ps1 -VersionName 0.2.6 -VersionCode 20105 -Publish -Notes "更新说明"
+.\tools\build-glassx.ps1 -VersionName <版本> -VersionCode <代码> -Publish -Notes "更新说明"
 
 # 模拟器联网中继（幂等，约 5 秒）
 .\tools\emulator-relay.ps1            # 建立
