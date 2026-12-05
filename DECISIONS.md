@@ -55,3 +55,14 @@
 - 完整的 Rust + Gradle 构建只在 main 或手动触发时跑（冷缓存约 17 分钟，已加 `Swatinem/rust-cache`）
 - 仓库原有的 `CI`/`release.yml` 也已恢复运行；**`release.yml` 的 tag 触发已关闭**：runner 没有 GlassX 签名密钥，会用 `CN=Wupp` 的证书重新签包，导致应用内更新无法覆盖安装
 - 结论：**发布仍然只能在本机执行**（`build-glassx.ps1 -Publish`），并由脚本回验 sha256 与签名证书
+### 升级路径冒烟（2026-12-05 完成）
+
+`tools/smoke-upgrade.ps1`：在一次性 AVD 上装旧版（默认 v0.2.13）→ 等应用自己弹出更新 → 走系统安装器 → 校验版本号变化、签名证书仍是 GlassX、更新后能启动。
+
+实测：
+
+```
+PASS: 0.2.13 -> 0.2.14, signed by GlassX
+```
+
+这条流程正好覆盖了本轮发现的资产被替换事故：如果 Release 上的包被换成别人签的，脚本会在签名校验处失败。
