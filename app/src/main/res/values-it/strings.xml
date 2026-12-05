@@ -1008,6 +1008,7 @@
     <string name="link_device_2_tap_menu_or_settings_gt">2. Tocca Menu (o Impostazioni) &gt; Dispositivi collegati &gt; Collega un dispositivo.</string>
     <string name="link_device_1_open_whatsapp_on_your_primary">1. Apri WhatsApp sul telefono principale.</string>
     <string name="link_device_generating_qr_code">Generazione del codice QR…</string>
+    <string name="link_device_connection_hint">Ancora in connessione. Controlla la rete, poi tocca aggiorna.</string>
     <string name="link_device_finishing_link">Completamento del collegamento…</string>
     <string name="link_device_couldn_t_load_qr_code">Impossibile caricare il codice QR</string>
     <string name="link_device_couldn_t_finish_linking">Impossibile completare il collegamento</string>

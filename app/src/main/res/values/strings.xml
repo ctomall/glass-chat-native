@@ -1060,6 +1060,7 @@
     <string name="link_device_2_tap_menu_or_settings_gt">2. Tap Menu (or Settings) &gt; Linked devices &gt; Link a device.</string>
     <string name="link_device_1_open_whatsapp_on_your_primary">1. Open WhatsApp on your primary phone.</string>
     <string name="link_device_generating_qr_code">Generating QR code...</string>
+    <string name="link_device_connection_hint">Still connecting. Check your network, then tap refresh.</string>
     <string name="link_device_finishing_link">Finishing link...</string>
     <string name="link_device_couldn_t_load_qr_code">Couldn\'t load QR code</string>
     <string name="link_device_couldn_t_finish_linking">Couldn\'t finish linking</string>

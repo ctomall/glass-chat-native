@@ -983,6 +983,7 @@
     <string name="link_device_2_tap_menu_or_settings_gt">2. انقر على القائمة (أو الإعدادات) ← الأجهزة المرتبطة ← ربط جهاز.</string>
     <string name="link_device_1_open_whatsapp_on_your_primary">1. افتح واتساب على هاتفك الأساسي.</string>
     <string name="link_device_generating_qr_code">جارٍ إنشاء رمز QR...</string>
+    <string name="link_device_connection_hint">لا يزال الاتصال جارياً. تحقق من الشبكة ثم اضغط تحديث.</string>
     <string name="link_device_finishing_link">جارٍ إتمام الربط...</string>
     <string name="link_device_couldn_t_load_qr_code">تعذر تحميل رمز QR</string>
     <string name="link_device_couldn_t_finish_linking">تعذر إتمام الربط</string>

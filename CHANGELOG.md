@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.5] - 2026-12-05
+
+### Improvements
+- If the link screen is still trying to connect after 15 seconds, it now says so and tells you to check your network, instead of showing a silent spinner.
 ## [0.2.4] - 2026-12-05
 
 ### Improvements

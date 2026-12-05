@@ -114,6 +114,15 @@ fun LinkDeviceScreen(
     var phoneInput by rememberSaveable { mutableStateOf("") }
     var requestedCode by rememberSaveable { mutableStateOf<String?>(null) }
     var awaitingCode by remember { mutableStateOf(false) }
+    // Drives the "still connecting" hint so a blocked network is not a silent spinner.
+    var qrWaitSeconds by remember { mutableIntStateOf(0) }
+    LaunchedEffect(bridgeStatus.latestQrCode) {
+        qrWaitSeconds = 0
+        while (true) {
+            kotlinx.coroutines.delay(1000L)
+            qrWaitSeconds++
+        }
+    }
 
     val isAndroidMode = bridgeStatus.isAndroidCompanion
     LaunchedEffect(isAndroidMode) {
@@ -440,6 +449,14 @@ fun LinkDeviceScreen(
                                         fontSize = WuppTextSize.BodySmall,
                                         fontWeight = FontWeight.Medium
                                     )
+                                    if (qrBitmap == null && qrWaitSeconds >= 15) {
+                                        Text(
+                                            text = appString(R.string.link_device_connection_hint),
+                                            color = Color(0xFF7A6A6A),
+                                            fontSize = WuppTextSize.Caption,
+                                            textAlign = TextAlign.Center
+                                        )
+                                    }
                                 }
                             }
                         }

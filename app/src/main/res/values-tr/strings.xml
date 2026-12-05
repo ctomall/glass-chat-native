@@ -650,6 +650,7 @@
     <string name="link_device_2_tap_menu_or_settings_gt">2. Menü\'ye (veya Ayarlar\'a) &gt; Bağlı cihazlar &gt; Cihaz bağla\'ya dokunun.</string>
     <string name="link_device_1_open_whatsapp_on_your_primary">1. Ana telefonunuzda WhatsApp\'ı açın.</string>
     <string name="link_device_generating_qr_code">QR kod oluşturuluyor…</string>
+    <string name="link_device_connection_hint">Hâlâ bağlanıyor. Ağınızı kontrol edip yenileyin.</string>
     <string name="link_device_finishing_link">Bağlantı tamamlanıyor…</string>
     <string name="link_device_couldn_t_load_qr_code">QR kod yüklenemedi</string>
     <string name="link_device_couldn_t_finish_linking">Bağlantı tamamlanamadı</string>

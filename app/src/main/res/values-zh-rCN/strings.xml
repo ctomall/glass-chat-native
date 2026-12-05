@@ -985,6 +985,7 @@
     <string name="link_device_2_tap_menu_or_settings_gt">2. 点菜单（或设置）&gt; 已关联的设备 &gt; 关联设备。</string>
     <string name="link_device_1_open_whatsapp_on_your_primary">1. 在你的主手机上打开 WhatsApp。</string>
     <string name="link_device_generating_qr_code">正在生成二维码...</string>
+    <string name="link_device_connection_hint">仍在连接。请检查网络，然后点「刷新二维码」。</string>
     <string name="link_device_finishing_link">正在完成关联...</string>
     <string name="link_device_couldn_t_load_qr_code">无法加载二维码</string>
     <string name="link_device_couldn_t_finish_linking">无法完成关联</string>
