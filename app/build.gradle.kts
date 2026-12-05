@@ -163,7 +163,10 @@ androidComponents {
             val abiFilter = output.filters.find {
                 it.filterType == com.android.build.api.variant.FilterConfiguration.FilterType.ABI
             }?.identifier
-            val abiOffset = abiFilter?.let { abiCodes[it] } ?: 0
+            // Universal builds share the arm64 version code on purpose: phones that
+            // installed the universal APK must still be able to jump to the arm64
+            // split (and back) without hitting INSTALL_FAILED_VERSION_DOWNGRADE.
+            val abiOffset = abiFilter?.let { abiCodes[it] } ?: abiCodes.getValue("arm64-v8a")
             output.versionCode.set((wuppVersionCode * 10) + abiOffset)
             val abiLabel = abiFilter ?: "universal"
             (output as? com.android.build.api.variant.impl.VariantOutputImpl)

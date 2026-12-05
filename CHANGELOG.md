@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.6] - 2026-12-05
+
+### Fixes
+- The universal APK now uses the same version code as the arm64 build, so installing it over an arm64 install no longer fails silently.
 ## [0.2.5] - 2026-12-05
 
 ### Improvements
