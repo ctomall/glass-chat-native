@@ -1,0 +1,78 @@
+# GlassX 0.2.3 交接
+
+原生 Compose 客户端（`com.ctomall.glassx`），源码在本仓库 `glass-native/`，协议桥为同仓库 `glass-native/rustbridge`（`whatsbridge_rs`）。
+
+## 交付物
+
+| 项 | 值 |
+|---|---|
+| 安装包 | `dist/GlassX-arm64.apk`（15.3 MB，手机用） |
+| 备用包 | `dist/GlassX-universal.apk`（23.1 MB，含 x86_64） |
+| 版本 | `0.2.3` / versionCode `201022` |
+| arm64 sha256 | `0CA0D9C2DD306777E38E8E44A2433AED5FE012A072BE6C89DB048655F063A24B` |
+| 签名证书 | `CN=GlassX`，SHA-256 `0cd2da43…9a02`（与 0.2.0/0.2.2 相同，可覆盖安装） |
+| 在线版本 | https://github.com/ctomall/glass-chat-native/releases/tag/v0.2.3 |
+
+## 一键命令
+
+```powershell
+# 构建（Rust 桥双 ABI + Gradle + dist）
+.\tools\build-glassx.ps1 -VersionName 0.2.3 -VersionCode 20102
+
+# 构建后立刻在模拟器冒烟（装包 + 等二维码 + UI 断言）
+.\tools\build-glassx.ps1 -SkipRust -Smoke
+
+# 构建并发布到 GitHub Release（应用内 OTA 数据源）
+.\tools\build-glassx.ps1 -VersionName 0.2.3 -VersionCode 20102 -Publish -Notes "更新说明"
+
+# 模拟器联网中继（幂等，约 5 秒）
+.\tools\emulator-relay.ps1            # 建立
+.\tools\emulator-relay.ps1 -Status    # 查看
+.\tools\emulator-relay.ps1 -Cleanup   # 清理
+```
+
+## 已验证（含证据）
+
+| 项 | 证据 |
+|---|---|
+| Rust 桥双 ABI 编译 | `libwhatsbridge_rs.so` 15.7 MB（arm64）/ 18.1 MB（x86_64） |
+| Gradle 打包 | `BUILD SUCCESSFUL`，arm64 15.3 MB / universal 23.1 MB |
+| 单元测试 | 659 个用例全通过（修了一处品牌色断言） |
+| 版本流水线 | 安装后 `versionName=0.2.3`、`versionCode=201022` |
+| 关联页出码 | 日志 `Handshake complete (XX)` + `[DIAG] QR_ISSUED timeoutSecs=59` |
+| 关联页 UI | 冒烟断言页签、手机号面板、刷新按钮均存在（截图 `.qa/smoke-latest.png`） |
+| OTA 发布 | Release `v0.2.3` 两个资产，摘要与本地一致 |
+| 应用内更新闭环 | 0.2.0 → 提示 0.2.2 → 下载 15.3 MB → 系统安装器 → `versionName=0.2.2` |
+| 跨版本签名 | 0.2.0 与 0.2.3 证书指纹一致 |
+
+## 未验证（只能真机做）
+
+1. 扫码或手机号配对后进入会话列表
+2. 发送文字、回执由 `✓` 变 `✓✓`
+3. 图片/视频/语音收发
+4. 设置页隐私开关生效（隐藏已读等）
+5. 诊断日志面板在真机网络下的内容
+
+按 `ACCEPTANCE.md` 逐项跑即可，出现问题时对照其「出问题时的自检」表。
+
+## 已知问题
+
+- **切换协议档案会角色冲突**：手改 `android_companion_mode.json` 而不清库，会报 `persisted role mismatch`，清 `files/wa_rust.db*` 可恢复（详见 `NOTES.md`）
+- **更新检查静默失败**：GitHub 连不上时不给提示，不影响使用
+- **release 构建不含移动伴侣档案**：上游刻意关闭（部分账号会被拒 error 516），默认 Web 档案
+- **中继只支持 TLS**：移动伴侣走 Noise 直连 TCP，模拟器里无法通过 SNI 中继
+
+## 待决策
+
+1. 远端 `ctomall/glass-chat-native` 的 main 与本地是两条无共同祖先的历史；PR 无法创建。选项：A 强制覆盖 main / B 另建分支推快照 / C 只把远端当发布源
+2. 更新安装是否改用 PackageInstaller Session API（少一次确认页）
+3. 链接页是否加常驻诊断入口或超时兜底
+4. 品牌色是否收敛为单一常量
+5. 是否补 Compose UI 测试替代 uiautomator 断言
+6. 是否加 CI（GitHub Actions 构建 + 模拟器冒烟）
+
+## 仓库状态
+
+- 父仓库 `F:\ai-ctomall`：工具脚本与旧 Java 客户端
+- 原生仓库 `F:\ai-ctomall\glass-native`：分支 `glassx-build-fixes`，领先远端 main（远端只有 0.1.0 导出快照）
+- 构建产物 `dist/` 与截图 `.qa/` 不入库
