@@ -23,9 +23,9 @@
 
 现在走 `ACTION_VIEW` + FileProvider，会弹两次系统界面（授权页、确认页）。用 PackageInstaller Session API 只需一次确认，并能拿到安装结果回调。代价是要处理 `STATUS_PENDING_USER_ACTION` 与失败回滚。
 
-## 4. 连接失败自动重试
+## 4. 连接失败自动重试 —— 已完成（0.2.14）
 
-断网一段时间后提示用户「仍在连接」，需手动点刷新。可改成自动重试并显示「正在重试（2/3）」；阈值在代码里是 `LINK_SLOW_CONNECT_SECONDS`，这里不写具体秒数以免漂移。
+已实现：超过 `LINK_SLOW_CONNECT_SECONDS` 仍未出码时自动重连，最多 `LINK_MAX_AUTO_RETRIES` 次；重试期间提示保持可见。两个 Compose UI 用例覆盖（会重试、到上限停止）。已合并到 main（PR #12）。
 
 ## 5. 品牌色收敛为单一常量 —— 已完成（0.2.9）
 
