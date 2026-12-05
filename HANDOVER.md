@@ -10,12 +10,12 @@
 |---|---|
 | 安装包 | `dist/GlassX-arm64.apk` (15.3 MB, 手机用) |
 | 备用包 | `dist/GlassX-universal.apk` (23.1 MB, 含 x86_64) |
-| 版本 | `0.2.7` / versionCode `201062` |
-| arm64 sha256 | `7FF3B730E88F06950F89B4C6225CAC707F9F3BA6F40793C4A74375E220865AAA` |
-| universal sha256 | `FF578941F0C80757461DDA74D666C392C8FAA1AF21CA3193563D0857907AEB1A` |
+| 版本 | `0.2.8` / versionCode `201072` |
+| arm64 sha256 | `FD1D22F650C740300D9FEEBB287614D777F4993BAC35CD939D1D5D62AA5F20A2` |
+| universal sha256 | `E060ABFEFC17829F17179F5E2458988276981271EE3264778D27B3BC40F92A06` |
 | 签名证书 SHA-256 | `0CD2DA4346C970DF89045FE670366BDE2CEC683F32EF1D3B6D43843BD6719A02` |
-| 在线版本 | https://github.com/ctomall/glass-chat-native/releases/tag/v0.2.7 |
-| 生成时间 | 2026-12-05 18:15 |
+| 在线版本 | https://github.com/ctomall/glass-chat-native/releases/tag/v0.2.8 |
+| 生成时间 | 2026-12-05 18:21 |
 
 <!-- install-info:end -->
 ## 一键命令
@@ -52,6 +52,8 @@
 | 冒烟进程/崩溃断言 | `pid alive` + `no fatal exceptions in logcat` |
 | 冒烟哈希校验 | 设备 `sha256sum base.apk` 与本地构建一致，否则判失败 |
 | universal 覆盖安装 | 0.2.6 起 universal 与 arm64 同 versionCode，实测可相互覆盖 |
+| 一键流水线 | `build-glassx.ps1 -SkipRust -Smoke -Publish`：构建 → 刷新交接文档 → 冒烟 PASS → 发布 v0.2.8 |
+| 工具链编码 | 三个脚本均纯 ASCII（无 BOM），中文文案放在 `tools/handover-labels.json` 与 `tools/smoke-asserts.json` |
 | 跨版本签名 | 0.2.0 与 0.2.3 证书指纹一致 |
 
 ## 未验证（只能真机做）

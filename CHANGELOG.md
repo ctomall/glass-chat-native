@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.8] - 2026-12-05
+
+### Build
+- One command now builds the Rust bridge and the APK, refreshes the handover install details, runs the emulator smoke test and publishes the release.
 ## [0.2.7] - 2026-12-05
 
 ### Build
