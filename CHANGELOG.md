@@ -1,4 +1,14 @@
 # Changelog
+## [0.2.3] - 2026-12-05
+
+### Build & update
+- The app now checks our own GitHub releases for updates, not the upstream project.
+- One command builds the Rust bridge and the APK, archives them in `dist/`, and can publish a release.
+- The update prompt points at the right file and installs cleanly over the previous version.
+
+### Fixes
+- Resource strings with unescaped apostrophes no longer break the build.
+- The photo-editor palette test now matches the GlassX accent colour.
 
 ## [1.1.1-pre.4] - 2026-12-04
 
