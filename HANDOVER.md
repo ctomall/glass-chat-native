@@ -1,6 +1,6 @@
 # GlassX 0.2.3 交接
 
-原生 Compose 客户端（`com.ctomall.glassx`），最新版本 **0.2.4**，源码在本仓库 `glass-native/`，协议桥为同仓库 `glass-native/rustbridge`（`whatsbridge_rs`）。
+原生 Compose 客户端（`com.ctomall.glassx`），最新版本 **0.2.6**，源码在本仓库 `glass-native/`，协议桥为同仓库 `glass-native/rustbridge`（`whatsbridge_rs`）。
 
 ## 交付物
 
@@ -8,22 +8,23 @@
 |---|---|
 | 安装包 | `dist/GlassX-arm64.apk`（15.3 MB，手机用） |
 | 备用包 | `dist/GlassX-universal.apk`（23.1 MB，含 x86_64） |
-| 版本 | `0.2.3` / versionCode `201022` |
-| arm64 sha256 | `0CA0D9C2DD306777E38E8E44A2433AED5FE012A072BE6C89DB048655F063A24B` |
+| 版本 | `0.2.6` / versionCode `201052` |
+| arm64 sha256 | `088760BFDB4F7C86A55EA036826202DC2483C827EFD4394561F51BC3C988B671` |
 | 签名证书 | `CN=GlassX`，SHA-256 `0cd2da43…9a02`（与 0.2.0/0.2.2 相同，可覆盖安装） |
-| 在线版本 | https://github.com/ctomall/glass-chat-native/releases/tag/v0.2.3 |
+| universal sha256 | `F7BE8C2EF28876D5BA4CA34AF2D6FDA6402AFFBE5E6506EC851D368E4A252702` |
+| 在线版本 | https://github.com/ctomall/glass-chat-native/releases/tag/v0.2.6 |
 
 ## 一键命令
 
 ```powershell
 # 构建（Rust 桥双 ABI + Gradle + dist）
-.\tools\build-glassx.ps1 -VersionName 0.2.3 -VersionCode 20102
+.\tools\build-glassx.ps1 -VersionName 0.2.6 -VersionCode 20105
 
 # 构建后立刻在模拟器冒烟（装包 + 等二维码 + UI 断言）
 .\tools\build-glassx.ps1 -SkipRust -Smoke
 
 # 构建并发布到 GitHub Release（应用内 OTA 数据源）
-.\tools\build-glassx.ps1 -VersionName 0.2.3 -VersionCode 20102 -Publish -Notes "更新说明"
+.\tools\build-glassx.ps1 -VersionName 0.2.6 -VersionCode 20105 -Publish -Notes "更新说明"
 
 # 模拟器联网中继（幂等，约 5 秒）
 .\tools\emulator-relay.ps1            # 建立
@@ -44,6 +45,9 @@
 | OTA 发布 | Release `v0.2.3` 两个资产，摘要与本地一致 |
 | 应用内更新闭环 | 0.2.0 → 提示 0.2.2 → 下载 15.3 MB → 系统安装器 → `versionName=0.2.2` |
 | 0.2.4 OTA 复验 | 0.2.3 → 提示 0.2.4 → 安装 → `versionName=0.2.4`（2026-12-05 17:45） |
+| 冒烟进程/崩溃断言 | `pid alive` + `no fatal exceptions in logcat` |
+| 冒烟哈希校验 | 设备 `sha256sum base.apk` 与本地构建一致，否则判失败 |
+| universal 覆盖安装 | 0.2.6 起 universal 与 arm64 同 versionCode，实测可相互覆盖 |
 | 跨版本签名 | 0.2.0 与 0.2.3 证书指纹一致 |
 
 ## 未验证（只能真机做）
