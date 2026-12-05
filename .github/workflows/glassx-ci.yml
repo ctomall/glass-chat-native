@@ -104,7 +104,10 @@ jobs:
         run: |
           set -euo pipefail
           VERSION_NAME="${GITHUB_REF_NAME:-0.0.0-ci}"
-          VERSION_NAME="${VERSION_NAME#v}"
+          case "$VERSION_NAME" in
+            v[0-9]*) VERSION_NAME="${VERSION_NAME#v}" ;;
+            *) VERSION_NAME="0.0.0-ci" ;;
+          esac
           gradle :app:assembleRelease --no-daemon --console=plain \
             -PWUPP_VERSION_NAME="$VERSION_NAME" \
             -PWUPP_VERSION_CODE=99999

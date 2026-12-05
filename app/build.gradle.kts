@@ -171,7 +171,7 @@ androidComponents {
             val abiLabel = abiFilter ?: "universal"
             (output as? com.android.build.api.variant.impl.VariantOutputImpl)
                 ?.outputFileName
-                ?.set("GlassX-${wuppVersionName}-${abiLabel}${suffix}.apk")
+                ?.set("GlassX-${wuppVersionName.replace(Regex("[^A-Za-z0-9._-]"), "_")}-${abiLabel}${suffix}.apk")
         }
     }
 }
