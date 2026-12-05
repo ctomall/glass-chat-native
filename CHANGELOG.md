@@ -1,8 +1,4 @@
 # Changelog
-## [0.2.15] - 2026-12-06
-
-### Improvements
-- Updates install through the system package installer directly, so the "install unknown apps" stop is gone and only one confirmation remains.
 ## [0.2.14] - 2026-12-05
 
 ### Improvements
