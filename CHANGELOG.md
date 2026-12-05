@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.12] - 2026-12-05
+
+### Build
+- Media viewer, outbound media preview, in-app camera and the call bar take the brand accent from the shared constant, so no screen keeps its own copy of the colour.
 ## [0.2.11] - 2026-12-05
 
 ### Build

@@ -1,6 +1,7 @@
 package com.wa.beastclient.domain.appearance
 
 import com.wa.beastclient.R
+import com.wa.beastclient.ui.theme.GlassXBrand
 
 import com.wa.beastclient.core.i18n.appString
 
@@ -31,7 +32,7 @@ enum class HomeLayoutPreset(val key: String, @androidx.annotation.StringRes val 
 }
 
 enum class HomeAccentStyle(val key: String, @androidx.annotation.StringRes val labelRes: Int, val darkColor: Color, val lightColor: Color) {
-    EMERALD("emerald", R.string.home_accent_style_emerald_label, Color(0xFFC86BFF), Color(0xFF7C5CFF)),
+    EMERALD("emerald", R.string.home_accent_style_emerald_label, Color(0xFFC86BFF), GlassXBrand.Accent),
     OCEAN("ocean", R.string.home_accent_style_ocean_label, Color(0xFF38BDF8), Color(0xFF0284C7)),
     VIOLET("violet", R.string.home_accent_style_violet_label, Color(0xFFA78BFA), Color(0xFF7C3AED)),
     AMBER("amber", R.string.home_accent_style_amber_label, Color(0xFFFBBF24), Color(0xFFD97706)),

@@ -170,11 +170,12 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.coroutines.resume
 import kotlin.math.roundToInt
+import com.wa.beastclient.ui.theme.GlassXBrand
 
 private val OrbBackground = Color(0xD914181D)
 private val OrbBorder = Color.White.copy(alpha = 0.14f)
 private val RecordRed = Color(0xFFF2364D)
-private val AccentGreen = Color(0xFF7C5CFF)
+private val AccentGreen = GlassXBrand.Accent
 
 /** How long the shutter must be held before a photo turns into a video. */
 private const val HOLD_TO_RECORD_MS = 320L
