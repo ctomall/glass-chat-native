@@ -104,6 +104,7 @@ import kotlin.math.abs
 import com.wa.beastclient.ui.theme.WuppTextSize
 import com.wa.beastclient.ui.theme.WuppRadius
 import com.wa.beastclient.ui.theme.GlassXBrand
+import com.wa.beastclient.ui.theme.LocalWaColors
 
 data class StatusGroup(
     val senderJid: String,
@@ -556,7 +557,7 @@ private fun StatusGroupPage(
                     ) {
                         if (isDownloading) {
                             CircularProgressIndicator(
-                                color = GlassXBrand.Accent,
+                                color = LocalWaColors.current.accentGreen,
                                 strokeWidth = 2.8.dp,
                                 modifier = Modifier.size(38.dp)
                             )
@@ -579,7 +580,7 @@ private fun StatusGroupPage(
                                 Icon(
                                     imageVector = Icons.Rounded.Refresh,
                                     contentDescription = null,
-                                    tint = GlassXBrand.Accent,
+                                    tint = LocalWaColors.current.accentGreen,
                                     modifier = Modifier.size(20.dp)
                                 )
                                 Text(
@@ -724,7 +725,7 @@ private fun StatusGroupPage(
                         modifier = Modifier
                             .clip(RoundedCornerShape(WuppRadius.XLarge))
                             .background(
-                                if (markedViewedLocally) GlassXBrand.Accent.copy(alpha = 0.22f)
+                                if (markedViewedLocally) LocalWaColors.current.accentGreen.copy(alpha = 0.22f)
                                 else Color(0xFF212A30).copy(alpha = 0.85f)
                             )
                             .clickable {
@@ -740,12 +741,12 @@ private fun StatusGroupPage(
                         Icon(
                             imageVector = if (markedViewedLocally) Icons.Rounded.DoneAll else Icons.Rounded.Visibility,
                             contentDescription = if (markedViewedLocally) appString(R.string.full_screen_status_viewer_viewed) else appString(R.string.ui_full_screen_status_viewer_mark_as_viewed),
-                            tint = if (markedViewedLocally) GlassXBrand.Accent else Color.White,
+                            tint = if (markedViewedLocally) LocalWaColors.current.accentGreen else Color.White,
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
                             text = if (markedViewedLocally) appString(R.string.full_screen_status_viewer_viewed) else appString(R.string.full_screen_status_viewer_mark_viewed),
-                            color = if (markedViewedLocally) GlassXBrand.Accent else Color.White,
+                            color = if (markedViewedLocally) LocalWaColors.current.accentGreen else Color.White,
                             fontSize = WuppTextSize.Label,
                             fontWeight = FontWeight.Medium,
                             maxLines = 1,
@@ -892,7 +893,7 @@ private fun StatusGroupPage(
                             Icon(
                                 imageVector = Icons.Rounded.Add,
                                 contentDescription = null,
-                                tint = GlassXBrand.Accent,
+                                tint = LocalWaColors.current.accentGreen,
                                 modifier = Modifier.size(18.dp)
                             )
                             Text(
@@ -938,7 +939,7 @@ private fun StatusGroupPage(
                                 color = Color.White,
                                 fontSize = WuppTextSize.BodyLarge
                             ),
-                            cursorBrush = SolidColor(GlassXBrand.Accent),
+                            cursorBrush = SolidColor(LocalWaColors.current.accentGreen),
                             singleLine = true,
                             modifier = Modifier
                                 .weight(1f)
@@ -978,7 +979,7 @@ private fun StatusGroupPage(
                                 .size(46.dp)
                                 .clip(CircleShape)
                                 .background(
-                                    if (replyText.isNotBlank()) GlassXBrand.Accent
+                                    if (replyText.isNotBlank()) LocalWaColors.current.accentGreen
                                     else Color(0xFF212A30).copy(alpha = 0.7f)
                                 )
                         ) {
