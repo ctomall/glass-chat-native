@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.18] - 2026-12-06
+
+### Build
+- One APK for every phone. The arm64-only split is gone: the download is larger, but there is no longer a second version-code space, an ABI pick in the updater, or a way to install the wrong file.
 ## [0.2.14] - 2026-12-05
 
 ### Improvements
