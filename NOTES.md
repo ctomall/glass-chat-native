@@ -18,7 +18,7 @@
 
 产物：`dist/GlassX-arm64.apk`（手机）、`dist/GlassX-universal.apk`（模拟器）。`dist/` 不入库。
 
-版本规则：`versionCode = WUPP_VERSION_CODE × 10 + ABI 偏移`（arm64 加 2）。
+版本规则：`versionCode = WUPP_VERSION_CODE × 10 + ABI 偏移`（arm64 加 2）。**universal 包与 arm64 共用同一编号**，否则用 universal 覆盖 arm64 安装会被系统判定为降级而静默失败。
 
 ## 更新源（重要）
 
