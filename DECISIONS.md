@@ -35,9 +35,11 @@
 
 已新增 `LinkDeviceScreenUiTest`：4 个 Robolectric + Compose 用例（页签、手机号面板、慢连接提示、硬错误展示），跑在 JVM 上不需要模拟器。模拟器冒烟仍保留，覆盖真实进程与网络路径。
 
-## 7. CI 构建与发布
+## 7. CI —— 工作流已写好，等第 1 项解锁
 
-把「构建 + 冒烟 + 发布」搬进 GitHub Actions（`reactivecircus/android-emulator-runner`），产物由 CI 生成，不依赖本机环境与本地代理端口。
+`.github/workflows/glassx-ci.yml` 已提交：JVM 测试 + Rust 桥双 ABI + 未签名 release APK + 产物上传。实测远端 main **没有 `.github` 目录**（0.1.0 快照未包含），所以必须先解决第 1 项（历史对齐）才能让它在远端生效。
+
+发布签名不在 CI 做：需要把 keystore 与密码配成仓库 secrets，这是敏感操作，等你明确同意再配。
 
 ## 8. 发布后回验 —— 已完成（0.2.10）
 
