@@ -1,4 +1,9 @@
 # Changelog
+## [0.2.4] - 2026-12-05
+
+### Improvements
+- The link screen now always shows "View diagnostics", so logs are reachable even while the QR code is still loading or the network is blocked.
+
 ## [0.2.3] - 2026-12-05
 
 ### Build & update

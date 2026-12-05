@@ -644,16 +644,14 @@ fun LinkDeviceScreen(
             Spacer(modifier = Modifier.height(14.dp))
 
             var showLinkDiagnostics by remember { mutableStateOf(false) }
-            if (isAndroidMode || !bridgeStatus.lastError.isNullOrBlank() || bridgeStatus.connectionState == "QR_EXPIRED") {
-                TextButton(onClick = { showLinkDiagnostics = true }) {
-                    Text(
-                        text = appString(R.string.link_device_view_diagnostics),
-                        color = colors.textSecondary,
-                        fontSize = WuppTextSize.Label
-                    )
-                }
-                Spacer(modifier = Modifier.height(4.dp))
+            TextButton(onClick = { showLinkDiagnostics = true }) {
+                Text(
+                    text = appString(R.string.link_device_view_diagnostics),
+                    color = colors.textSecondary,
+                    fontSize = WuppTextSize.Label
+                )
             }
+            Spacer(modifier = Modifier.height(4.dp))
             if (showLinkDiagnostics) {
                 com.wa.beastclient.ui.components.DiagnosticsLogsDialog(
                     onDismiss = { showLinkDiagnostics = false }
