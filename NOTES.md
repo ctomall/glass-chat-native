@@ -75,3 +75,22 @@ adb shell iptables -t nat -A OUTPUT -p tcp --dport 5222 -j DNAT --to-destination
 
 - 真机扫码后的会话列表、发送、媒体、设置（需要有账号的机器）
 - 更新「下载 → 安装」完整闭环（模拟器会因 ABI/签名环境差异而失败）
+## 切换档案后的恢复（重要）
+
+Web 档案与移动伴侣档案使用同一份 `files/wa_rust.db`，角色信息不同。**只改 `android_companion_mode.json` 而不清库**，下一次启动会报：
+
+```
+无法加载二维码
+failed to build whatsapp bot: invalid mobile session configuration: persisted role mismatch
+```
+
+恢复方法（会丢失该设备上的登录态，需要重新扫码）：
+
+```bash
+adb shell am force-stop com.ctomall.glassx
+adb shell rm -f /data/data/com.ctomall.glassx/files/wa_rust.db*
+adb shell rm -f /data/data/com.ctomall.glassx/files/android_companion_mode.json
+adb shell am start -n com.ctomall.glassx/com.wa.beastclient.MainActivity
+```
+
+实测清库后二维码立即恢复（截图 `.qa/gx-recovered.png`）。
