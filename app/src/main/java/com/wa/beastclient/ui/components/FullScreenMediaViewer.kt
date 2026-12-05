@@ -81,6 +81,7 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import com.wa.beastclient.data.db.MessageEntity
 import com.wa.beastclient.ui.theme.GlassXBrand
+import com.wa.beastclient.ui.theme.LocalWaColors
 import com.wa.beastclient.ui.theme.LocalWuppShowSeconds
 import com.wa.beastclient.ui.theme.LocalWuppUse24Hour
 import androidx.lifecycle.Lifecycle
@@ -355,7 +356,7 @@ fun FullScreenMediaViewer(
                                 if (current.isViewOnce) {
                                     Text(
                                         text = stringResource(R.string.ui_full_screen_media_viewer_view_once),
-                                        color = GlassXBrand.Accent,
+                                        color = LocalWaColors.current.accentGreen,
                                         fontSize = WuppTextSize.Caption,
                                         fontWeight = FontWeight.SemiBold,
                                         maxLines = 1,
@@ -805,8 +806,8 @@ private fun VideoLightboxStage(
                 ProgressSlider(
                     player = player,
                     colors = SliderDefaults.colors(
-                        thumbColor = GlassXBrand.Accent,
-                        activeTrackColor = GlassXBrand.Accent,
+                        thumbColor = LocalWaColors.current.accentGreen,
+                        activeTrackColor = LocalWaColors.current.accentGreen,
                         inactiveTrackColor = Color.White.copy(alpha = 0.3f)
                     )
                 )
@@ -887,7 +888,7 @@ private fun AudioLightboxStage(
                 Icon(
                     imageVector = Icons.Rounded.GraphicEq,
                     contentDescription = appString(R.string.full_screen_media_viewer_voice_message),
-                    tint = GlassXBrand.Accent,
+                    tint = LocalWaColors.current.accentGreen,
                     modifier = Modifier.size(56.dp)
                 )
             }
@@ -901,7 +902,7 @@ private fun AudioLightboxStage(
                 modifier = Modifier
                     .size(64.dp)
                     .clip(CircleShape)
-                    .background(GlassXBrand.Accent)
+                    .background(LocalWaColors.current.accentGreen)
                     .clickable { playPauseState.onClick() },
                 contentAlignment = Alignment.Center
             ) {
@@ -920,8 +921,8 @@ private fun AudioLightboxStage(
                 ProgressSlider(
                     player = player,
                     colors = SliderDefaults.colors(
-                        thumbColor = GlassXBrand.Accent,
-                        activeTrackColor = GlassXBrand.Accent,
+                        thumbColor = LocalWaColors.current.accentGreen,
+                        activeTrackColor = LocalWaColors.current.accentGreen,
                         inactiveTrackColor = Color.White.copy(alpha = 0.3f)
                     )
                 )

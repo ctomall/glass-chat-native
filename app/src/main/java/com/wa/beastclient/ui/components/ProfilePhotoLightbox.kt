@@ -66,6 +66,7 @@ import java.io.File
 import java.util.Locale
 import com.wa.beastclient.ui.theme.WuppTextSize
 import com.wa.beastclient.ui.theme.GlassXBrand
+import com.wa.beastclient.ui.theme.LocalWaColors
 import androidx.compose.ui.res.stringResource
 import com.wa.beastclient.R
 
@@ -322,7 +323,7 @@ fun ProfilePhotoLightbox(
                     @OptIn(ExperimentalMaterial3ExpressiveApi::class)
                     LoadingIndicator(
                         modifier = Modifier.size(16.dp),
-                        color = GlassXBrand.Accent
+                        color = LocalWaColors.current.accentGreen
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(

@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.19] - 2026-12-06
+
+### Improvements
+- Photo editor, status composer, status and media viewers, outbound media preview and the call bar now follow the accent colour you pick in settings instead of always drawing the default purple.
 ## [0.2.18] - 2026-12-06
 
 ### Build

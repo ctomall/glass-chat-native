@@ -80,6 +80,7 @@ import java.io.FileOutputStream
 import com.wa.beastclient.ui.theme.WuppTextSize
 import com.wa.beastclient.ui.theme.WuppRadius
 import com.wa.beastclient.ui.theme.GlassXBrand
+import com.wa.beastclient.ui.theme.LocalWaColors
 
 enum class StatusComposerMode {
     TEXT,
@@ -185,7 +186,7 @@ fun StatusComposerSheet(
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = Color(0xFF0E5A4A),
                         selectedLabelColor = Color.White,
-                        selectedLeadingIconColor = GlassXBrand.Accent,
+                        selectedLeadingIconColor = LocalWaColors.current.accentGreen,
                         containerColor = Color(0xFF212A30),
                         labelColor = Color(0xFFD0D6DA),
                         iconColor = Color(0xFF8A979F)
@@ -205,7 +206,7 @@ fun StatusComposerSheet(
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = Color(0xFF0E5A4A),
                         selectedLabelColor = Color.White,
-                        selectedLeadingIconColor = GlassXBrand.Accent,
+                        selectedLeadingIconColor = LocalWaColors.current.accentGreen,
                         containerColor = Color(0xFF212A30),
                         labelColor = Color(0xFFD0D6DA),
                         iconColor = Color(0xFF8A979F)
@@ -247,7 +248,7 @@ fun StatusComposerSheet(
                                 .background(color)
                                 .then(
                                     if (selected) {
-                                        Modifier.border(2.dp, GlassXBrand.Accent, CircleShape)
+                                        Modifier.border(2.dp, LocalWaColors.current.accentGreen, CircleShape)
                                     } else {
                                         Modifier.border(1.dp, Color.White.copy(alpha = 0.25f), CircleShape)
                                     }
@@ -269,7 +270,7 @@ fun StatusComposerSheet(
                     maxLines = 4,
                     shape = RoundedCornerShape(WuppRadius.Large),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = GlassXBrand.Accent,
+                        focusedBorderColor = LocalWaColors.current.accentGreen,
                         unfocusedBorderColor = Color(0xFF2B3840),
                         focusedTextColor = Color.White,
                         unfocusedTextColor = Color.White,
@@ -325,7 +326,7 @@ fun StatusComposerSheet(
                             Icon(
                                 imageVector = Icons.Rounded.PhotoLibrary,
                                 contentDescription = null,
-                                tint = GlassXBrand.Accent,
+                                tint = LocalWaColors.current.accentGreen,
                                 modifier = Modifier.size(34.dp)
                             )
                             Text(
@@ -348,7 +349,7 @@ fun StatusComposerSheet(
                     Icon(
                         imageVector = Icons.Rounded.PhotoCamera,
                         contentDescription = null,
-                        tint = GlassXBrand.Accent,
+                        tint = LocalWaColors.current.accentGreen,
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(Modifier.width(8.dp))
@@ -372,7 +373,7 @@ fun StatusComposerSheet(
                         maxLines = 3,
                         shape = RoundedCornerShape(WuppRadius.Large),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = GlassXBrand.Accent,
+                            focusedBorderColor = LocalWaColors.current.accentGreen,
                             unfocusedBorderColor = Color(0xFF2B3840),
                             focusedTextColor = Color.White,
                             unfocusedTextColor = Color.White,
@@ -396,7 +397,7 @@ fun StatusComposerSheet(
                 Icon(
                     imageVector = Icons.Rounded.Security,
                     contentDescription = null,
-                    tint = GlassXBrand.Accent,
+                    tint = LocalWaColors.current.accentGreen,
                     modifier = Modifier.size(16.dp)
                 )
                 Text(
@@ -443,7 +444,7 @@ fun StatusComposerSheet(
                 enabled = canShare,
                 shape = RoundedCornerShape(WuppRadius.XXLarge),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = GlassXBrand.Accent,
+                    containerColor = LocalWaColors.current.accentGreen,
                     contentColor = Color(0xFF072B17),
                     disabledContainerColor = Color(0xFF20382D),
                     disabledContentColor = Color(0xFF6B8576)

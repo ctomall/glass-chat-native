@@ -97,6 +97,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import com.wa.beastclient.ui.theme.GlassXBrand
+import com.wa.beastclient.ui.theme.LocalWaColors
 import com.wa.beastclient.ui.theme.WuppTextSize
 import com.wa.beastclient.ui.theme.WuppRadius
 
@@ -766,7 +767,7 @@ fun OutboundMediaPreviewDialog(
                                 fontSize = WuppTextSize.Title,
                                 lineHeight = 20.sp
                             ),
-                            cursorBrush = SolidColor(GlassXBrand.Accent),
+                            cursorBrush = SolidColor(LocalWaColors.current.accentGreen),
                             maxLines = 4,
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -832,7 +833,7 @@ fun OutboundMediaPreviewDialog(
                                     .clip(RoundedCornerShape(WuppRadius.Medium))
                                     .border(
                                         width = if (isSelected) 2.dp else 0.75.dp,
-                                        color = if (isSelected) GlassXBrand.Accent else Color.White.copy(alpha = 0.25f),
+                                        color = if (isSelected) LocalWaColors.current.accentGreen else Color.White.copy(alpha = 0.25f),
                                         shape = RoundedCornerShape(WuppRadius.Medium)
                                     )
                                     .clickable { selectedIndex = idx }
@@ -914,7 +915,7 @@ fun OutboundMediaPreviewDialog(
                                 .size(50.dp)
                                 .expressivePressScale(sendInteraction, pressedScale = 0.90f)
                                 .clip(CircleShape)
-                                .background(GlassXBrand.Accent)
+                                .background(LocalWaColors.current.accentGreen)
                                 .clickable(
                                     interactionSource = sendInteraction,
                                     indication = null
@@ -966,7 +967,7 @@ fun OutboundMediaPreviewDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     CircularProgressIndicator(
-                        color = GlassXBrand.Accent,
+                        color = LocalWaColors.current.accentGreen,
                         modifier = Modifier.size(48.dp)
                     )
                 }
