@@ -433,7 +433,7 @@ fun DocumentMessageCard(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(GlassXRadius.Medium))
+            .clip(RoundedCornerShape(WuppRadius.Medium))
             .background(colors.quotedBg)
             .combinedClickable(
                 onClick = onClick,
@@ -460,7 +460,7 @@ fun DocumentMessageCard(
             Box(
                 modifier = Modifier
                     .size(38.dp)
-                    .clip(RoundedCornerShape(GlassXRadius.Medium))
+                    .clip(RoundedCornerShape(WuppRadius.Medium))
                     .background(badgeColor.copy(alpha = 0.16f)),
                 contentAlignment = Alignment.Center
             ) {
@@ -478,7 +478,7 @@ fun DocumentMessageCard(
                 Text(
                     text = titleText,
                     color = colors.textPrimary,
-                    fontSize = GlassXTextSize.Body,
+                    fontSize = WuppTextSize.Body,
                     fontWeight = FontWeight.Medium,
                     lineHeight = 18.sp,
                     maxLines = 2,
@@ -488,7 +488,7 @@ fun DocumentMessageCard(
                 Text(
                     text = metaLine,
                     color = if (errorMsg != null && !isDownloading && !hasLocalFile) colors.warningAmber else colors.textSecondary,
-                    fontSize = GlassXTextSize.Label,
+                    fontSize = WuppTextSize.Label,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -536,10 +536,10 @@ fun DocumentMessageCard(
             Text(
                 text = captionText,
                 color = colors.textPrimary,
-                fontSize = GlassXTextSize.Body,
+                fontSize = WuppTextSize.Body,
                 lineHeight = 18.sp,
                 style = androidx.compose.material3.LocalTextStyle.current.copy(
-                    textDirection = com.wa.beastclient.ui.theme.LocalGlassXChatTextDirection.current.toComposeTextDirection()
+                    textDirection = com.wa.beastclient.ui.theme.LocalWuppChatTextDirection.current.toComposeTextDirection()
                 ),
                 modifier = Modifier.padding(start = 10.dp, end = 10.dp, bottom = 8.dp)
             )
@@ -598,7 +598,7 @@ fun InAppPdfViewerDialog(
                     Text(
                         text = title,
                         color = Color.White,
-                        fontSize = GlassXTextSize.BodyLarge,
+                        fontSize = WuppTextSize.BodyLarge,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis

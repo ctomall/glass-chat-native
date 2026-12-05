@@ -2221,10 +2221,10 @@
     <string name="glassx_ai_model">Model</string>
     <string name="glassx_ai_save">Save</string>
     <string name="glassx_ai_me">Me</string>
-    <string name="glassx_ai_prompt_summary">You summarise chat transcripts. Reply in the transcript's own language with 3 to 5 short bullet points, at most 25 characters each. No greeting.</string>
-    <string name="glassx_ai_prompt_replies">Write 3 short ready-to-send replies in the user's language, at most 20 characters each, one per line, no numbering or quotes.</string>
+    <string name="glassx_ai_prompt_summary">You summarise chat transcripts. Reply in the transcript\'s own language with 3 to 5 short bullet points, at most 25 characters each. No greeting.</string>
+    <string name="glassx_ai_prompt_replies">Write 3 short ready-to-send replies in the user\'s language, at most 20 characters each, one per line, no numbering or quotes.</string>
     <string name="glassx_ai_prompt_reply_target">Reply to this last message: %1$s</string>
-    <string name="glassx_ai_prompt_polish">Rewrite the user's draft to be clear, polite and natural, keeping its language and meaning. Output only the rewritten text.</string>
+    <string name="glassx_ai_prompt_polish">Rewrite the user\'s draft to be clear, polite and natural, keeping its language and meaning. Output only the rewritten text.</string>
     <string name="glassx_ai_prompt_translate">If the text is Chinese, translate it into English; otherwise translate it into Simplified Chinese. Output only the translation.</string>
     <string name="glassx_ai_http_error">The endpoint answered HTTP %1$d: %2$s</string>
     <string name="glassx_ai_bad_response">The endpoint did not return a chat completion.</string>
@@ -2232,7 +2232,7 @@
     <string name="glassx_ai_reply_placeholder_1">Got it, thanks!</string>
     <string name="glassx_ai_reply_placeholder_2">Let me get back to you shortly.</string>
     <string name="glassx_ai_cue_thanks">thanks</string>
-    <string name="glassx_ai_reply_thanks">You're welcome!</string>
+    <string name="glassx_ai_reply_thanks">You\'re welcome!</string>
     <string name="glassx_ai_cue_sorry">sorry</string>
     <string name="glassx_ai_reply_sorry">No worries at all.</string>
     <string name="glassx_ai_cue_ok">ok</string>

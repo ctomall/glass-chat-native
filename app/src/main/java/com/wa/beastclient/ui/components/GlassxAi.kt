@@ -79,9 +79,9 @@ object GlassxAi {
 
     fun prefs(context: Context): SharedPreferences = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    fun base(p: SharedPreferences): String = p.getString(KEY_BASE, null)?.orEmpty().trim().trimEnd('/')
-    fun key(p: SharedPreferences): String = p.getString(KEY_KEY, null).orEmpty().trim()
-    fun model(p: SharedPreferences): String = p.getString(KEY_MODEL, null)?.trim().orEmpty().ifBlank { DEFAULT_MODEL }
+fun base(p: SharedPreferences): String = (p.getString(KEY_BASE, null) ?: "").trim().trimEnd('/')
+fun key(p: SharedPreferences): String = (p.getString(KEY_KEY, null) ?: "").trim()
+fun model(p: SharedPreferences): String = (p.getString(KEY_MODEL, null) ?: "").trim().ifBlank { DEFAULT_MODEL }
     fun configured(p: SharedPreferences): Boolean = base(p).isNotBlank()
 
     fun save(p: SharedPreferences, base: String, key: String, model: String) {
@@ -129,7 +129,7 @@ object GlassxAi {
         lines.joinToString("\n") { l -> (if (l.fromMe) appString(R.string.glassx_ai_me) else l.sender.ifBlank { "?" }) + "：" + l.text }
 
     @Throws(IOException::class)
-    private fun complete(p: SharedPreferences, system: String, user: String): String {
+private suspend fun complete(p: SharedPreferences, system: String, user: String): String {
         val base = base(p)
         val url = if (base.endsWith("/chat/completions")) base else "$base/chat/completions"
         val body = JSONObject()
