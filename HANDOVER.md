@@ -88,3 +88,16 @@
 - 父仓库 `F:\ai-ctomall`：工具脚本与旧 Java 客户端
 - 原生仓库 `F:\ai-ctomall\glass-native`：分支 `glassx-build-fixes`，领先远端 main（远端只有 0.1.0 导出快照）
 - 构建产物 `dist/` 与截图 `.qa/` 不入库
+## 最终状态（第 40 轮，2026-12-05）
+
+| 项 | 状态 |
+|---|---|
+| 发布版本 | `0.2.13`（GitHub Release，两个资产均通过上传后回验） |
+| 发布资产冒烟 | 下载 v0.2.13 universal 在一次性 AVD 安装、启动、出码，PASS |
+| 单元测试 | 125 个测试类、664 个用例全通过（含 5 个关联页 Compose UI 用例） |
+| 一键流程 | `build-glassx.ps1 -SkipRust -Smoke -Publish`：构建 → 冒烟（一次性 AVD）→ 发布 → 下载回验 |
+| 验证环境 | 冒烟默认用一次性 AVD `glassx-smoke`（端口 5556），跑完关闭；共享模拟器仅在人工排查时使用 |
+| 文档 | 安装表由发布自动生成；阈值等数值在代码里命名，文档不重复写死 |
+| 未验证 | 真机扫码后的会话列表、发送、媒体、设置 |
+
+待决策项见 `DECISIONS.md`（远端历史、universal-only、PackageInstaller、自动重试、主题色联动、升级路径冒烟）。
