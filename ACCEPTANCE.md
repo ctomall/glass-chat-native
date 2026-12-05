@@ -1,4 +1,26 @@
 # 真机验收清单
+## 安装信息（0.2.3）
+
+| 项 | 值 |
+|---|---|
+| 包名 | `com.ctomall.glassx` |
+| 版本 | `0.2.3`（versionCode `201022`） |
+| 文件 | `dist/GlassX-arm64.apk`（15.3 MB） |
+| sha256 | `0CA0D9C2DD306777E38E8E44A2433AED5FE012A072BE6C89DB048655F063A24B` |
+| 签名证书 SHA-256 | `0cd2da4346c970df89045fe670366bde2cec683f32ef1d3b6d43843bd6719a02` |
+
+签名与 0.2.0/0.2.2 完全一致，**可以直接覆盖安装，数据不会丢**。
+
+### 升级方式
+
+1. **应用内**：设置 → 检查更新（读取 GitHub Release `ctomall/glass-chat-native`）
+2. **手动**：下载 `dist/GlassX-arm64.apk` 直接安装覆盖
+3. 卸载重装会清掉登录态，需要重新扫码
+
+### 已知环境限制
+
+- 更新源是 GitHub，国内网络可能连不上；连不上时更新检查会静默失败，不影响正常使用
+- 二维码需要能访问 `web.whatsapp.com`
 
 安装包：`dist/GlassX-arm64.apk`（versionName 0.2.2，versionCode 201012）
 
