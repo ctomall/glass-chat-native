@@ -31,9 +31,9 @@
 
 已新增 `GlassXBrand.Accent / AccentArgb`（`WuppTokens.kt`），主题、调色板与测试统一引用它。仍需你确认：散落在 35 处组件里的同色字面量是否也要一并替换（属于大范围 UI 改动）。
 
-## 6. Compose UI 测试
+## 6. Compose UI 测试 —— 已完成（0.2.9 之后）
 
-现在冒烟用 `uiautomator dump` 读无障碍树做断言，属间接验证。仓库已有 roborazzi 依赖，可写 `createAndroidComposeRule` 直接断言 Composable。
+已新增 `LinkDeviceScreenUiTest`：4 个 Robolectric + Compose 用例（页签、手机号面板、慢连接提示、硬错误展示），跑在 JVM 上不需要模拟器。模拟器冒烟仍保留，覆盖真实进程与网络路径。
 
 ## 7. CI 构建与发布
 
