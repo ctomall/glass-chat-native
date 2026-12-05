@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.11] - 2026-12-05
+
+### Build
+- Photo editing, status composer, status viewer and the profile lightbox now take the brand accent from the shared constant instead of their own copies of the colour.
 ## [0.2.10] - 2026-12-05
 
 ### Build
