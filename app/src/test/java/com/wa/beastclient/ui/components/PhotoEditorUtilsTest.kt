@@ -5,6 +5,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import com.wa.beastclient.ui.theme.GlassXBrand
 import org.junit.Test
 
 class PhotoEditorUtilsTest {
@@ -77,7 +78,7 @@ class PhotoEditorUtilsTest {
     fun whatsappPaletteAndEmojis_containExpectedElements() {
         assertTrue(EDITOR_PALETTE_COLORS.isNotEmpty())
         // Contains the GlassX accent colour
-        assertTrue(EDITOR_PALETTE_COLORS.any { it == Color(0xFF7C5CFF) })
+        assertTrue(EDITOR_PALETTE_COLORS.first() == GlassXBrand.Accent)
 
         assertTrue(POPULAR_STICKER_EMOJIS.contains("❤️"))
         assertTrue(POPULAR_STICKER_EMOJIS.contains("🔥"))

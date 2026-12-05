@@ -54,3 +54,15 @@ object WuppRadius {
     /** Bottom sheets and dialogs. */
     val Sheet = 28.dp
 }
+
+/**
+ * GlassX brand accent in one place. Theme, editors, players and tests read this
+ * instead of hard-coding the hex value, so a rebrand cannot leave them apart.
+ */
+object GlassXBrand {
+    /** Brand accent as 0xAARRGGBB, for APIs that want a Long. */
+    const val AccentArgb: Long = 0xFF7C5CFF
+
+    /** Brand accent as a Compose colour. */
+    val Accent get() = androidx.compose.ui.graphics.Color(AccentArgb)
+}

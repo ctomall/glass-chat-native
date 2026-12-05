@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.9] - 2026-12-05
+
+### Build
+- The brand accent now lives in one constant, so the theme, the photo editor palette and the tests can no longer drift apart.
 ## [0.2.8] - 2026-12-05
 
 ### Build
