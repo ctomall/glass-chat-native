@@ -49,3 +49,9 @@
 - `build-glassx.ps1 -Smoke` 默认使用一次性 AVD（`glassx-smoke`，端口 5556），跑完自动关闭
 - 仅在人工排查时用 `-SmokeOnShared` 跑共享模拟器，因为**并行会话会抢前台或换掉应用**，断言结果不可信
 - 交接文档的安装表只在 `-Publish` 时刷新，保证文档描述的就是已发布的产物
+### CI 现状（2026-12-05）
+
+- `GlassX CI` 已注册并在 PR 上运行：`JVM tests`（约 3~5 分钟，含 664 个用例与报告上传）
+- 完整的 Rust + Gradle 构建只在 main 或手动触发时跑（冷缓存约 17 分钟，已加 `Swatinem/rust-cache`）
+- 仓库原有的 `CI`/`release.yml` 也已恢复运行；**`release.yml` 的 tag 触发已关闭**：runner 没有 GlassX 签名密钥，会用 `CN=Wupp` 的证书重新签包，导致应用内更新无法覆盖安装
+- 结论：**发布仍然只能在本机执行**（`build-glassx.ps1 -Publish`），并由脚本回验 sha256 与签名证书
