@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.14] - 2026-12-05
+
+### Improvements
+- When the QR code does not arrive, the link screen now reconnects on its own a couple of times before asking you to tap refresh.
 ## [0.2.13] - 2026-12-05
 
 ### Build
