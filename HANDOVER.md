@@ -1,6 +1,6 @@
 # GlassX 0.2.3 交接
 
-原生 Compose 客户端（`com.ctomall.glassx`），源码在本仓库 `glass-native/`，协议桥为同仓库 `glass-native/rustbridge`（`whatsbridge_rs`）。
+原生 Compose 客户端（`com.ctomall.glassx`），最新版本 **0.2.4**，源码在本仓库 `glass-native/`，协议桥为同仓库 `glass-native/rustbridge`（`whatsbridge_rs`）。
 
 ## 交付物
 
@@ -43,6 +43,7 @@
 | 关联页 UI | 冒烟断言页签、手机号面板、刷新按钮均存在（截图 `.qa/smoke-latest.png`） |
 | OTA 发布 | Release `v0.2.3` 两个资产，摘要与本地一致 |
 | 应用内更新闭环 | 0.2.0 → 提示 0.2.2 → 下载 15.3 MB → 系统安装器 → `versionName=0.2.2` |
+| 0.2.4 OTA 复验 | 0.2.3 → 提示 0.2.4 → 安装 → `versionName=0.2.4`（2026-12-05 17:45） |
 | 跨版本签名 | 0.2.0 与 0.2.3 证书指纹一致 |
 
 ## 未验证（只能真机做）
