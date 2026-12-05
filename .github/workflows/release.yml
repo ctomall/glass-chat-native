@@ -1,9 +1,9 @@
 name: Release APK
 
+# Publishing stays on a machine that holds the GlassX release key: a runner
+# without that key signs with a different certificate, which makes the APK
+# impossible to install over an existing GlassX build.
 on:
-  push:
-    tags:
-      - "v*"
   workflow_dispatch:
     inputs:
       tag:
