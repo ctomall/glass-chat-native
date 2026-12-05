@@ -538,8 +538,18 @@ object WuppUpdater {
         if (curRel != null) activeInstallRelease = curRel
         activeInstallApkPath = apkFile.absolutePath
 
-        // Self-updates go through a PackageInstaller session, which does not need
-        // the "install unknown apps" switch; going there first cost users an extra stop.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            !appCtx.packageManager.canRequestPackageInstalls()
+        ) {
+            val permissionIntent = Intent(
+                Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                Uri.parse("package:${appCtx.packageName}")
+            ).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            appCtx.startActivity(permissionIntent)
+            throw IllegalStateException(appString(R.string.wupp_updater_allow_install_unknown_apps_for_wupp))
+        }
 
         val installer = appCtx.packageManager.packageInstaller
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {

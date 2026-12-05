@@ -10,12 +10,12 @@
 |---|---|
 | 安装包 | `dist/GlassX-arm64.apk` (15.3 MB, 手机用) |
 | 备用包 | `dist/GlassX-universal.apk` (23.1 MB, 含 x86_64) |
-| 版本 | `0.2.14` / versionCode `201132` |
-| arm64 sha256 | `10590D686C8C4F63AE433C393F4CCFE68AE3C8DAA9EFCB6CD02F652192AAFF4C` |
-| universal sha256 | `172AC95A67B38A9FEAFF8F69D0BB8CF5B60E09371C75A112CBB408E3D00BD6C6` |
+| 版本 | `0.2.16` / versionCode `201152` |
+| arm64 sha256 | `E624176EED753477248DAB7293720DD1F7C07A6873AFFA0850850F0D68BDA7BC` |
+| universal sha256 | `A652CE59C7BF74E5FE41014EB76BBA2C179FA8AB9FFD46385EA20D5653FBE24D` |
 | 签名证书 SHA-256 | `0CD2DA4346C970DF89045FE670366BDE2CEC683F32EF1D3B6D43843BD6719A02` |
-| 在线版本 | https://github.com/ctomall/glass-chat-native/releases/tag/v0.2.14 |
-| 生成时间 | 2026-12-05 22:21 |
+| 在线版本 | https://github.com/ctomall/glass-chat-native/releases/tag/v0.2.16 |
+| 生成时间 | 2026-12-06 01:56 |
 
 <!-- install-info:end -->
 ## 一键命令
