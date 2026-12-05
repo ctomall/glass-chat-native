@@ -76,8 +76,8 @@ class PhotoEditorUtilsTest {
     @Test
     fun whatsappPaletteAndEmojis_containExpectedElements() {
         assertTrue(EDITOR_PALETTE_COLORS.isNotEmpty())
-        // Contains the default brand green
-        assertTrue(EDITOR_PALETTE_COLORS.any { it == Color(0xFF2BC46D) })
+        // Contains the GlassX accent colour
+        assertTrue(EDITOR_PALETTE_COLORS.any { it == Color(0xFF7C5CFF) })
 
         assertTrue(POPULAR_STICKER_EMOJIS.contains("❤️"))
         assertTrue(POPULAR_STICKER_EMOJIS.contains("🔥"))

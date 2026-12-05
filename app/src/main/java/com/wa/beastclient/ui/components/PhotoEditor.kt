@@ -167,7 +167,7 @@ enum class PhotoFilterPreset(@androidx.annotation.StringRes val labelRes: Int, v
 }
 
 val EDITOR_PALETTE_COLORS = listOf(
-    Color(0xFF7C5CFF), // WhatsApp Green
+    Color(0xFF7C5CFF), // GlassX accent
     Color(0xFFFFCC00), // Yellow
     Color(0xFFFF9500), // Orange
     Color(0xFFFF3B30), // Red
