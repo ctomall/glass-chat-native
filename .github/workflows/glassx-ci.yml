@@ -54,7 +54,7 @@ jobs:
 
       - name: Upload test report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: unit-test-report
           path: app/build/reports/tests/testDebugUnitTest
@@ -116,7 +116,7 @@ jobs:
           find app/build/outputs/apk/release -name '*.apk' -exec cp {} ci-out/ \;
           ls -lh ci-out
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: glassx-unsigned-apks
           path: ci-out/*.apk
