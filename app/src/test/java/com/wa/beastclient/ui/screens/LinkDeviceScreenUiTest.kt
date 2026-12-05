@@ -8,6 +8,7 @@ import com.wa.beastclient.R
 import com.wa.beastclient.core.service.BridgeStatus
 import com.wa.beastclient.ui.theme.WuppTheme
 import org.junit.Rule
+import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -30,13 +31,16 @@ class LinkDeviceScreenUiTest {
 
     private fun text(resId: Int): String = RuntimeEnvironment.getApplication().getString(resId)
 
+    private var refreshCount = 0
+
     private fun render(status: BridgeStatus = BridgeStatus()) {
+        refreshCount = 0
         compose.setContent {
             WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
                 LinkDeviceScreen(
                     bridgeStatus = status,
                     onPairPhone = { _, _ -> },
-                    onRefreshConnection = {}
+                    onRefreshConnection = { refreshCount++ }
                 )
             }
         }
@@ -82,6 +86,28 @@ class LinkDeviceScreenUiTest {
     }
 
     @Test
+    fun retriesOnItsOwnWhenTheQrDoesNotArrive() {
+        render()
+
+        compose.mainClock.advanceTimeBy((LINK_SLOW_CONNECT_SECONDS + 2) * 1_000L)
+        compose.waitForIdle()
+
+        assertEquals(1, refreshCount)
+        compose.onNodeWithText(text(R.string.link_device_connection_hint)).assertExists()
+    }
+
+    @Test
+    fun stopsRetryingAfterTheLimit() {
+        render()
+
+        repeat(LINK_MAX_AUTO_RETRIES + 1) {
+            compose.mainClock.advanceTimeBy((LINK_SLOW_CONNECT_SECONDS + 2) * 1_000L)
+            compose.waitForIdle()
+        }
+
+        assertEquals(LINK_MAX_AUTO_RETRIES, refreshCount)
+    }
+
     fun hardErrorIsShownInsteadOfHint() {
         render(BridgeStatus(connectionState = "ERROR", lastError = "persisted role mismatch"))
 

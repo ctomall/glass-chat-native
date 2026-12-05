@@ -94,6 +94,9 @@ import com.wa.beastclient.ui.theme.WuppRadius
  */
 const val LINK_SLOW_CONNECT_SECONDS = 15
 
+/** How many automatic reconnect attempts the link screen makes before giving up. */
+const val LINK_MAX_AUTO_RETRIES = 2
+
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 
 @Composable
@@ -121,13 +124,25 @@ fun LinkDeviceScreen(
     var phoneInput by rememberSaveable { mutableStateOf("") }
     var requestedCode by rememberSaveable { mutableStateOf<String?>(null) }
     var awaitingCode by remember { mutableStateOf(false) }
-    // Drives the "still connecting" hint so a blocked network is not a silent spinner.
+    // Drives the "still connecting" hint so a blocked network is not a silent spinner,
+    // and retries the connection on its own before asking the user to do anything.
     var qrWaitSeconds by remember { mutableIntStateOf(0) }
+    var autoRetries by remember { mutableIntStateOf(0) }
     LaunchedEffect(bridgeStatus.latestQrCode) {
         qrWaitSeconds = 0
+        autoRetries = 0
         while (true) {
             kotlinx.coroutines.delay(1000L)
             qrWaitSeconds++
+            val waiting = bridgeStatus.latestQrCode.isNullOrBlank()
+            val hardError = !bridgeStatus.lastError.isNullOrBlank()
+            if (waiting && !hardError && qrWaitSeconds >= LINK_SLOW_CONNECT_SECONDS &&
+                autoRetries < LINK_MAX_AUTO_RETRIES
+            ) {
+                autoRetries++
+                onRefreshConnection()
+                qrWaitSeconds = 0
+            }
         }
     }
 
@@ -456,7 +471,7 @@ fun LinkDeviceScreen(
                                         fontSize = WuppTextSize.BodySmall,
                                         fontWeight = FontWeight.Medium
                                     )
-                                    if (qrBitmap == null && qrWaitSeconds >= LINK_SLOW_CONNECT_SECONDS) {
+                                    if (qrBitmap == null && (qrWaitSeconds >= LINK_SLOW_CONNECT_SECONDS || autoRetries > 0)) {
                                         Text(
                                             text = appString(R.string.link_device_connection_hint),
                                             color = Color(0xFF7A6A6A),
