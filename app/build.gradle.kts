@@ -86,11 +86,13 @@ android {
         }
     }
 
+    // One APK for every device. The arm64 split saved ~8 MB per download but
+    // cost a second version-code space, an ABI chooser in the updater and a
+    // class of "installed the wrong file" failures. The universal build is the
+    // only artefact now.
     splits {
         abi {
-            isEnable = true
-            reset()
-            include("arm64-v8a")
+            isEnable = false
             isUniversalApk = true
         }
     }
