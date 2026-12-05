@@ -53,6 +53,7 @@
 | 冒烟哈希校验 | 设备 `sha256sum base.apk` 与本地构建一致，否则判失败 |
 | universal 覆盖安装 | 0.2.6 起 universal 与 arm64 同 versionCode，实测可相互覆盖 |
 | 一键流水线 | `build-glassx.ps1 -SkipRust -Smoke -Publish`：构建 → 刷新交接文档 → 冒烟 PASS → 发布 v0.2.8 |
+| 发布资产冒烟 | 下载 v0.2.13 universal（sha256 `c7ea3b0d…`）在一次性 AVD 上装、启动、出码，PASS |
 | 工具链编码 | 三个脚本均纯 ASCII（无 BOM），中文文案放在 `tools/handover-labels.json` 与 `tools/smoke-asserts.json` |
 | 跨版本签名 | 0.2.0 与 0.2.3 证书指纹一致 |
 
