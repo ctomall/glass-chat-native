@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.10] - 2026-12-05
+
+### Build
+- Publishing now downloads the uploaded APKs again and checks their hashes, so a broken upload can never reach the update channel.
 ## [0.2.9] - 2026-12-05
 
 ### Build

@@ -39,6 +39,6 @@
 
 把「构建 + 冒烟 + 发布」搬进 GitHub Actions（`reactivecircus/android-emulator-runner`），产物由 CI 生成，不依赖本机环境与本地代理端口。
 
-## 8. 单条命令的边界
+## 8. 发布后回验 —— 已完成（0.2.10）
 
-`build-glassx.ps1 -Smoke -Publish` 已串起构建 → 冒烟 → 发布。若希望「发布前必须冒烟通过」成为硬性约束（目前顺序已是先冒烟后发布），可再补一条校验：发布前检查 smoke 退出码即当前行为；也可以加 `-RequireSmoke` 强制要求。
+`-Publish` 现在会从 GitHub 把刚上传的两个 APK 下载回来逐个比对 sha256，不一致直接失败（实测输出 `verified`）。冒烟仍在发布之前执行，顺序为：构建 → 冒烟 → 发布 → 回验。
