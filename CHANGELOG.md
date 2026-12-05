@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.7] - 2026-12-05
+
+### Build
+- The build now refreshes the install details in HANDOVER.md automatically, so version, sizes, hashes and certificate always match the APK that was just built.
 ## [0.2.6] - 2026-12-05
 
 ### Fixes

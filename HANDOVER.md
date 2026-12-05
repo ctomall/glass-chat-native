@@ -1,19 +1,23 @@
-# GlassX 0.2.3 交接
+# GlassX 交接
 
-原生 Compose 客户端（`com.ctomall.glassx`），最新版本 **0.2.6**，源码在本仓库 `glass-native/`，协议桥为同仓库 `glass-native/rustbridge`（`whatsbridge_rs`）。
+
+原生 Compose 客户端（`com.ctomall.glassx`），最新版本见下方交付物表（每次构建自动刷新），源码在本仓库 `glass-native/`，协议桥为同仓库 `glass-native/rustbridge`（`whatsbridge_rs`）。
 
 ## 交付物
 
+<!-- install-info:start -->
 | 项 | 值 |
 |---|---|
 | 安装包 | `dist/GlassX-arm64.apk`（15.3 MB，手机用） |
 | 备用包 | `dist/GlassX-universal.apk`（23.1 MB，含 x86_64） |
-| 版本 | `0.2.6` / versionCode `201052` |
-| arm64 sha256 | `088760BFDB4F7C86A55EA036826202DC2483C827EFD4394561F51BC3C988B671` |
-| 签名证书 | `CN=GlassX`，SHA-256 `0cd2da43…9a02`（与 0.2.0/0.2.2 相同，可覆盖安装） |
-| universal sha256 | `F7BE8C2EF28876D5BA4CA34AF2D6FDA6402AFFBE5E6506EC851D368E4A252702` |
-| 在线版本 | https://github.com/ctomall/glass-chat-native/releases/tag/v0.2.6 |
+| 版本 | `0.2.7` / versionCode `201062` |
+| arm64 sha256 | `70C45B656A5C755B12B09E081A79BB94F6B28DC96497CA97CF307A6084EE1231` |
+| universal sha256 | `D91D4BB4ED96CFB11E0AF9F64229AA4F6252D250A8F955D40524306A22D9F0F1` |
+| 签名证书 SHA-256 | `0CD2DA4346C970DF89045FE670366BDE2CEC683F32EF1D3B6D43843BD6719A02` |
+| 在线版本 | https://github.com/ctomall/glass-chat-native/releases/tag/v0.2.7 |
+| 生成时间 | 2026-12-05 18:14 |
 
+<!-- install-info:end -->
 ## 一键命令
 
 ```powershell
