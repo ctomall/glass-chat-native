@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.26] - 2026-12-06
+
+### Fixes
+- Tapping the AI assistant row in Settings did nothing: the settings dialog had been nested inside the account-switcher branch. The row and its dialog are now one composable, with a test that clicks the row and expects the page.
 ## [0.2.25] - 2026-12-06
 
 ### AI assistant

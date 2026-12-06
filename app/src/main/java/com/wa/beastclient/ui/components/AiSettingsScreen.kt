@@ -1,6 +1,7 @@
 package com.wa.beastclient.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +20,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.Button
@@ -304,5 +306,65 @@ private fun ToggleRow(
                 uncheckedThumbColor = colors.appSurface,
             ),
         )
+    }
+}
+/**
+ * The row in Settings that opens [AiSettingsScreen]. The card and its dialog
+ * live in one composable on purpose: when the entry and the dialog were wired
+ * through separate states, the dialog ended up nested in an unrelated branch
+ * and tapping did nothing.
+ */
+@Composable
+fun AiSettingsEntryCard(modifier: Modifier = Modifier) {
+    val colors = LocalWaColors.current
+    var open by remember { mutableStateOf(false) }
+
+    if (open) {
+        androidx.compose.ui.window.Dialog(
+            onDismissRequest = { open = false },
+            properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
+        ) {
+            Surface(modifier = Modifier.fillMaxSize(), color = colors.appSurface) {
+                AiSettingsScreen(onBack = { open = false })
+            }
+        }
+    }
+
+    val cardColor = if (colors.isDark) Color(0xFF1A1B1E) else colors.elevatedBar
+    Surface(
+        shape = RoundedCornerShape(WuppRadius.XLarge),
+        color = cardColor,
+        modifier = modifier.fillMaxWidth().clickable { open = true },
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Icon(
+                Icons.Rounded.Translate,
+                contentDescription = null,
+                tint = colors.brightGreen,
+                modifier = Modifier.size(22.dp),
+            )
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    appString(R.string.ai_settings_title),
+                    color = colors.textPrimary,
+                    fontSize = WuppTextSize.BodyLarge,
+                )
+                Text(
+                    appString(R.string.ai_settings_intro),
+                    color = colors.textSecondary,
+                    fontSize = WuppTextSize.Caption,
+                )
+            }
+            Icon(
+                androidx.compose.material.icons.Icons.Rounded.ChevronRight,
+                contentDescription = null,
+                tint = colors.textSecondary,
+                modifier = Modifier.size(18.dp),
+            )
+        }
     }
 }
