@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.21] - 2026-12-06
+
+### AI assistant
+- Incoming bubbles now carry a small Translate button right under the message, so a single message can be translated without opening the assistant sheet. The result appears under the bubble, with retry when the request fails.
 ## [0.2.20] - 2026-12-06
 
 ### AI assistant
