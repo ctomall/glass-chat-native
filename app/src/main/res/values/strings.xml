@@ -2206,6 +2206,14 @@
     <string name="glassx_ai_title">AI Assistant</string>
     <string name="ai_settings_title">AI Assistant settings</string>
     <string name="odoo_settings_title">Odoo bridge</string>
+    <string name="odoo_chats_title">Odoo chats</string>
+    <string name="odoo_chats_subtitle">Read-only view straight from the module</string>
+    <string name="odoo_chats_refresh">Refresh</string>
+    <string name="odoo_chats_retry">Retry</string>
+    <string name="odoo_chats_empty">No chats returned</string>
+    <string name="odoo_thread_empty">No messages yet</string>
+    <string name="odoo_chats_open">Open Odoo chats</string>
+    <string name="odoo_chats_loading">Loading…</string>
     <string name="odoo_settings_intro">Read chats and messages from your Odoo module, or send through it.</string>
     <string name="odoo_settings_apikey">API key</string>
     <string name="odoo_settings_login">Login</string>

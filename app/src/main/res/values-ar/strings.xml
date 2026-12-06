@@ -2094,6 +2094,14 @@
     <string name="username_open_chat">فتح الدردشة</string>
     <string name="username_search">بحث</string>
     <string name="odoo_settings_title">جسر Odoo</string>
+    <string name="odoo_chats_title">محادثات Odoo</string>
+    <string name="odoo_chats_subtitle">عرض للقراءة فقط من الوحدة</string>
+    <string name="odoo_chats_refresh">تحديث</string>
+    <string name="odoo_chats_retry">إعادة المحاولة</string>
+    <string name="odoo_chats_empty">لا توجد محادثات</string>
+    <string name="odoo_thread_empty">لا توجد رسائل بعد</string>
+    <string name="odoo_chats_open">فتح محادثات Odoo</string>
+    <string name="odoo_chats_loading">جارٍ التحميل…</string>
     <string name="odoo_settings_intro">اقرأ المحادثات والرسائل من وحدة Odoo الخاصة بك، أو أرسل عبرها.</string>
     <string name="odoo_settings_apikey">مفتاح API</string>
     <string name="odoo_settings_login">الحساب</string>

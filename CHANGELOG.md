@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.30] - 2026-12-06
+
+### Odoo bridge
+- New read-only Odoo chats view: pick a chat and read its messages, without touching the local chat list.
 ## [0.2.29] - 2026-12-06
 
 ### Odoo bridge
