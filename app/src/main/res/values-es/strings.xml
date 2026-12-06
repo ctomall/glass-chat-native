@@ -2122,6 +2122,7 @@
     <string name="odoo_filter_unread">Solo no leídos</string>
     <string name="odoo_sync_button">Sincronizar al teléfono</string>
     <string name="odoo_sync_done">%1$d chats sincronizados</string>
+    <string name="odoo_sync_done_full">%1$d chats · %2$d mensajes sincronizados</string>
     <string name="odoo_sync_failed">Error al sincronizar: %1$s</string>
     <string name="odoo_sync_hint">Copia estas conversaciones a la lista normal</string>
     <string name="odoo_chats_subtitle">Vista de solo lectura del módulo</string>

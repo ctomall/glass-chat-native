@@ -223,7 +223,13 @@ fun OdooSettingsScreen(
                 OdooChatsScreen(
                     repo = OdooBridgeRepository(prefs),
                     onBack = { browsing = false },
-                    syncToLocal = { OdooSync.sync(OdooSync.dao(context), OdooBridgeRepository(prefs)) },
+                    syncToLocal = {
+                        OdooSync.sync(
+                            db = OdooSync.dao(context),
+                            repo = OdooBridgeRepository(prefs),
+                            cursor = OdooSync.PrefsSyncCursor(prefs),
+                        )
+                    },
                 )
             }
         }

@@ -2117,6 +2117,7 @@
     <string name="odoo_filter_unread">Yalnızca okunmamış</string>
     <string name="odoo_sync_button">Telefona eşitle</string>
     <string name="odoo_sync_done">%1$d sohbet eşitlendi</string>
+    <string name="odoo_sync_done_full">%1$d sohbet · %2$d mesaj eşitlendi</string>
     <string name="odoo_sync_failed">Eşitleme başarısız: %1$s</string>
     <string name="odoo_sync_hint">Bu sohbetleri normal listeye kopyalar</string>
     <string name="odoo_chats_subtitle">Modülden salt okunur görünüm</string>

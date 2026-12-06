@@ -2220,6 +2220,7 @@
     <string name="odoo_filter_unread">Unread only</string>
     <string name="odoo_sync_button">Sync to phone</string>
     <string name="odoo_sync_done">%1$d chats synced</string>
+    <string name="odoo_sync_done_full">%1$d chats · %2$d messages synced</string>
     <string name="odoo_sync_failed">Sync failed: %1$s</string>
     <string name="odoo_sync_hint">Copies these chats into the normal list</string>
     <string name="odoo_chats_subtitle">Read-only view straight from the module</string>

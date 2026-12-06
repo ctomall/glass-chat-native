@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.41] - 2026-12-06
+
+### Odoo bridge
+- Sync only pulls messages that arrived since the last run, and reports how many chats and messages it stored.
 ## [0.2.40] - 2026-12-06
 
 ### Chat composer

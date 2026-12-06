@@ -33,7 +33,7 @@ class OdooSyncTest {
         private val messages: Map<String, List<OdooBridge.Message>>,
     ) : OdooRepository {
         override suspend fun chats() = Result.success(chats)
-        override suspend fun messages(chatKey: String) = Result.success(messages[chatKey].orEmpty())
+        override suspend fun messages(chatKey: String, since: String) = Result.success(messages[chatKey].orEmpty())
         override suspend fun send(chatKey: String, text: String) = Result.success("")
     }
 
@@ -66,7 +66,7 @@ class OdooSyncTest {
         // A local chat that must survive untouched.
         dao.upsertChat(ChatEntity(jid = chatKey, name = "Local", provider = "local"))
 
-        assertEquals(1, OdooSync.sync(dao, repo, now = 3000L).getOrThrow())
+        assertEquals(1, OdooSync.sync(dao, repo, now = 3000L).getOrThrow().chats)
 
         val odooJid = OdooSync.localJidFor(chatKey)
         val odooChat = dao.getChat(odooJid)
@@ -96,5 +96,42 @@ class OdooSyncTest {
         // Nothing was written under the raw key.
         assertTrue(dao.getMessagesForChat(chatKey).isEmpty())
         assertNull(dao.getChat("odoo:missing@s.whatsapp.net"))
+    }
+    @Test
+    fun secondSyncOnlyAsksForMessagesAfterTheCursor() = runBlocking {
+        val asked = mutableListOf<String>()
+        val cursor = object : OdooSync.SyncCursor {
+            val seen = HashMap<String, String>()
+            override fun since(chatKey: String) = seen[chatKey] ?: ""
+            override fun remember(chatKey: String, lastMessageId: String) {
+                if (lastMessageId.isNotBlank()) seen[chatKey] = lastMessageId
+            }
+        }
+        val incremental = object : OdooRepository {
+            override suspend fun chats() = Result.success(listOf(OdooBridge.Chat(chatKey, "Cliente SP", 0)))
+            override suspend fun messages(chatKey: String, since: String): Result<List<OdooBridge.Message>> {
+                asked += since
+                return Result.success(
+                    if (since.isBlank()) {
+                        listOf(
+                            OdooBridge.Message("m1", chatKey, false, "Cliente", "Oi", 1000),
+                            OdooBridge.Message("m2", chatKey, true, "Me", "Olá", 2000),
+                        )
+                    } else {
+                        listOf(OdooBridge.Message("m3", chatKey, false, "Cliente", "Novo", 3000))
+                    }
+                )
+            }
+            override suspend fun send(chatKey: String, text: String) = Result.success("")
+        }
+
+        val dao = db.waDao()
+        val first = OdooSync.sync(dao, incremental, now = 3000L, cursor = cursor).getOrThrow()
+        val second = OdooSync.sync(dao, incremental, now = 4000L, cursor = cursor).getOrThrow()
+
+        assertEquals(listOf("", "m2"), asked)
+        assertEquals(2, first.messages)
+        assertEquals(1, second.messages)
+        assertEquals(3, dao.getMessagesForChat(OdooSync.localJidFor(chatKey)).size)
     }
 }

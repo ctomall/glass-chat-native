@@ -34,7 +34,7 @@ class OdooBrowserTest {
         private val sendResult: Result<String> = Result.success("sent-1"),
     ) : OdooRepository {
         override suspend fun chats() = chats
-        override suspend fun messages(chatKey: String) = messages
+        override suspend fun messages(chatKey: String, since: String) = messages
         override suspend fun send(chatKey: String, text: String) = sendResult
     }
 
@@ -120,7 +120,7 @@ class OdooBrowserTest {
                     OdooChatsScreen(
                         repo = FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)),
                         onBack = {},
-                        syncToLocal = { Result.success(2) },
+                        syncToLocal = { Result.success(OdooSync.SyncResult(chats = 2, messages = 5)) },
                     )
                 }
             }
@@ -130,7 +130,7 @@ class OdooBrowserTest {
         compose.onNodeWithText("Sync to phone").performClick()
         compose.waitForIdle()
 
-        compose.onNodeWithText("2 chats synced").assertExists()
+        compose.onNodeWithText("2 chats · 5 messages synced").assertExists()
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-sync.png")
     }
 
