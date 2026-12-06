@@ -2063,6 +2063,13 @@
     <string name="glassx_ai_title">AI 助手</string>
     <string name="ai_settings_title">AI 助手设置</string>
     <string name="odoo_settings_title">Odoo 桥接</string>
+    <string name="bridge_modes_title">连接方式</string>
+    <string name="bridge_modes_hint">两种可以同时配置，本机桥仍是默认。</string>
+    <string name="bridge_modes_local">本机协议桥</string>
+    <string name="bridge_modes_local_off">未配对</string>
+    <string name="bridge_modes_odoo">Odoo 协议桥</string>
+    <string name="bridge_modes_odoo_on">已配置 · Odoo</string>
+    <string name="bridge_modes_odoo_off">尚未配置</string>
     <string name="odoo_chats_title">Odoo 会话</string>
     <string name="odoo_chats_subtitle">直接读取自研模块，只读</string>
     <string name="odoo_chats_refresh">刷新</string>

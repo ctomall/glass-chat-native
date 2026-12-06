@@ -2108,6 +2108,13 @@
     <string name="username_open_chat">Apri chat</string>
     <string name="username_search">Cerca</string>
     <string name="odoo_settings_title">Ponte Odoo</string>
+    <string name="bridge_modes_title">Modalità di connessione</string>
+    <string name="bridge_modes_hint">Si possono configurare entrambe; il ponte locale resta predefinito.</string>
+    <string name="bridge_modes_local">Ponte del telefono</string>
+    <string name="bridge_modes_local_off">Non associato</string>
+    <string name="bridge_modes_odoo">Ponte Odoo</string>
+    <string name="bridge_modes_odoo_on">Configurato · Odoo</string>
+    <string name="bridge_modes_odoo_off">Non configurato</string>
     <string name="odoo_chats_title">Chat Odoo</string>
     <string name="odoo_chats_subtitle">Vista in sola lettura dal modulo</string>
     <string name="odoo_chats_refresh">Aggiorna</string>

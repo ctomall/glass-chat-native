@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.32] - 2026-12-06
+
+### Dual mode
+- New Connection modes card in Settings: see at a glance whether the on-phone bridge is paired and whether the Odoo bridge is configured.
 ## [0.2.31] - 2026-12-06
 
 ### Odoo bridge

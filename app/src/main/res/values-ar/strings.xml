@@ -2094,6 +2094,13 @@
     <string name="username_open_chat">فتح الدردشة</string>
     <string name="username_search">بحث</string>
     <string name="odoo_settings_title">جسر Odoo</string>
+    <string name="bridge_modes_title">أوضاع الاتصال</string>
+    <string name="bridge_modes_hint">يمكن إعداد الاثنين معًا، ويبقى الجسر المحلي هو الافتراضي.</string>
+    <string name="bridge_modes_local">جسر الهاتف</string>
+    <string name="bridge_modes_local_off">غير مقترن</string>
+    <string name="bridge_modes_odoo">جسر Odoo</string>
+    <string name="bridge_modes_odoo_on">تم الإعداد · Odoo</string>
+    <string name="bridge_modes_odoo_off">لم يُعد بعد</string>
     <string name="odoo_chats_title">محادثات Odoo</string>
     <string name="odoo_chats_subtitle">عرض للقراءة فقط من الوحدة</string>
     <string name="odoo_chats_refresh">تحديث</string>
