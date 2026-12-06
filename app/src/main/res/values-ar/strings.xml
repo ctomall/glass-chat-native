@@ -2113,6 +2113,9 @@
     <string name="odoo_chats_empty">لا توجد محادثات</string>
     <string name="odoo_thread_empty">لا توجد رسائل بعد</string>
     <string name="odoo_thread_hint">رسالة</string>
+    <string name="composer_ai_summary">تلخيص</string>
+    <string name="composer_ai_replies">اقتراح</string>
+    <string name="composer_ai_translate">ترجمة</string>
     <string name="odoo_thread_send">إرسال</string>
     <string name="odoo_chats_open">فتح محادثات Odoo</string>
     <string name="odoo_chats_loading">جارٍ التحميل…</string>

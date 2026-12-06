@@ -3,6 +3,7 @@ package com.wa.beastclient.ui.components
 import android.app.Application
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -85,7 +86,7 @@ class OdooBrowserTest {
         compose.onNodeWithText("Cliente SP").performClick()
         compose.waitForIdle()
 
-        compose.onNodeWithText("Message").performTextInput("Confirmado, envio hoje.")
+        compose.onNode(hasSetTextAction()).performTextInput("Confirmado, envio hoje.")
         compose.onNodeWithContentDescription("Send").performClick()
         compose.waitForIdle()
 
@@ -101,7 +102,7 @@ class OdooBrowserTest {
         compose.onNodeWithText("Cliente SP").performClick()
         compose.waitForIdle()
 
-        compose.onNodeWithText("Message").performTextInput("Teste")
+        compose.onNode(hasSetTextAction()).performTextInput("Teste")
         compose.onNodeWithContentDescription("Send").performClick()
         compose.waitForIdle()
 

@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.37] - 2026-12-06
+
+### Composer
+- The Odoo thread composer grows when you type and shows Summarise, Suggest and Translate chips that open the assistant sheet.
 ## [0.2.36] - 2026-12-06
 
 ### Dual mode
