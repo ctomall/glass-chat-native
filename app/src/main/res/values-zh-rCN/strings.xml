@@ -2069,6 +2069,7 @@
     <string name="ai_settings_models_refresh">刷新</string>
     <string name="ai_settings_models_failed">拉取模型失败（HTTP %1$d）</string>
     <string name="ai_settings_models_empty">端点没有返回任何模型</string>
+    <string name="ai_settings_entry_configured">已配置 · %1$s</string>
     <string name="ai_settings_section_behaviour">行为</string>
     <string name="ai_settings_status_ready">已配置</string>
     <string name="ai_settings_status_missing">尚未配置</string>

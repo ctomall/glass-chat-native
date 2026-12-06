@@ -28,6 +28,11 @@ class AiSettingsScreenTest {
     @get:Rule
     val compose = createComposeRule()
 
+    @org.junit.After
+    fun clearEndpoint() {
+        GlassxAi.clear(GlassxAi.prefs(RuntimeEnvironment.getApplication()))
+    }
+
     private fun render(onBack: () -> Unit = {}, test: (suspend () -> Result<Long>)? = null) {
         compose.setContent {
             WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
@@ -134,5 +139,23 @@ class AiSettingsScreenTest {
         compose.waitForIdle()
 
         compose.onNodeWithText("gpt-4.1").assertExists()
+    }
+
+    @Test
+    fun entryCardShowsTheConfiguredModel() {
+        GlassxAi.save(GlassxAi.prefs(RuntimeEnvironment.getApplication()), "https://example.test/v1", "test-key", "gpt-4.1")
+        compose.setContent {
+            WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
+                androidx.compose.material3.Surface(
+                    modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+                    color = com.wa.beastclient.ui.theme.LocalWaColors.current.appSurface,
+                ) {
+                    AiSettingsEntryCard()
+                }
+            }
+        }
+
+        compose.onNodeWithText("Configured · gpt-4.1").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/ai-settings-entry-configured.png")
     }
 }

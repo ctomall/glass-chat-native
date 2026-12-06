@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.28] - 2026-12-06
+
+### AI assistant
+- The AI row in Settings now names the model in use (for example "Configured · gpt-4.1") instead of the generic hint, and refreshes after you change it.
 ## [0.2.27] - 2026-12-06
 
 ### AI assistant
