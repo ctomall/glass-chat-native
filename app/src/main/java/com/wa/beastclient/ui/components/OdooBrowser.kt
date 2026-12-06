@@ -78,6 +78,8 @@ fun OdooChatsScreen(
     var loading by remember { mutableStateOf(true) }
     var error by remember { mutableStateOf<String?>(null) }
     var chats by remember { mutableStateOf<List<OdooBridge.Chat>>(emptyList()) }
+    var query by remember { mutableStateOf("") }
+    var unreadOnly by remember { mutableStateOf(false) }
     var syncing by remember { mutableStateOf(false) }
     var syncStatus by remember { mutableStateOf<String?>(null) }
 
@@ -142,6 +144,23 @@ fun OdooChatsScreen(
                 Icon(Icons.Rounded.Refresh, contentDescription = appString(R.string.odoo_chats_refresh), tint = colors.brightGreen)
             }
         }
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            androidx.compose.material3.OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                placeholder = { Text(appString(R.string.odoo_chats_search_hint), fontSize = WuppTextSize.BodySmall) },
+                singleLine = true,
+                shape = RoundedCornerShape(WuppRadius.Large),
+                modifier = Modifier.weight(1f),
+            )
+            FilterPill(appString(R.string.odoo_filter_all), active = !unreadOnly, colors = colors) { unreadOnly = false }
+            FilterPill(appString(R.string.odoo_filter_unread), active = unreadOnly, colors = colors) { unreadOnly = true }
+        }
+
         if (syncToLocal != null) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp),
@@ -159,6 +178,12 @@ fun OdooChatsScreen(
         }
 
 
+
+    val visibleChats = chats.filter { chat ->
+        (chat.name.contains(query, ignoreCase = true) || chat.key.contains(query, ignoreCase = true)) &&
+            (!unreadOnly || chat.unread > 0)
+    }
+
         when {
             loading -> CenterBox {
                 CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = colors.brightGreen)
@@ -175,7 +200,7 @@ fun OdooChatsScreen(
                     modifier = Modifier.padding(top = 10.dp).clickable { load() },
                 )
             }
-            chats.isEmpty() -> CenterBox {
+            visibleChats.isEmpty() -> CenterBox {
                 Text(appString(R.string.odoo_chats_empty), color = colors.textSecondary, fontSize = WuppTextSize.BodySmall)
             }
             else -> LazyColumn(
@@ -183,7 +208,7 @@ fun OdooChatsScreen(
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                items(chats, key = { it.key }) { chat ->
+                items(visibleChats, key = { it.key }) { chat ->
                     ChatRow(chat, colors) { openChat = chat }
                 }
             }
@@ -192,7 +217,30 @@ fun OdooChatsScreen(
 }
 
 @Composable
-private fun ChatRow(chat: OdooBridge.Chat, colors: com.wa.beastclient.ui.theme.WaColors, onClick: () -> Unit) {
+private fun FilterPill(
+    label: String,
+    active: Boolean,
+    colors: com.wa.beastclient.ui.theme.WaColors,
+    onClick: () -> Unit,
+) {
+    Text(
+        label,
+        color = if (active) colors.appSurface else colors.textSecondary,
+        fontSize = WuppTextSize.Caption,
+        fontWeight = FontWeight.Medium,
+        modifier = Modifier
+            .background(
+                if (active) colors.brightGreen else colors.textSecondary.copy(alpha = 0.12f),
+                RoundedCornerShape(50),
+            )
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 5.dp),
+    )
+}
+
+@Composable
+private fun ChatRow(
+chat: OdooBridge.Chat, colors: com.wa.beastclient.ui.theme.WaColors, onClick: () -> Unit) {
     val cardColor = if (colors.isDark) Color(0xFF1A1B1E) else colors.elevatedBar
     Surface(
         shape = RoundedCornerShape(WuppRadius.XLarge),

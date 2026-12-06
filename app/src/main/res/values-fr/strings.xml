@@ -2117,6 +2117,9 @@
     <string name="bridge_modes_odoo_on">Configuré · Odoo</string>
     <string name="bridge_modes_odoo_off">Pas encore configuré</string>
     <string name="odoo_chats_title">Discussions Odoo</string>
+    <string name="odoo_chats_search_hint">Rechercher</string>
+    <string name="odoo_filter_all">Tous</string>
+    <string name="odoo_filter_unread">Non lus seulement</string>
     <string name="odoo_sync_button">Synchroniser sur le téléphone</string>
     <string name="odoo_sync_done">%1$d discussions synchronisées</string>
     <string name="odoo_sync_failed">Échec de synchronisation : %1$s</string>

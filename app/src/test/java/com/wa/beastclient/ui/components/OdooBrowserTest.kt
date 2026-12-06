@@ -135,6 +135,31 @@ class OdooBrowserTest {
     }
 
     @Test
+    fun searchFiltersTheChats() {
+        render(FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)))
+
+        compose.waitForIdle()
+        compose.onNode(hasSetTextAction()).performTextInput("Loja")
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Loja Rio").assertExists()
+        compose.onNodeWithText("Cliente SP").assertDoesNotExist()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-chats-search.png")
+    }
+
+    @Test
+    fun unreadFilterHidesReadChats() {
+        render(FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)))
+
+        compose.waitForIdle()
+        compose.onNodeWithText("Unread only").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Cliente SP").assertExists()
+        compose.onNodeWithText("Loja Rio").assertDoesNotExist()
+    }
+
+    @Test
     fun showsEmptyState() {
         render(FakeRepo(Result.success(emptyList()), Result.success(emptyList())))
 
