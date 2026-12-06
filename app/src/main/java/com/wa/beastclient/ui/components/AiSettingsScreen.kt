@@ -1,6 +1,7 @@
 package com.wa.beastclient.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,10 +23,13 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -64,6 +68,7 @@ import kotlinx.coroutines.launch
 fun AiSettingsScreen(
     onBack: () -> Unit,
     testConnection: (suspend () -> Result<Long>)? = null,
+    fetchModels: (suspend () -> Result<List<String>>)? = null,
 ) {
     val colors = LocalWaColors.current
     val context = LocalContext.current
@@ -141,7 +146,16 @@ fun AiSettingsScreen(
                     Text(appString(R.string.ai_settings_intro), color = colors.textSecondary, fontSize = WuppTextSize.Caption)
                     Field(base, appString(R.string.glassx_ai_base), "https://api.openai.com/v1", fieldShape, colors) { base = it; saved = false }
                     Field(key, appString(R.string.glassx_ai_key), "", fieldShape, colors, password = true) { key = it; saved = false }
-                    Field(model, appString(R.string.glassx_ai_model), GlassxAi.DEFAULT_MODEL, fieldShape, colors) { model = it; saved = false }
+                    ModelPicker(
+                        model = model,
+                        colors = colors,
+                        fetch = fetchModels ?: { GlassxAi.models(prefs) },
+                        onPick = { picked ->
+                            model = picked
+                            GlassxAi.save(prefs, base, key, picked)
+                            saved = true
+                        },
+                    )
 
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(
@@ -365,6 +379,122 @@ fun AiSettingsEntryCard(modifier: Modifier = Modifier) {
                 tint = colors.textSecondary,
                 modifier = Modifier.size(18.dp),
             )
+        }
+    }
+}
+/**
+ * Model picker: the list comes from the endpoint's /models route, so the user
+ * chooses instead of typing an id that may not exist.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ModelPicker(
+    model: String,
+    colors: WaColors,
+    fetch: suspend () -> Result<List<String>>,
+    onPick: (String) -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    var open by remember { mutableStateOf(false) }
+    var loading by remember { mutableStateOf(false) }
+    var options by remember { mutableStateOf<List<String>>(emptyList()) }
+    var error by remember { mutableStateOf<String?>(null) }
+
+    fun load() {
+        if (loading) return
+        loading = true
+        error = null
+        scope.launch {
+            fetch().fold(
+                onSuccess = { options = it },
+                onFailure = { error = it.message ?: it.javaClass.simpleName },
+            )
+            loading = false
+        }
+    }
+
+    Surface(
+        shape = RoundedCornerShape(WuppRadius.Large),
+        color = androidx.compose.ui.graphics.Color.Transparent,
+        border = BorderStroke(1.dp, colors.divider),
+        modifier = Modifier.fillMaxWidth().clickable { open = true; if (options.isEmpty()) load() },
+    ) {
+        Row(
+            modifier = Modifier.padding(start = 16.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(appString(R.string.ai_settings_model_label), color = colors.textSecondary, fontSize = WuppTextSize.Caption)
+                Text(model.ifBlank { appString(R.string.ai_settings_models_empty) }, color = colors.textPrimary, fontSize = WuppTextSize.BodyLarge)
+            }
+            IconButton(onClick = { open = true; load() }) {
+                Icon(
+                    androidx.compose.material.icons.Icons.Rounded.Refresh,
+                    contentDescription = appString(R.string.ai_settings_models_refresh),
+                    tint = colors.brightGreen,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+        }
+    }
+
+    if (open) {
+        ModalBottomSheet(
+            onDismissRequest = { open = false },
+            containerColor = if (colors.isDark) Color(0xFF121518) else colors.elevatedBar,
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 18.dp)
+                    .padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        appString(R.string.ai_settings_models_title),
+                        color = colors.textPrimary,
+                        fontSize = WuppTextSize.TitleLarge,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.weight(1f),
+                    )
+                    TextButton(onClick = { load() }, enabled = !loading) {
+                        Text(appString(R.string.ai_settings_models_refresh), color = colors.brightGreen, fontSize = WuppTextSize.BodySmall)
+                    }
+                }
+                if (loading) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 1.5.dp, color = colors.brightGreen)
+                        Spacer(Modifier.width(8.dp))
+                        Text(appString(R.string.ai_settings_models_loading), color = colors.textSecondary, fontSize = WuppTextSize.Caption)
+                    }
+                }
+                error?.let { Text(it, color = Color(0xFFD96459), fontSize = WuppTextSize.Caption) }
+                options.forEach { id ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onPick(id); open = false }
+                            .padding(vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            id,
+                            color = if (id == model) colors.brightGreen else colors.textPrimary,
+                            fontSize = WuppTextSize.BodyLarge,
+                            modifier = Modifier.weight(1f),
+                        )
+                        if (id == model) {
+                            Icon(
+                                androidx.compose.material.icons.Icons.Rounded.CheckCircle,
+                                contentDescription = null,
+                                tint = colors.brightGreen,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }

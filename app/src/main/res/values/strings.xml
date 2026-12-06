@@ -2206,6 +2206,12 @@
     <string name="glassx_ai_title">AI Assistant</string>
     <string name="ai_settings_title">AI Assistant settings</string>
     <string name="ai_settings_section_connection">Connection</string>
+    <string name="ai_settings_model_label">Model</string>
+    <string name="ai_settings_models_title">Choose a model</string>
+    <string name="ai_settings_models_loading">Loading models…</string>
+    <string name="ai_settings_models_refresh">Refresh</string>
+    <string name="ai_settings_models_failed">Could not list models (HTTP %1$d)</string>
+    <string name="ai_settings_models_empty">The endpoint returned no models</string>
     <string name="ai_settings_section_behaviour">Behaviour</string>
     <string name="ai_settings_status_ready">Configured</string>
     <string name="ai_settings_status_missing">Not configured yet</string>
