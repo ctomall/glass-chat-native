@@ -2117,6 +2117,10 @@
     <string name="bridge_modes_odoo_on">Configurado · Odoo</string>
     <string name="bridge_modes_odoo_off">Sin configurar</string>
     <string name="odoo_chats_title">Chats de Odoo</string>
+    <string name="odoo_sync_button">Sincronizar al teléfono</string>
+    <string name="odoo_sync_done">%1$d chats sincronizados</string>
+    <string name="odoo_sync_failed">Error al sincronizar: %1$s</string>
+    <string name="odoo_sync_hint">Copia estas conversaciones a la lista normal</string>
     <string name="odoo_chats_subtitle">Vista de solo lectura del módulo</string>
     <string name="odoo_chats_refresh">Actualizar</string>
     <string name="odoo_chats_retry">Reintentar</string>

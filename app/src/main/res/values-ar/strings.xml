@@ -2103,6 +2103,10 @@
     <string name="bridge_modes_odoo_on">تم الإعداد · Odoo</string>
     <string name="bridge_modes_odoo_off">لم يُعد بعد</string>
     <string name="odoo_chats_title">محادثات Odoo</string>
+    <string name="odoo_sync_button">مزامنة مع الهاتف</string>
+    <string name="odoo_sync_done">%1$d محادثة متزامنة</string>
+    <string name="odoo_sync_failed">فشل المزامنة: %1$s</string>
+    <string name="odoo_sync_hint">انسخ هذه المحادثات إلى القائمة العادية</string>
     <string name="odoo_chats_subtitle">عرض للقراءة فقط من الوحدة</string>
     <string name="odoo_chats_refresh">تحديث</string>
     <string name="odoo_chats_retry">إعادة المحاولة</string>

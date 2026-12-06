@@ -109,6 +109,31 @@ class OdooBrowserTest {
     }
 
     @Test
+    fun syncButtonReportsTheCount() {
+        compose.setContent {
+            WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
+                androidx.compose.material3.Surface(
+                    modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+                    color = com.wa.beastclient.ui.theme.LocalWaColors.current.appSurface,
+                ) {
+                    OdooChatsScreen(
+                        repo = FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)),
+                        onBack = {},
+                        syncToLocal = { Result.success(2) },
+                    )
+                }
+            }
+        }
+
+        compose.waitForIdle()
+        compose.onNodeWithText("Sync to phone").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("2 chats synced").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-sync.png")
+    }
+
+    @Test
     fun showsEmptyState() {
         render(FakeRepo(Result.success(emptyList()), Result.success(emptyList())))
 

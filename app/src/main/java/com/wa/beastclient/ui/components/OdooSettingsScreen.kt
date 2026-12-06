@@ -220,7 +220,11 @@ fun OdooSettingsScreen(
             properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
         ) {
             Surface(modifier = Modifier.fillMaxSize(), color = colors.appSurface) {
-                OdooChatsScreen(repo = OdooBridgeRepository(prefs), onBack = { browsing = false })
+                OdooChatsScreen(
+                    repo = OdooBridgeRepository(prefs),
+                    onBack = { browsing = false },
+                    syncToLocal = { OdooSync.sync(OdooSync.dao(context), OdooBridgeRepository(prefs)) },
+                )
             }
         }
     }
