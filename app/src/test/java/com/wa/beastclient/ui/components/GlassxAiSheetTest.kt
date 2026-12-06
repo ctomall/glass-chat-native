@@ -50,6 +50,31 @@ class GlassxAiSheetTest {
     }
 
     @Test
+    fun initialActionRunsTheChosenMode() {
+        // No endpoint configured, so SUMMARY falls back to the on-device summary.
+        val many = (1..8).map { i ->
+            GlassxAi.Line(i % 2 == 0, "Cliente", "mensagem $i sobre o pedido de 500 unidades")
+        }
+        compose.setContent {
+            WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
+                GlassxAiSheet(
+                    chatTitle = "Cliente",
+                    lines = many,
+                    draft = "",
+                    colors = LocalWaColors.current,
+                    onDismiss = {},
+                    onUseDraft = {},
+                    initialAction = ComposerAiAction.SUMMARY,
+                )
+            }
+        }
+
+        compose.waitForIdle()
+        compose.onNodeWithText("8 messages, 4 from the other side. Key lines:", substring = true).assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/ai-sheet-autorun.png")
+    }
+
+    @Test
     fun offersBothTranslationModesAndShowsPartnerLanguage() {
         renderSheet()
 

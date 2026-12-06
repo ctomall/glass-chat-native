@@ -26,7 +26,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -317,6 +319,7 @@ fun GlassxAiSheet(
     colors: WaColors,
     onDismiss: () -> Unit,
     onUseDraft: (String) -> Unit,
+    initialAction: ComposerAiAction? = null,
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val scope = rememberCoroutineScope()
@@ -359,6 +362,17 @@ fun GlassxAiSheet(
     }
 
     val needsDraft = draft.isBlank()
+
+    // A chip in the composer opens the sheet with its mode already running.
+    LaunchedEffect(initialAction) {
+        when (initialAction) {
+            ComposerAiAction.SUMMARY -> run(AiMode.SUMMARY)
+            ComposerAiAction.REPLIES -> run(AiMode.REPLIES)
+            ComposerAiAction.POLISH -> run(AiMode.POLISH)
+            ComposerAiAction.TRANSLATE -> run(AiMode.TRANSLATE)
+            null -> Unit
+        }
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
