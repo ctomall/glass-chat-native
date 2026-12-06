@@ -2100,6 +2100,8 @@
     <string name="odoo_chats_retry">إعادة المحاولة</string>
     <string name="odoo_chats_empty">لا توجد محادثات</string>
     <string name="odoo_thread_empty">لا توجد رسائل بعد</string>
+    <string name="odoo_thread_hint">رسالة</string>
+    <string name="odoo_thread_send">إرسال</string>
     <string name="odoo_chats_open">فتح محادثات Odoo</string>
     <string name="odoo_chats_loading">جارٍ التحميل…</string>
     <string name="odoo_settings_intro">اقرأ المحادثات والرسائل من وحدة Odoo الخاصة بك، أو أرسل عبرها.</string>

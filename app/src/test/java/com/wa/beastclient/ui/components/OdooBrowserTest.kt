@@ -3,9 +3,11 @@ package com.wa.beastclient.ui.components
 import android.app.Application
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.wa.beastclient.ui.theme.WuppTheme
 import org.junit.Rule
@@ -28,9 +30,11 @@ class OdooBrowserTest {
     private class FakeRepo(
         private val chats: Result<List<OdooBridge.Chat>>,
         private val messages: Result<List<OdooBridge.Message>>,
+        private val sendResult: Result<String> = Result.success("sent-1"),
     ) : OdooRepository {
         override suspend fun chats() = chats
         override suspend fun messages(chatKey: String) = messages
+        override suspend fun send(chatKey: String, text: String) = sendResult
     }
 
     private val sampleChats = listOf(
@@ -71,6 +75,37 @@ class OdooBrowserTest {
         compose.onNodeWithText("Bom dia, chegou o pedido?").assertExists()
         compose.onNodeWithText("Chegou sim, envio hoje.").assertExists()
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-thread.png")
+    }
+
+    @Test
+    fun sendsAMessageFromTheThread() {
+        render(FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)))
+
+        compose.waitForIdle()
+        compose.onNodeWithText("Cliente SP").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Message").performTextInput("Confirmado, envio hoje.")
+        compose.onNodeWithContentDescription("Send").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Confirmado, envio hoje.").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-thread-sent.png")
+    }
+
+    @Test
+    fun sendFailureIsReported() {
+        render(FakeRepo(Result.success(sampleChats), Result.success(sampleMessages), Result.failure(IllegalStateException("HTTP 502"))))
+
+        compose.waitForIdle()
+        compose.onNodeWithText("Cliente SP").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Message").performTextInput("Teste")
+        compose.onNodeWithContentDescription("Send").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("HTTP 502").assertExists()
     }
 
     @Test

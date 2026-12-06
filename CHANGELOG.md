@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.31] - 2026-12-06
+
+### Odoo bridge
+- Reply from the Odoo thread: a composer sends through the module and shows the message on success.
 ## [0.2.30] - 2026-12-06
 
 ### Odoo bridge
