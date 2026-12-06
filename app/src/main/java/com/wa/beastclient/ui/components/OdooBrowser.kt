@@ -243,6 +243,7 @@ fun OdooThreadScreen(
     var error by remember { mutableStateOf<String?>(null) }
     var messages by remember { mutableStateOf<List<OdooBridge.Message>>(emptyList()) }
     var draft by remember { mutableStateOf("") }
+    var aiAction by remember { mutableStateOf<ComposerAiAction?>(null) }
     var sending by remember { mutableStateOf(false) }
     var sendError by remember { mutableStateOf<String?>(null) }
 
@@ -332,33 +333,24 @@ fun OdooThreadScreen(
         }
 
         sendError?.let { Text(it, color = Color(0xFFD96459), fontSize = WuppTextSize.Caption, modifier = Modifier.padding(horizontal = 14.dp)) }
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            androidx.compose.material3.OutlinedTextField(
-                value = draft,
-                onValueChange = { draft = it },
-                modifier = Modifier.weight(1f),
-                placeholder = { Text(appString(R.string.odoo_thread_hint), fontSize = WuppTextSize.BodySmall) },
-                shape = RoundedCornerShape(WuppRadius.Large),
-                maxLines = 4,
+        AiComposerBar(
+            draft = draft,
+            placeholder = appString(R.string.odoo_thread_hint),
+            sending = sending,
+            onDraftChange = { draft = it },
+            onSend = { send() },
+            onAiAction = { aiAction = it },
+        )
+
+        if (aiAction != null) {
+            GlassxAiSheet(
+                chatTitle = chat.name.ifBlank { chat.key },
+                lines = messages.map { m -> GlassxAi.Line(m.fromMe, if (m.fromMe) "" else m.sender, m.text) },
+                draft = draft,
+                colors = colors,
+                onDismiss = { aiAction = null },
+                onUseDraft = { picked -> draft = picked; aiAction = null },
             )
-            IconButton(
-                onClick = { send() },
-                enabled = draft.isNotBlank() && !sending,
-            ) {
-                if (sending) {
-                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = colors.brightGreen)
-                } else {
-                    Icon(
-                        androidx.compose.material.icons.Icons.AutoMirrored.Rounded.Send,
-                        contentDescription = appString(R.string.odoo_thread_send),
-                        tint = if (draft.isNotBlank()) colors.brightGreen else colors.textSecondary,
-                    )
-                }
-            }
         }
     }
 }
