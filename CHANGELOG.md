@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.23] - 2026-12-06
+
+### AI assistant
+- New AI settings page behind Settings: endpoint, API key, model, a connection test that shows the round trip, and switches for the bubble translate button and contact-language detection.
 ## [0.2.22] - 2026-12-06
 
 ### Fixes
