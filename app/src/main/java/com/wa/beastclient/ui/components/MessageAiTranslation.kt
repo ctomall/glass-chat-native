@@ -1,12 +1,19 @@
 package com.wa.beastclient.ui.components
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -31,8 +38,10 @@ import kotlinx.coroutines.launch
  * The "translate this bubble" affordance. It sits right under an incoming
  * message so the button follows the bubble instead of hiding in a sheet.
  *
- * [translate] is injectable so the state machine can be tested without an
- * endpoint; in the app it defaults to the configured AI provider.
+ * The chip is only drawn when an endpoint is configured and the switch in AI
+ * settings is on; otherwise every bubble would carry a button that can only
+ * fail. [translate] is injectable so the state machine can be tested without a
+ * network.
  */
 @Composable
 fun MessageAiTranslationLine(
@@ -43,37 +52,59 @@ fun MessageAiTranslationLine(
 ) {
     val colors = LocalWaColors.current
     val context = LocalContext.current
-    if (!GlassxAi.bubbleTranslateEnabled(GlassxAi.prefs(context))) return
+    val prefs = remember { GlassxAi.prefs(context) }
+    // An injected translator means the caller brings its own availability rules
+    // (tests do this); only the production path checks the switches.
+    if (translate == null && (!GlassxAi.bubbleTranslateEnabled(prefs) || !GlassxAi.configured(prefs))) return
+
     val scope = rememberCoroutineScope()
     val runTranslate: suspend (String) -> String? = translate ?: { input ->
-        runCatching { GlassxAi.translate(GlassxAi.prefs(context), input) }.getOrNull()
+        runCatching { GlassxAi.translate(prefs, input) }.getOrNull()
     }
     var state by remember(messageId) { mutableStateOf<AiLineState>(AiLineState.Idle) }
+
+    fun start() {
+        state = AiLineState.Busy
+        scope.launch {
+            val out = runTranslate(text)
+            state = if (out.isNullOrBlank()) AiLineState.Failed else AiLineState.Done(out)
+        }
+    }
 
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         when (val current = state) {
             is AiLineState.Idle -> {
-                TextButton(
-                    onClick = {
-                        state = AiLineState.Busy
-                        scope.launch {
-                            val out = runTranslate(text)
-                            state = if (out.isNullOrBlank()) AiLineState.Failed else AiLineState.Done(out)
-                        }
-                    },
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 6.dp, vertical = 0.dp),
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = colors.brightGreen.copy(alpha = 0.10f),
+                    border = BorderStroke(0.5.dp, colors.brightGreen.copy(alpha = 0.35f)),
+                    modifier = Modifier
+                        .padding(start = 2.dp, top = 2.dp)
+                        .clickable { start() },
                 ) {
-                    Text(
-                        appString(R.string.chat_ai_translate_action),
-                        color = colors.accentGreen,
-                        fontSize = WuppTextSize.Caption,
-                        fontWeight = FontWeight.Medium,
-                    )
+                    Row(
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            Icons.Rounded.Translate,
+                            contentDescription = null,
+                            tint = colors.brightGreen,
+                            modifier = Modifier.size(12.dp),
+                        )
+                        Spacer(Modifier.width(4.dp))
+                        Text(
+                            appString(R.string.chat_ai_translate_action),
+                            color = colors.brightGreen,
+                            fontSize = WuppTextSize.Caption,
+                            fontWeight = FontWeight.Medium,
+                        )
+                    }
                 }
             }
             is AiLineState.Busy -> {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 6.dp)) {
-                    CircularProgressIndicator(Modifier.size(12.dp), strokeWidth = 1.5.dp, color = colors.accentGreen)
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 4.dp)) {
+                    CircularProgressIndicator(Modifier.size(12.dp), strokeWidth = 1.5.dp, color = colors.brightGreen)
                     Spacer(Modifier.width(6.dp))
                     Text(appString(R.string.chat_ai_translate_working), color = colors.textSecondary, fontSize = WuppTextSize.Caption)
                 }
@@ -89,24 +120,18 @@ fun MessageAiTranslationLine(
                 )
             }
             is AiLineState.Failed -> {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
                         appString(R.string.chat_ai_translate_failed),
-                        color = Color(0xFFD97757),
+                        color = Color(0xFFD96459),
                         fontSize = WuppTextSize.Caption,
-                        modifier = Modifier.padding(start = 6.dp),
+                        modifier = Modifier.padding(start = 2.dp),
                     )
                     TextButton(
-                        onClick = {
-                            state = AiLineState.Busy
-                            scope.launch {
-                                val out = runTranslate(text)
-                                state = if (out.isNullOrBlank()) AiLineState.Failed else AiLineState.Done(out)
-                            }
-                        },
+                        onClick = { start() },
                         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 6.dp, vertical = 0.dp),
                     ) {
-                        Text(appString(R.string.chat_ai_translate_retry), color = colors.accentGreen, fontSize = WuppTextSize.Caption)
+                        Text(appString(R.string.chat_ai_translate_retry), color = colors.brightGreen, fontSize = WuppTextSize.Caption)
                     }
                 }
             }

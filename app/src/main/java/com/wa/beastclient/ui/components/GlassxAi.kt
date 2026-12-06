@@ -70,7 +70,7 @@ object GlassxAi {
     private const val KEY_BASE = "base"
     private const val KEY_KEY = "key"
     private const val KEY_MODEL = "model"
-    private const val DEFAULT_MODEL = "gpt-4o-mini"
+    const val DEFAULT_MODEL = "gpt-4o-mini"
     private const val KEY_BUBBLE = "bubble_translate"
     private const val KEY_AUTO_LANG = "auto_language"
 

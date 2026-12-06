@@ -2205,6 +2205,10 @@
     <!-- GlassX AI assistant -->
     <string name="glassx_ai_title">AI Assistant</string>
     <string name="ai_settings_title">AI Assistant settings</string>
+    <string name="ai_settings_section_connection">Connection</string>
+    <string name="ai_settings_section_behaviour">Behaviour</string>
+    <string name="ai_settings_status_ready">Configured</string>
+    <string name="ai_settings_status_missing">Not configured yet</string>
     <string name="ai_settings_intro">Set up an OpenAI-compatible endpoint. It is stored on this phone only.</string>
     <string name="ai_settings_bubble_toggle">Show translate button under messages</string>
     <string name="ai_settings_bubble_toggle_hint">A small Translate action under every incoming text bubble.</string>
