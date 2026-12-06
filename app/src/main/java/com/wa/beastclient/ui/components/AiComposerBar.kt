@@ -178,3 +178,33 @@ private fun AiChip(
         Text(label, color = tint, fontSize = WuppTextSize.Caption, fontWeight = FontWeight.Medium)
     }
 }
+/** The three AI chips on their own, for screens that keep their own composer. */
+@Composable
+fun ComposerAiChips(
+    visible: Boolean,
+    onAction: (ComposerAiAction) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = LocalWaColors.current
+    AnimatedVisibility(
+        visible = visible,
+        enter = fadeIn() + expandVertically(),
+        exit = fadeOut() + shrinkVertically(),
+    ) {
+        Row(
+            modifier = modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            AiChip(appString(R.string.composer_ai_summary), Icons.Rounded.AutoAwesome, colors.brightGreen) {
+                onAction(ComposerAiAction.SUMMARY)
+            }
+            AiChip(appString(R.string.composer_ai_replies), Icons.Rounded.AutoAwesome, colors.brightGreen) {
+                onAction(ComposerAiAction.REPLIES)
+            }
+            AiChip(appString(R.string.composer_ai_translate), Icons.Rounded.Translate, colors.brightGreen) {
+                onAction(ComposerAiAction.TRANSLATE)
+            }
+        }
+    }
+}

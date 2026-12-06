@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.40] - 2026-12-06
+
+### Chat composer
+- The normal chat composer now shows Summarise, Suggest and Translate chips while you type, and they run straight away.
 ## [0.2.39] - 2026-12-06
 
 ### Odoo bridge
