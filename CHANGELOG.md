@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.35] - 2026-12-06
+
+### Dual mode
+- Chats synced from Odoo carry a small ODOO label in the chat list, so both sources are easy to tell apart.
 ## [0.2.34] - 2026-12-06
 
 ### Dual mode

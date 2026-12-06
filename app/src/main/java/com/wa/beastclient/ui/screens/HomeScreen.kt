@@ -4601,6 +4601,9 @@ private fun ChatListRow(
                             modifier = Modifier.size(15.dp)
                         )
                     }
+                    if (chat.provider == "odoo") {
+                        com.wa.beastclient.ui.components.SourceBadge(provider = chat.provider)
+                    }
                     if (chat.isPinned) {
                         // Wupp-only pins (#352) use the accent so they stand apart from WhatsApp pins.
                         val localPin = chat.pinOrder < 0L
