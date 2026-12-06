@@ -2206,6 +2206,13 @@
     <string name="glassx_ai_title">AI Assistant</string>
     <string name="ai_settings_title">AI Assistant settings</string>
     <string name="odoo_settings_title">Odoo bridge</string>
+    <string name="bridge_modes_title">Connection modes</string>
+    <string name="bridge_modes_hint">Both can be set up at once; the local bridge stays the default.</string>
+    <string name="bridge_modes_local">On-phone bridge</string>
+    <string name="bridge_modes_local_off">Not paired</string>
+    <string name="bridge_modes_odoo">Odoo bridge</string>
+    <string name="bridge_modes_odoo_on">Configured · Odoo</string>
+    <string name="bridge_modes_odoo_off">Not configured</string>
     <string name="odoo_chats_title">Odoo chats</string>
     <string name="odoo_chats_subtitle">Read-only view straight from the module</string>
     <string name="odoo_chats_refresh">Refresh</string>

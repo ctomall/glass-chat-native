@@ -2103,6 +2103,13 @@
     <string name="username_open_chat">Sohbeti aç</string>
     <string name="username_search">Ara</string>
     <string name="odoo_settings_title">Odoo köprüsü</string>
+    <string name="bridge_modes_title">Bağlantı modları</string>
+    <string name="bridge_modes_hint">İkisi birlikte ayarlanabilir; yerel köprü varsayılan kalır.</string>
+    <string name="bridge_modes_local">Telefon köprüsü</string>
+    <string name="bridge_modes_local_off">Eşleştirilmedi</string>
+    <string name="bridge_modes_odoo">Odoo köprüsü</string>
+    <string name="bridge_modes_odoo_on">Yapılandırıldı · Odoo</string>
+    <string name="bridge_modes_odoo_off">Henüz yapılandırılmadı</string>
     <string name="odoo_chats_title">Odoo sohbetleri</string>
     <string name="odoo_chats_subtitle">Modülden salt okunur görünüm</string>
     <string name="odoo_chats_refresh">Yenile</string>
