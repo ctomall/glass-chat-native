@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.25] - 2026-12-06
+
+### AI assistant
+- Long translations under a bubble now collapse to two lines with a More link instead of pushing the conversation apart.
 ## [0.2.24] - 2026-12-06
 
 ### AI assistant

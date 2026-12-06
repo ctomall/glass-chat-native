@@ -48,6 +48,22 @@ class MessageAiTranslationTest {
     }
 
     @Test
+    fun longTranslationCanBeExpandedAndCollapsed() {
+        val long = "Hello, thank you for the order. The team is checking the quantities and we will confirm the delivery window tomorrow morning, plus the tracking number once it leaves the warehouse."
+        render { long }
+
+        compose.onNodeWithText("Translate").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("More").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/bubble-ai-translate-collapsed.png")
+        compose.onNodeWithText("More").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Less").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/bubble-ai-translate-expanded.png")
+    }
+
+    @Test
     fun failureOffersRetry() {
         render { null }
 
