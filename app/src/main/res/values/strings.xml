@@ -2212,6 +2212,8 @@
     <string name="odoo_chats_retry">Retry</string>
     <string name="odoo_chats_empty">No chats returned</string>
     <string name="odoo_thread_empty">No messages yet</string>
+    <string name="odoo_thread_hint">Message</string>
+    <string name="odoo_thread_send">Send</string>
     <string name="odoo_chats_open">Open Odoo chats</string>
     <string name="odoo_chats_loading">Loading…</string>
     <string name="odoo_settings_intro">Read chats and messages from your Odoo module, or send through it.</string>

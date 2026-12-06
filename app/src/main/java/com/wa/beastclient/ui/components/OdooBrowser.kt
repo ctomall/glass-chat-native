@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -49,13 +50,16 @@ import kotlinx.coroutines.launch
 interface OdooRepository {
     suspend fun chats(): Result<List<OdooBridge.Chat>>
     suspend fun messages(chatKey: String): Result<List<OdooBridge.Message>>
+    suspend fun send(chatKey: String, text: String): Result<String>
 }
 
-/** The real repository: reads through [OdooBridge] with the stored settings. */
+/** The real repository: reads and sends through [OdooBridge] with the stored settings. */
 class OdooBridgeRepository(private val prefs: SharedPreferences) : OdooRepository {
     override suspend fun chats(): Result<List<OdooBridge.Chat>> = runCatching { OdooBridge.chats(prefs) }
     override suspend fun messages(chatKey: String): Result<List<OdooBridge.Message>> =
         runCatching { OdooBridge.messages(prefs, chatKey) }
+    override suspend fun send(chatKey: String, text: String): Result<String> =
+        runCatching { OdooBridge.send(prefs, chatKey, text) }
 }
 
 /**
@@ -203,6 +207,9 @@ fun OdooThreadScreen(
     var loading by remember { mutableStateOf(true) }
     var error by remember { mutableStateOf<String?>(null) }
     var messages by remember { mutableStateOf<List<OdooBridge.Message>>(emptyList()) }
+    var draft by remember { mutableStateOf("") }
+    var sending by remember { mutableStateOf(false) }
+    var sendError by remember { mutableStateOf<String?>(null) }
 
     fun load() {
         loading = true
@@ -213,6 +220,30 @@ fun OdooThreadScreen(
                 onFailure = { error = it.message ?: it.javaClass.simpleName },
             )
             loading = false
+        }
+    }
+
+    fun send() {
+        val text = draft.trim()
+        if (text.isBlank() || sending) return
+        sending = true
+        sendError = null
+        scope.launch {
+            repo.send(chat.key, text).fold(
+                onSuccess = { id ->
+                    messages = messages + OdooBridge.Message(
+                        id = id.ifBlank { "local-${System.currentTimeMillis()}" },
+                        chatKey = chat.key,
+                        fromMe = true,
+                        sender = "",
+                        text = text,
+                        timestamp = System.currentTimeMillis(),
+                    )
+                    draft = ""
+                },
+                onFailure = { sendError = it.message ?: it.javaClass.simpleName },
+            )
+            sending = false
         }
     }
 
@@ -235,31 +266,63 @@ fun OdooThreadScreen(
             }
         }
 
-        when {
-            loading -> CenterBox {
-                CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = colors.brightGreen)
+        Box(modifier = Modifier.weight(1f)) {
+            when {
+                loading -> CenterBox {
+                    CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = colors.brightGreen)
+                }
+                error != null -> Column(
+                    modifier = Modifier.fillMaxWidth().padding(20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(error!!, color = Color(0xFFD96459), fontSize = WuppTextSize.BodySmall)
+                    Text(
+                        appString(R.string.odoo_chats_retry),
+                        color = colors.brightGreen,
+                        fontSize = WuppTextSize.BodySmall,
+                        modifier = Modifier.padding(top = 10.dp).clickable { load() },
+                    )
+                }
+                messages.isEmpty() -> CenterBox {
+                    Text(appString(R.string.odoo_thread_empty), color = colors.textSecondary, fontSize = WuppTextSize.BodySmall)
+                }
+                else -> LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    items(messages, key = { it.id }) { message -> MessageRow(message, colors) }
+                }
             }
-            error != null -> Column(
-                modifier = Modifier.fillMaxWidth().padding(20.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
+        }
+
+        sendError?.let { Text(it, color = Color(0xFFD96459), fontSize = WuppTextSize.Caption, modifier = Modifier.padding(horizontal = 14.dp)) }
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            androidx.compose.material3.OutlinedTextField(
+                value = draft,
+                onValueChange = { draft = it },
+                modifier = Modifier.weight(1f),
+                placeholder = { Text(appString(R.string.odoo_thread_hint), fontSize = WuppTextSize.BodySmall) },
+                shape = RoundedCornerShape(WuppRadius.Large),
+                maxLines = 4,
+            )
+            IconButton(
+                onClick = { send() },
+                enabled = draft.isNotBlank() && !sending,
             ) {
-                Text(error!!, color = Color(0xFFD96459), fontSize = WuppTextSize.BodySmall)
-                Text(
-                    appString(R.string.odoo_chats_retry),
-                    color = colors.brightGreen,
-                    fontSize = WuppTextSize.BodySmall,
-                    modifier = Modifier.padding(top = 10.dp).clickable { load() },
-                )
-            }
-            messages.isEmpty() -> CenterBox {
-                Text(appString(R.string.odoo_thread_empty), color = colors.textSecondary, fontSize = WuppTextSize.BodySmall)
-            }
-            else -> LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                items(messages, key = { it.id }) { message -> MessageRow(message, colors) }
+                if (sending) {
+                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = colors.brightGreen)
+                } else {
+                    Icon(
+                        androidx.compose.material.icons.Icons.AutoMirrored.Rounded.Send,
+                        contentDescription = appString(R.string.odoo_thread_send),
+                        tint = if (draft.isNotBlank()) colors.brightGreen else colors.textSecondary,
+                    )
+                }
             }
         }
     }

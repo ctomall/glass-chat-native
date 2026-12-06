@@ -2114,6 +2114,8 @@
     <string name="odoo_chats_retry">Réessayer</string>
     <string name="odoo_chats_empty">Aucune discussion</string>
     <string name="odoo_thread_empty">Pas encore de messages</string>
+    <string name="odoo_thread_hint">Message</string>
+    <string name="odoo_thread_send">Envoyer</string>
     <string name="odoo_chats_open">Ouvrir les discussions Odoo</string>
     <string name="odoo_chats_loading">Chargement…</string>
     <string name="odoo_settings_intro">Lisez les discussions et messages de votre module Odoo, ou envoyez via celui-ci.</string>
