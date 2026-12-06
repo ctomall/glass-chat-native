@@ -1,4 +1,9 @@
 # Changelog
+## [0.2.20] - 2026-12-06
+
+### AI assistant
+- The assistant now spots the language your contact writes in and can translate your draft into it, so replies go out in their language.
+- Added "translate their last message" for a single incoming bubble, next to the existing summary, reply suggestions and polish modes.
 ## [0.2.19] - 2026-12-06
 
 ### Improvements

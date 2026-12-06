@@ -2066,6 +2066,10 @@
     <string name="glassx_ai_mode_replies">回复建议</string>
     <string name="glassx_ai_mode_polish">润色草稿</string>
     <string name="glassx_ai_mode_translate">中英互译</string>
+    <string name="glassx_ai_mode_translate_partner">译成对方语言</string>
+    <string name="glassx_ai_mode_translate_last">翻译对方最后一条</string>
+    <string name="glassx_ai_partner_language">对方语言：%1$s</string>
+    <string name="glassx_ai_prompt_translate_to">把下面的文本翻译成%1$s。只输出译文，不要引号、不要解释。</string>
     <string name="glassx_ai_working">生成中…</string>
     <string name="glassx_ai_too_short">目前只有 %1$d 条消息，直接看一遍更快。</string>
     <string name="glassx_ai_needs_api">在下方配置 OpenAI 兼容接口后才有真正的 AI 结果。翻译和润色必须依赖它。</string>
