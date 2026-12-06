@@ -350,6 +350,7 @@ fun OdooThreadScreen(
                 colors = colors,
                 onDismiss = { aiAction = null },
                 onUseDraft = { picked -> draft = picked; aiAction = null },
+                initialAction = aiAction,
             )
         }
     }

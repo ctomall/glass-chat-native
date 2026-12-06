@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.38] - 2026-12-06
+
+### Composer
+- The composer chips now run their action straight away instead of opening the assistant and asking again.
 ## [0.2.37] - 2026-12-06
 
 ### Composer
