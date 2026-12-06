@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.22] - 2026-12-06
+
+### Fixes
+- The translate button under incoming messages was rendered inside a media-only branch, so normal text bubbles never showed it. It now sits under every incoming text bubble, and a Compose test renders a real bubble to keep it there.
 ## [0.2.21] - 2026-12-06
 
 ### AI assistant
