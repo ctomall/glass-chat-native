@@ -55,6 +55,28 @@ class AiSettingsScreenTest {
     }
 
     @Test
+    fun settingsCardOpensThePage() {
+        compose.setContent {
+            WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
+                androidx.compose.material3.Surface(
+                    modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+                    color = com.wa.beastclient.ui.theme.LocalWaColors.current.appSurface,
+                ) {
+                    AiSettingsEntryCard()
+                }
+            }
+        }
+
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/ai-settings-entry-card.png")
+        compose.onNodeWithText("AI Assistant settings").performClick()
+        compose.waitForIdle()
+
+        // Only the opened page has the endpoint field; the card alone does not.
+        compose.onNodeWithText("Base URL").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/ai-settings-entry-opened.png")
+    }
+
+    @Test
     fun connectionTestReportsRoundTrip() {
         render(test = { Result.success(42L) })
 
