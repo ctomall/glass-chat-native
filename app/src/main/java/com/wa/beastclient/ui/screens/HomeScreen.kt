@@ -316,6 +316,7 @@ import com.wa.beastclient.ui.components.ProfileEditorDialog
 import com.wa.beastclient.ui.components.SettingsBackupDialog
 import com.wa.beastclient.ui.components.SettingsBackupMode
 import com.wa.beastclient.ui.components.SettingsProfileHeaderCard
+import com.wa.beastclient.ui.components.AiSettingsScreen
 import com.wa.beastclient.ui.components.StatusComposerMode
 import com.wa.beastclient.ui.components.StatusComposerSheet
 import com.wa.beastclient.ui.components.StatusGroup
@@ -6299,6 +6300,7 @@ private fun ToolsVaultTab(
     var infoDialogContent by remember { mutableStateOf<Pair<String, String>?>(null) }
     var showAccountSwitcherSheet by remember { mutableStateOf(false) }
     var showProfileEditorDialog by remember { mutableStateOf(false) }
+    var showAiSettings by remember { mutableStateOf(false) }
     var showDiagnosticsLogsDialog by rememberSaveable { mutableStateOf(false) }
     var pendingViewOnceModeToggle by remember { mutableStateOf<Boolean?>(null) }
     // #349: (feature key, feature name, what to do after Continue)
@@ -6588,6 +6590,40 @@ private fun ToolsVaultTab(
                         avatarPath = ownAvatarPath,
                         onClick = { showProfileEditorDialog = true }
                     )
+                }
+
+                item(key = "ai_assistant_settings_entry") {
+                    val cardBg = if (colors.isDark) Color(0xFF1A1B1E) else colors.elevatedBar
+                    Surface(
+                        shape = RoundedCornerShape(WuppRadius.XLarge),
+                        color = cardBg,
+                        modifier = Modifier.fillMaxWidth().clickable { showAiSettings = true }
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Translate,
+                                contentDescription = null,
+                                tint = colors.brightGreen,
+                                modifier = Modifier.size(22.dp)
+                            )
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    appString(R.string.ai_settings_title),
+                                    color = colors.textPrimary,
+                                    fontSize = WuppTextSize.BodyLarge
+                                )
+                                Text(
+                                    appString(R.string.ai_settings_intro),
+                                    color = colors.textSecondary,
+                                    fontSize = WuppTextSize.Caption
+                                )
+                            }
+                        }
+                    }
                 }
 
                 item(key = "patch_ios_quick_group_card") {
@@ -8346,6 +8382,17 @@ private fun ToolsVaultTab(
     }
 
     if (showAccountSwitcherSheet) {
+        if (showAiSettings) {
+            androidx.compose.ui.window.Dialog(
+                onDismissRequest = { showAiSettings = false },
+                properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
+            ) {
+                Surface(modifier = Modifier.fillMaxSize(), color = colors.appSurface) {
+                    AiSettingsScreen(onBack = { showAiSettings = false })
+                }
+            }
+        }
+
         AccountSwitcherSheet(
             accounts = accounts,
             activeAccountId = activeAccountId,

@@ -71,6 +71,8 @@ object GlassxAi {
     private const val KEY_KEY = "key"
     private const val KEY_MODEL = "model"
     private const val DEFAULT_MODEL = "gpt-4o-mini"
+    private const val KEY_BUBBLE = "bubble_translate"
+    private const val KEY_AUTO_LANG = "auto_language"
 
     private val client = OkHttpClient.Builder()
         .connectTimeout(10, TimeUnit.SECONDS)
@@ -83,6 +85,37 @@ fun base(p: SharedPreferences): String = (p.getString(KEY_BASE, null) ?: "").tri
 fun key(p: SharedPreferences): String = (p.getString(KEY_KEY, null) ?: "").trim()
 fun model(p: SharedPreferences): String = (p.getString(KEY_MODEL, null) ?: "").trim().ifBlank { DEFAULT_MODEL }
     fun configured(p: SharedPreferences): Boolean = base(p).isNotBlank()
+
+    /** Whether incoming bubbles carry the small translate button. */
+    fun bubbleTranslateEnabled(p: SharedPreferences): Boolean = p.getBoolean(KEY_BUBBLE, true)
+
+    fun setBubbleTranslateEnabled(p: SharedPreferences, enabled: Boolean) {
+        p.edit().putBoolean(KEY_BUBBLE, enabled).apply()
+    }
+
+    /** Whether the assistant may guess and use the contact's language. */
+    fun autoLanguageEnabled(p: SharedPreferences): Boolean = p.getBoolean(KEY_AUTO_LANG, true)
+
+    fun setAutoLanguageEnabled(p: SharedPreferences, enabled: Boolean) {
+        p.edit().putBoolean(KEY_AUTO_LANG, enabled).apply()
+    }
+
+    /** Removes the endpoint settings; the toggles keep their state. */
+    fun clear(p: SharedPreferences) {
+        p.edit().remove(KEY_BASE).remove(KEY_KEY).remove(KEY_MODEL).apply()
+    }
+
+    /**
+     * Sends the smallest possible request so the settings page can tell the
+     * user whether the endpoint and key actually work. Returns the round-trip
+     * time in milliseconds.
+     */
+    suspend fun testConnection(p: SharedPreferences): Result<Long> = runCatching {
+        if (!configured(p)) throw IOException(appString(R.string.glassx_ai_needs_api))
+        val started = System.currentTimeMillis()
+        complete(p, "Reply with the single word: ok", "ping")
+        System.currentTimeMillis() - started
+    }
 
     fun save(p: SharedPreferences, base: String, key: String, model: String) {
         p.edit().putString(KEY_BASE, base.trim()).putString(KEY_KEY, key.trim()).putString(KEY_MODEL, model.trim()).apply()
@@ -315,7 +348,9 @@ fun GlassxAiSheet(
                     modifier = Modifier.weight(1f),
                 ) { run(AiMode.TRANSLATE) }
             }
-            val partner = remember(lines) { GlassxAi.partnerLanguage(lines) }
+            val partner = remember(lines) {
+                if (GlassxAi.autoLanguageEnabled(prefs)) GlassxAi.partnerLanguage(lines) else null
+            }
             if (partner != null) {
                 Text(
                     appString(R.string.glassx_ai_partner_language, partner.label),

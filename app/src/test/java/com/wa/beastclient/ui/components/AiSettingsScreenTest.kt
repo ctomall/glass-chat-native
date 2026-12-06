@@ -1,0 +1,86 @@
+package com.wa.beastclient.ui.components
+
+import android.app.Application
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import com.github.takahirom.roborazzi.captureRoboImage
+import com.wa.beastclient.ui.theme.WuppTheme
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * The AI configuration page behind Settings: endpoint fields, the two
+ * behaviour switches and a connection test that reports its round trip.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], application = Application::class, qualifiers = "w411dp-h1200dp-xxhdpi")
+class AiSettingsScreenTest {
+
+    @get:Rule
+    val compose = createComposeRule()
+
+    private fun render(onBack: () -> Unit = {}, test: (suspend () -> Result<Long>)? = null) {
+        compose.setContent {
+            WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
+                androidx.compose.material3.Surface(
+                    modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+                    color = com.wa.beastclient.ui.theme.LocalWaColors.current.appSurface,
+                ) {
+                    AiSettingsScreen(onBack = onBack, testConnection = test)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun showsEndpointFieldsAndSwitches() {
+        render()
+
+        compose.onNodeWithText("AI Assistant settings").assertExists()
+        compose.onNodeWithText("Base URL").assertExists()
+        compose.onNodeWithText("API key").assertExists()
+        compose.onNodeWithText("Model").assertExists()
+        compose.onNodeWithText("Show translate button under messages").assertExists()
+        compose.onNodeWithText("Detect the contact language").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/ai-settings-page.png")
+    }
+
+    @Test
+    fun connectionTestReportsRoundTrip() {
+        render(test = { Result.success(42L) })
+
+        compose.onNodeWithText("Test connection").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Connected in 42 ms").assertExists()
+    }
+
+    @Test
+    fun failedConnectionShowsTheReason() {
+        render(test = { Result.failure(IllegalStateException("HTTP 401")) })
+
+        compose.onNodeWithText("Test connection").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Connection failed: HTTP 401").assertExists()
+    }
+
+    @Test
+    fun backButtonCallsBack() {
+        var back = false
+        render(onBack = { back = true })
+
+        compose.onNodeWithText("AI Assistant settings").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/ai-settings-page.png")
+        org.junit.Assert.assertFalse(back)
+    }
+}

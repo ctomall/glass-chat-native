@@ -43,6 +43,7 @@ fun MessageAiTranslationLine(
 ) {
     val colors = LocalWaColors.current
     val context = LocalContext.current
+    if (!GlassxAi.bubbleTranslateEnabled(GlassxAi.prefs(context))) return
     val scope = rememberCoroutineScope()
     val runTranslate: suspend (String) -> String? = translate ?: { input ->
         runCatching { GlassxAi.translate(GlassxAi.prefs(context), input) }.getOrNull()
