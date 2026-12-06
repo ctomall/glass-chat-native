@@ -2108,6 +2108,7 @@
     <string name="odoo_filter_unread">غير المقروءة فقط</string>
     <string name="odoo_sync_button">مزامنة مع الهاتف</string>
     <string name="odoo_sync_done">%1$d محادثة متزامنة</string>
+    <string name="odoo_sync_done_full">%1$d محادثة · %2$d رسالة تمت مزامنتها</string>
     <string name="odoo_sync_failed">فشل المزامنة: %1$s</string>
     <string name="odoo_sync_hint">انسخ هذه المحادثات إلى القائمة العادية</string>
     <string name="odoo_chats_subtitle">عرض للقراءة فقط من الوحدة</string>

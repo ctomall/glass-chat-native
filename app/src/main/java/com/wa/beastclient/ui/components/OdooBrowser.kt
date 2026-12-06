@@ -49,15 +49,15 @@ import kotlinx.coroutines.launch
 /** Where the Odoo browser reads from; injectable so screens can be tested. */
 interface OdooRepository {
     suspend fun chats(): Result<List<OdooBridge.Chat>>
-    suspend fun messages(chatKey: String): Result<List<OdooBridge.Message>>
+    suspend fun messages(chatKey: String, since: String = ""): Result<List<OdooBridge.Message>>
     suspend fun send(chatKey: String, text: String): Result<String>
 }
 
 /** The real repository: reads and sends through [OdooBridge] with the stored settings. */
 class OdooBridgeRepository(private val prefs: SharedPreferences) : OdooRepository {
     override suspend fun chats(): Result<List<OdooBridge.Chat>> = runCatching { OdooBridge.chats(prefs) }
-    override suspend fun messages(chatKey: String): Result<List<OdooBridge.Message>> =
-        runCatching { OdooBridge.messages(prefs, chatKey) }
+    override suspend fun messages(chatKey: String, since: String): Result<List<OdooBridge.Message>> =
+        runCatching { OdooBridge.messages(prefs, chatKey, since) }
     override suspend fun send(chatKey: String, text: String): Result<String> =
         runCatching { OdooBridge.send(prefs, chatKey, text) }
 }
@@ -71,7 +71,7 @@ class OdooBridgeRepository(private val prefs: SharedPreferences) : OdooRepositor
 fun OdooChatsScreen(
     repo: OdooRepository,
     onBack: () -> Unit,
-    syncToLocal: (suspend () -> Result<Int>)? = null,
+    syncToLocal: (suspend () -> Result<OdooSync.SyncResult>)? = null,
 ) {
     val colors = LocalWaColors.current
     val scope = rememberCoroutineScope()
@@ -90,7 +90,7 @@ fun OdooChatsScreen(
         syncStatus = null
         scope.launch {
             job().fold(
-                onSuccess = { count -> syncStatus = appString(R.string.odoo_sync_done, count) },
+                onSuccess = { result -> syncStatus = appString(R.string.odoo_sync_done_full, result.chats, result.messages) },
                 onFailure = { err -> syncStatus = appString(R.string.odoo_sync_failed, err.message ?: err.javaClass.simpleName) },
             )
             syncing = false

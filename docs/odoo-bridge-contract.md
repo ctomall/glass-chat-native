@@ -40,7 +40,8 @@ A bare array is also accepted. `key` may be `jid` or `id`; `unread` defaults to 
 - `text` may be `body` instead.
 - `from_me` may be `fromMe`.
 - `timestamp` is epoch milliseconds.
-- `since` is optional: return messages newer than that id.
+- `since` is the id of the last message the app already stored; return only messages
+  after it. The app remembers one cursor per chat, so repeat syncs stay small.
 
 ### POST /api/glassx/send
 
