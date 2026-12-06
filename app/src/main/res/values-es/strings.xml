@@ -2108,6 +2108,14 @@
     <string name="username_open_chat">Abrir chat</string>
     <string name="username_search">Buscar</string>
     <string name="odoo_settings_title">Puente Odoo</string>
+    <string name="odoo_chats_title">Chats de Odoo</string>
+    <string name="odoo_chats_subtitle">Vista de solo lectura del módulo</string>
+    <string name="odoo_chats_refresh">Actualizar</string>
+    <string name="odoo_chats_retry">Reintentar</string>
+    <string name="odoo_chats_empty">No hay chats</string>
+    <string name="odoo_thread_empty">Aún no hay mensajes</string>
+    <string name="odoo_chats_open">Abrir chats de Odoo</string>
+    <string name="odoo_chats_loading">Cargando…</string>
     <string name="odoo_settings_intro">Lee chats y mensajes de tu módulo Odoo, o envía a través de él.</string>
     <string name="odoo_settings_apikey">Clave API</string>
     <string name="odoo_settings_login">Cuenta</string>

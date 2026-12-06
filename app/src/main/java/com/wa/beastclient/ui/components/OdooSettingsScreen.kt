@@ -76,6 +76,7 @@ fun OdooSettingsScreen(
     var statusOk by remember { mutableStateOf(false) }
     var saved by remember { mutableStateOf(false) }
     var configured by remember { mutableStateOf(stored.configured) }
+    var browsing by remember { mutableStateOf(false) }
 
     val cardColor = if (colors.isDark) Color(0xFF17191C) else colors.elevatedBar
     val fieldShape = RoundedCornerShape(WuppRadius.Large)
@@ -186,6 +187,11 @@ fun OdooSettingsScreen(
                             Text(message, color = colors.textSecondary, fontSize = WuppTextSize.Caption)
                         }
                     }
+                    if (configured) {
+                        TextButton(onClick = { browsing = true }) {
+                            Text(appString(R.string.odoo_chats_open), color = colors.brightGreen, fontSize = WuppTextSize.BodySmall)
+                        }
+                    }
                     if (saved) Text(appString(R.string.odoo_settings_saved), color = colors.brightGreen, fontSize = WuppTextSize.Caption)
                 }
             }
@@ -208,7 +214,18 @@ fun OdooSettingsScreen(
             }
         }
     }
+    if (browsing) {
+        androidx.compose.ui.window.Dialog(
+            onDismissRequest = { browsing = false },
+            properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
+        ) {
+            Surface(modifier = Modifier.fillMaxSize(), color = colors.appSurface) {
+                OdooChatsScreen(repo = OdooBridgeRepository(prefs), onBack = { browsing = false })
+            }
+        }
+    }
 }
+
 
 @Composable
 private fun OdooField(

@@ -1,0 +1,289 @@
+package com.wa.beastclient.ui.components
+
+import android.content.SharedPreferences
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.wa.beastclient.R
+import com.wa.beastclient.core.i18n.appString
+import com.wa.beastclient.ui.theme.LocalWaColors
+import com.wa.beastclient.ui.theme.WuppRadius
+import com.wa.beastclient.ui.theme.WuppTextSize
+import kotlinx.coroutines.launch
+
+/** Where the Odoo browser reads from; injectable so screens can be tested. */
+interface OdooRepository {
+    suspend fun chats(): Result<List<OdooBridge.Chat>>
+    suspend fun messages(chatKey: String): Result<List<OdooBridge.Message>>
+}
+
+/** The real repository: reads through [OdooBridge] with the stored settings. */
+class OdooBridgeRepository(private val prefs: SharedPreferences) : OdooRepository {
+    override suspend fun chats(): Result<List<OdooBridge.Chat>> = runCatching { OdooBridge.chats(prefs) }
+    override suspend fun messages(chatKey: String): Result<List<OdooBridge.Message>> =
+        runCatching { OdooBridge.messages(prefs, chatKey) }
+}
+
+/**
+ * Read-only list of the chats the Odoo module knows about. This is deliberately
+ * separate from the local bridge chat list: nothing here writes to the Room
+ * database, so the two modes cannot corrupt each other.
+ */
+@Composable
+fun OdooChatsScreen(
+    repo: OdooRepository,
+    onBack: () -> Unit,
+) {
+    val colors = LocalWaColors.current
+    val scope = rememberCoroutineScope()
+    var loading by remember { mutableStateOf(true) }
+    var error by remember { mutableStateOf<String?>(null) }
+    var chats by remember { mutableStateOf<List<OdooBridge.Chat>>(emptyList()) }
+    var openChat by remember { mutableStateOf<OdooBridge.Chat?>(null) }
+
+    fun load() {
+        loading = true
+        error = null
+        scope.launch {
+            repo.chats().fold(
+                onSuccess = { chats = it },
+                onFailure = { error = it.message ?: it.javaClass.simpleName },
+            )
+            loading = false
+        }
+    }
+
+    LaunchedEffect(Unit) { load() }
+
+    openChat?.let { chat ->
+        OdooThreadScreen(
+            chat = chat,
+            repo = repo,
+            onBack = { openChat = null },
+        )
+        return
+    }
+
+    Column(modifier = Modifier.fillMaxSize()) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 8.dp, top = 6.dp, bottom = 2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconButton(onClick = onBack) {
+                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, tint = colors.textPrimary)
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    appString(R.string.odoo_chats_title),
+                    color = colors.textPrimary,
+                    fontSize = WuppTextSize.TitleLarge,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Text(appString(R.string.odoo_chats_subtitle), color = colors.textSecondary, fontSize = WuppTextSize.Caption)
+            }
+            IconButton(onClick = { load() }) {
+                Icon(Icons.Rounded.Refresh, contentDescription = appString(R.string.odoo_chats_refresh), tint = colors.brightGreen)
+            }
+        }
+
+        when {
+            loading -> CenterBox {
+                CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = colors.brightGreen)
+            }
+            error != null -> Column(
+                modifier = Modifier.fillMaxWidth().padding(20.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(error!!, color = Color(0xFFD96459), fontSize = WuppTextSize.BodySmall)
+                Text(
+                    appString(R.string.odoo_chats_retry),
+                    color = colors.brightGreen,
+                    fontSize = WuppTextSize.BodySmall,
+                    modifier = Modifier.padding(top = 10.dp).clickable { load() },
+                )
+            }
+            chats.isEmpty() -> CenterBox {
+                Text(appString(R.string.odoo_chats_empty), color = colors.textSecondary, fontSize = WuppTextSize.BodySmall)
+            }
+            else -> LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                items(chats, key = { it.key }) { chat ->
+                    ChatRow(chat, colors) { openChat = chat }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChatRow(chat: OdooBridge.Chat, colors: com.wa.beastclient.ui.theme.WaColors, onClick: () -> Unit) {
+    val cardColor = if (colors.isDark) Color(0xFF1A1B1E) else colors.elevatedBar
+    Surface(
+        shape = RoundedCornerShape(WuppRadius.XLarge),
+        color = cardColor,
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Box(
+                modifier = Modifier.size(38.dp).background(colors.brightGreen.copy(alpha = 0.15f), CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    chat.name.take(1).uppercase().ifBlank { "?" },
+                    color = colors.brightGreen,
+                    fontSize = WuppTextSize.BodyLarge,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(chat.name.ifBlank { chat.key }, color = colors.textPrimary, fontSize = WuppTextSize.BodyLarge)
+                Text(chat.key, color = colors.textSecondary, fontSize = WuppTextSize.Caption)
+            }
+            if (chat.unread > 0) {
+                Box(
+                    modifier = Modifier.background(colors.brightGreen, CircleShape).padding(horizontal = 7.dp, vertical = 2.dp),
+                ) {
+                    Text(chat.unread.toString(), color = colors.appSurface, fontSize = WuppTextSize.Caption, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
+}
+
+/** The messages of one Odoo chat, newest last, with the same direction rules. */
+@Composable
+fun OdooThreadScreen(
+    chat: OdooBridge.Chat,
+    repo: OdooRepository,
+    onBack: () -> Unit,
+) {
+    val colors = LocalWaColors.current
+    val scope = rememberCoroutineScope()
+    var loading by remember { mutableStateOf(true) }
+    var error by remember { mutableStateOf<String?>(null) }
+    var messages by remember { mutableStateOf<List<OdooBridge.Message>>(emptyList()) }
+
+    fun load() {
+        loading = true
+        error = null
+        scope.launch {
+            repo.messages(chat.key).fold(
+                onSuccess = { messages = it.sortedBy { m -> m.timestamp } },
+                onFailure = { error = it.message ?: it.javaClass.simpleName },
+            )
+            loading = false
+        }
+    }
+
+    LaunchedEffect(chat.key) { load() }
+
+    Column(modifier = Modifier.fillMaxSize()) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 8.dp, top = 6.dp, bottom = 2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconButton(onClick = onBack) {
+                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, tint = colors.textPrimary)
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(chat.name.ifBlank { chat.key }, color = colors.textPrimary, fontSize = WuppTextSize.TitleLarge, fontWeight = FontWeight.SemiBold)
+                Text(chat.key, color = colors.textSecondary, fontSize = WuppTextSize.Caption)
+            }
+            IconButton(onClick = { load() }) {
+                Icon(Icons.Rounded.Refresh, contentDescription = appString(R.string.odoo_chats_refresh), tint = colors.brightGreen)
+            }
+        }
+
+        when {
+            loading -> CenterBox {
+                CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = colors.brightGreen)
+            }
+            error != null -> Column(
+                modifier = Modifier.fillMaxWidth().padding(20.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(error!!, color = Color(0xFFD96459), fontSize = WuppTextSize.BodySmall)
+                Text(
+                    appString(R.string.odoo_chats_retry),
+                    color = colors.brightGreen,
+                    fontSize = WuppTextSize.BodySmall,
+                    modifier = Modifier.padding(top = 10.dp).clickable { load() },
+                )
+            }
+            messages.isEmpty() -> CenterBox {
+                Text(appString(R.string.odoo_thread_empty), color = colors.textSecondary, fontSize = WuppTextSize.BodySmall)
+            }
+            else -> LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                items(messages, key = { it.id }) { message -> MessageRow(message, colors) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MessageRow(message: OdooBridge.Message, colors: com.wa.beastclient.ui.theme.WaColors) {
+    val bubble = if (message.fromMe) colors.outgoingBubble else colors.incomingBubble
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = if (message.fromMe) Arrangement.End else Arrangement.Start,
+    ) {
+        Surface(shape = RoundedCornerShape(WuppRadius.Large), color = bubble) {
+            Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                if (!message.fromMe && message.sender.isNotBlank()) {
+                    Text(message.sender, color = colors.brightGreen, fontSize = WuppTextSize.Caption, fontWeight = FontWeight.Medium)
+                }
+                Text(message.text, color = colors.textPrimary, fontSize = WuppTextSize.BodyLarge)
+            }
+        }
+    }
+}
+
+@Composable
+private fun CenterBox(content: @Composable () -> Unit) {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { content() }
+}
