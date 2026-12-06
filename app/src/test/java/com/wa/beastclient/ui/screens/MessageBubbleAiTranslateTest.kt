@@ -16,8 +16,9 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Regression guard for the per-bubble translate button: it has to sit under an
- * incoming text bubble, not inside one of the media-only branches.
+ * The bubble-level rule around the translate chip: it must not appear when no
+ * AI endpoint is configured, otherwise every incoming bubble shows a button
+ * that can only fail. The configured look lives in MessageAiTranslationTest.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -56,11 +57,11 @@ class MessageBubbleAiTranslateTest {
     }
 
     @Test
-    fun incomingTextBubbleShowsTranslateUnderIt() {
+    fun incomingBubbleStaysCleanWhenAiIsNotConfigured() {
         render(incoming)
 
         compose.onNodeWithText("Hi").assertExists()
-        compose.onNodeWithText("Translate").assertExists()
+        compose.onNodeWithText("Translate").assertDoesNotExist()
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/bubble-with-translate.png")
     }
 

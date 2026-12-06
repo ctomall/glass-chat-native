@@ -1,25 +1,35 @@
 package com.wa.beastclient.ui.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.Translate
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -30,20 +40,23 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.wa.beastclient.R
 import com.wa.beastclient.core.i18n.appString
+import com.wa.beastclient.ui.theme.LocalWaColors
 import com.wa.beastclient.ui.theme.WuppRadius
 import com.wa.beastclient.ui.theme.WuppTextSize
-import com.wa.beastclient.ui.theme.LocalWaColors
+import com.wa.beastclient.ui.theme.WaColors
 import kotlinx.coroutines.launch
 
 /**
- * Settings page for the AI assistant: the OpenAI-compatible endpoint, the two
- * behaviour switches, a connection test and a way to forget everything.
+ * Settings page for the AI assistant. Grouped into "connection" and
+ * "behaviour" cards, with one primary action per card so the page scans top to
+ * bottom instead of reading as one long form.
  */
 @Composable
 fun AiSettingsScreen(
@@ -62,30 +75,50 @@ fun AiSettingsScreen(
     var autoLanguage by remember { mutableStateOf(GlassxAi.autoLanguageEnabled(prefs)) }
     var testing by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
+    var statusOk by remember { mutableStateOf(false) }
     var saved by remember { mutableStateOf(false) }
+    val configured = GlassxAi.configured(prefs)
 
-    fun save() {
+    val cardColor = if (colors.isDark) Color(0xFF17191C) else colors.elevatedBar
+    val fieldShape = RoundedCornerShape(WuppRadius.Large)
+
+    fun persist() {
         GlassxAi.save(prefs, base, key, model)
         GlassxAi.setBubbleTranslateEnabled(prefs, showBubble)
         GlassxAi.setAutoLanguageEnabled(prefs, autoLanguage)
         saved = true
-        status = null
     }
 
-    Column(modifier = Modifier.fillMaxWidth()) {
+    Column(modifier = Modifier.fillMaxSize()) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 12.dp, top = 6.dp, bottom = 4.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 16.dp, top = 6.dp, bottom = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, tint = colors.textPrimary)
             }
-            Text(
-                appString(R.string.ai_settings_title),
-                color = colors.textPrimary,
-                fontSize = WuppTextSize.TitleLarge,
-                fontWeight = FontWeight.SemiBold,
-            )
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    appString(R.string.ai_settings_title),
+                    color = colors.textPrimary,
+                    fontSize = WuppTextSize.TitleLarge,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        if (configured) Icons.Rounded.CheckCircle else Icons.Rounded.CloudOff,
+                        contentDescription = null,
+                        tint = if (configured) colors.brightGreen else colors.textSecondary,
+                        modifier = Modifier.size(12.dp),
+                    )
+                    Spacer(Modifier.width(4.dp))
+                    Text(
+                        if (configured) appString(R.string.ai_settings_status_ready) else appString(R.string.ai_settings_status_missing),
+                        color = colors.textSecondary,
+                        fontSize = WuppTextSize.Caption,
+                    )
+                }
+            }
         }
 
         Column(
@@ -94,109 +127,154 @@ fun AiSettingsScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp)
                 .padding(bottom = 28.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text(appString(R.string.ai_settings_intro), color = colors.textSecondary, fontSize = WuppTextSize.BodySmall)
+            SectionLabel(appString(R.string.ai_settings_section_connection), colors)
 
-            OutlinedTextField(
-                value = base,
-                onValueChange = { base = it; saved = false },
-                label = { Text(appString(R.string.glassx_ai_base)) },
-                placeholder = { Text("https://api.openai.com/v1") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-            OutlinedTextField(
-                value = key,
-                onValueChange = { key = it; saved = false },
-                label = { Text(appString(R.string.glassx_ai_key)) },
-                visualTransformation = PasswordVisualTransformation(),
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-            OutlinedTextField(
-                value = model,
-                onValueChange = { model = it; saved = false },
-                label = { Text(appString(R.string.glassx_ai_model)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-
-            ToggleRow(
-                title = appString(R.string.ai_settings_bubble_toggle),
-                subtitle = appString(R.string.ai_settings_bubble_toggle_hint),
-                checked = showBubble,
-                colors = colors,
-                onChange = { showBubble = it; saved = false },
-            )
-            ToggleRow(
-                title = appString(R.string.ai_settings_language_toggle),
-                subtitle = appString(R.string.ai_settings_language_toggle_hint),
-                checked = autoLanguage,
-                colors = colors,
-                onChange = { autoLanguage = it; saved = false },
-            )
-
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Surface(
-                    shape = RoundedCornerShape(WuppRadius.Large),
-                    color = colors.brightGreen,
-                    modifier = Modifier.fillMaxWidth(0.55f),
+            Surface(shape = RoundedCornerShape(WuppRadius.XLarge), color = cardColor, modifier = Modifier.fillMaxWidth()) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    TextButton(
-                        onClick = {
-                            save()
-                            testing = true
-                            status = null
-                            scope.launch {
-                                val result = (testConnection ?: { GlassxAi.testConnection(prefs) }).invoke()
-                                testing = false
-                                status = result.fold(
-                                    onSuccess = { ms -> appString(R.string.ai_settings_test_ok, ms) },
-                                    onFailure = { err -> appString(R.string.ai_settings_test_failed, err.message ?: "error") },
-                                )
+                    Text(appString(R.string.ai_settings_intro), color = colors.textSecondary, fontSize = WuppTextSize.Caption)
+                    Field(base, appString(R.string.glassx_ai_base), "https://api.openai.com/v1", fieldShape, colors) { base = it; saved = false }
+                    Field(key, appString(R.string.glassx_ai_key), "", fieldShape, colors, password = true) { key = it; saved = false }
+                    Field(model, appString(R.string.glassx_ai_model), GlassxAi.DEFAULT_MODEL, fieldShape, colors) { model = it; saved = false }
+
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(
+                            onClick = {
+                                persist()
+                                testing = true
+                                status = null
+                                scope.launch {
+                                    val result = (testConnection ?: { GlassxAi.testConnection(prefs) }).invoke()
+                                    testing = false
+                                    statusOk = result.isSuccess
+                                    status = result.fold(
+                                        onSuccess = { ms -> appString(R.string.ai_settings_test_ok, ms) },
+                                        onFailure = { err -> appString(R.string.ai_settings_test_failed, err.message ?: "error") },
+                                    )
+                                }
+                            },
+                            enabled = !testing,
+                            shape = RoundedCornerShape(WuppRadius.Large),
+                            colors = ButtonDefaults.buttonColors(containerColor = colors.brightGreen, contentColor = colors.appSurface),
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            if (testing) {
+                                CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 1.5.dp, color = colors.appSurface)
+                                Spacer(Modifier.width(8.dp))
+                                Text(appString(R.string.ai_settings_testing), fontSize = WuppTextSize.BodySmall)
+                            } else {
+                                Text(appString(R.string.ai_settings_test), fontSize = WuppTextSize.BodySmall, fontWeight = FontWeight.Medium)
                             }
-                        },
-                        enabled = !testing,
-                    ) {
-                        Text(
-                            if (testing) appString(R.string.ai_settings_testing) else appString(R.string.ai_settings_test),
-                            color = colors.textPrimary,
-                            fontSize = WuppTextSize.BodySmall,
-                            fontWeight = FontWeight.Medium,
-                        )
+                        }
+                        Button(
+                            onClick = { persist() },
+                            shape = RoundedCornerShape(WuppRadius.Large),
+                            colors = ButtonDefaults.buttonColors(containerColor = colors.textPrimary.copy(alpha = 0.10f), contentColor = colors.textPrimary),
+                            modifier = Modifier.weight(0.7f),
+                        ) {
+                            Text(appString(R.string.glassx_ai_save), fontSize = WuppTextSize.BodySmall)
+                        }
+                    }
+
+                    status?.let { message ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Box(
+                                modifier = Modifier
+                                    .size(6.dp)
+                                    .background(if (statusOk) colors.brightGreen else Color(0xFFD96459), CircleShape)
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(message, color = colors.textSecondary, fontSize = WuppTextSize.Caption)
+                        }
+                    }
+                    if (saved) {
+                        Text(appString(R.string.ai_settings_saved), color = colors.brightGreen, fontSize = WuppTextSize.Caption)
                     }
                 }
-                TextButton(onClick = { save() }) {
-                    Text(appString(R.string.glassx_ai_save), color = colors.brightGreen, fontSize = WuppTextSize.BodySmall)
+            }
+
+            SectionLabel(appString(R.string.ai_settings_section_behaviour), colors)
+
+            Surface(shape = RoundedCornerShape(WuppRadius.XLarge), color = cardColor, modifier = Modifier.fillMaxWidth()) {
+                Column {
+                    ToggleRow(
+                        title = appString(R.string.ai_settings_bubble_toggle),
+                        subtitle = appString(R.string.ai_settings_bubble_toggle_hint),
+                        checked = showBubble,
+                        colors = colors,
+                    ) { showBubble = it; saved = false }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 16.dp)
+                            .height(0.5.dp)
+                            .background(colors.divider)
+                    )
+                    ToggleRow(
+                        title = appString(R.string.ai_settings_language_toggle),
+                        subtitle = appString(R.string.ai_settings_language_toggle_hint),
+                        checked = autoLanguage,
+                        colors = colors,
+                    ) { autoLanguage = it; saved = false }
                 }
             }
 
-            if (testing) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 1.5.dp, color = colors.brightGreen)
-                    Spacer(Modifier.width(8.dp))
-                    Text(appString(R.string.ai_settings_testing), color = colors.textSecondary, fontSize = WuppTextSize.Caption)
-                }
-            }
-            status?.let { Text(it, color = colors.textSecondary, fontSize = WuppTextSize.BodySmall) }
-            if (saved) Text(appString(R.string.ai_settings_saved), color = colors.brightGreen, fontSize = WuppTextSize.BodySmall)
-
-            Spacer(Modifier.height(4.dp))
             TextButton(
                 onClick = {
                     GlassxAi.clear(prefs)
                     base = ""
                     key = ""
-                    model = GlassxAi.model(prefs)
+                    model = GlassxAi.DEFAULT_MODEL
                     saved = false
+                    statusOk = false
                     status = appString(R.string.ai_settings_cleared)
                 },
+                modifier = Modifier.align(Alignment.CenterHorizontally),
             ) {
-                Text(appString(R.string.ai_settings_clear), color = androidx.compose.ui.graphics.Color(0xFFD96459), fontSize = WuppTextSize.BodySmall)
+                Text(appString(R.string.ai_settings_clear), color = Color(0xFFD96459), fontSize = WuppTextSize.BodySmall)
             }
         }
     }
+}
+
+@Composable
+private fun SectionLabel(text: String, colors: WaColors) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Icon(Icons.Rounded.Translate, contentDescription = null, tint = colors.textSecondary, modifier = Modifier.size(13.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(
+            text.uppercase(),
+            color = colors.textSecondary,
+            fontSize = WuppTextSize.Caption,
+            fontWeight = FontWeight.Medium,
+        )
+    }
+}
+
+@Composable
+private fun Field(
+    value: String,
+    label: String,
+    placeholder: String,
+    shape: RoundedCornerShape,
+    colors: WaColors,
+    password: Boolean = false,
+    onChange: (String) -> Unit,
+) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = onChange,
+        label = { Text(label, fontSize = WuppTextSize.Caption) },
+        placeholder = { if (placeholder.isNotBlank()) Text(placeholder, fontSize = WuppTextSize.Caption, color = colors.textSecondary) },
+        singleLine = true,
+        shape = shape,
+        visualTransformation = if (password) PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
 
 @Composable
@@ -204,17 +282,27 @@ private fun ToggleRow(
     title: String,
     subtitle: String,
     checked: Boolean,
-    colors: com.wa.beastclient.ui.theme.WaColors,
+    colors: WaColors,
     onChange: (Boolean) -> Unit,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(title, color = colors.textPrimary, fontSize = WuppTextSize.BodyLarge)
             Text(subtitle, color = colors.textSecondary, fontSize = WuppTextSize.Caption)
         }
-        Switch(checked = checked, onCheckedChange = onChange)
+        Spacer(Modifier.width(10.dp))
+        Switch(
+            checked = checked,
+            onCheckedChange = onChange,
+            colors = SwitchDefaults.colors(
+                checkedTrackColor = colors.brightGreen,
+                checkedThumbColor = colors.appSurface,
+                uncheckedTrackColor = colors.textSecondary.copy(alpha = 0.25f),
+                uncheckedThumbColor = colors.appSurface,
+            ),
+        )
     }
 }

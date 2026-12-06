@@ -1,4 +1,9 @@
 # Changelog
+## [0.2.24] - 2026-12-06
+
+### AI assistant
+- The AI settings page is grouped into Connection and Behaviour cards, shows whether an endpoint is configured, and keeps one primary action visible.
+- The translate chip under a message is now a small rounded button with an icon, and it only appears once an endpoint is configured, so bubbles no longer fill up with "translation failed".
 ## [0.2.23] - 2026-12-06
 
 ### AI assistant

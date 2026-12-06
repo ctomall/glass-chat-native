@@ -2062,6 +2062,10 @@
     <string name="username_search">搜索</string>
     <string name="glassx_ai_title">AI 助手</string>
     <string name="ai_settings_title">AI 助手设置</string>
+    <string name="ai_settings_section_connection">连接</string>
+    <string name="ai_settings_section_behaviour">行为</string>
+    <string name="ai_settings_status_ready">已配置</string>
+    <string name="ai_settings_status_missing">尚未配置</string>
     <string name="ai_settings_intro">配置 OpenAI 兼容端点，仅保存在本机。</string>
     <string name="ai_settings_bubble_toggle">在消息下方显示翻译按钮</string>
     <string name="ai_settings_bubble_toggle_hint">每条收到的文字消息下方显示一个小的翻译操作。</string>
