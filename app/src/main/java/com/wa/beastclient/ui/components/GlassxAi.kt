@@ -117,6 +117,55 @@ fun model(p: SharedPreferences): String = (p.getString(KEY_MODEL, null) ?: "").t
         System.currentTimeMillis() - started
     }
 
+    /**
+     * Lists the models the configured endpoint offers, so the settings page
+     * can present a picker instead of asking the user to type an id.
+     */
+    suspend fun models(p: SharedPreferences): Result<List<String>> = runCatching {
+        if (!configured(p)) throw IOException(appString(R.string.glassx_ai_needs_api))
+        val base = base(p).trim().trimEnd('/')
+        val url = if (base.endsWith("/chat/completions")) base.removeSuffix("/chat/completions") + "/models" else "$base/models"
+        val builder = Request.Builder().url(url).get()
+        key(p).takeIf { it.isNotBlank() }?.let { builder.header("Authorization", "Bearer $it") }
+        withContext(Dispatchers.IO) {
+            client.newCall(builder.build()).execute().use { response ->
+                val text = response.body.string()
+                if (!response.isSuccessful) throw IOException(appString(R.string.ai_settings_models_failed, response.code))
+                parseModelIds(text).ifEmpty { throw IOException(appString(R.string.ai_settings_models_empty)) }
+            }
+        }
+    }
+
+    /** Accepts both the usual {"data":[{"id":...}]} envelope and a bare array. */
+    internal fun parseModelIds(text: String): List<String> {
+        val ids = LinkedHashSet<String>()
+        runCatching {
+            val root = JSONObject(text)
+            val data = root.optJSONArray("data") ?: root.optJSONArray("models")
+            if (data != null) {
+                for (i in 0 until data.length()) {
+                    val item = data.optJSONObject(i) ?: continue
+                    val id = item.optString("id").ifBlank { item.optString("name") }
+                    if (id.isNotBlank()) ids.add(id)
+                }
+            }
+        }
+        if (ids.isEmpty() && text.trimStart().startsWith("[")) {
+            runCatching {
+                val arr = JSONArray(text)
+                for (i in 0 until arr.length()) {
+                    val id = arr.optString(i)
+                    if (id.isNotBlank() && id.startsWith("{")) {
+                        runCatching { JSONObject(id).optString("id") }.getOrNull()?.takeIf { it.isNotBlank() }?.let { ids.add(it) }
+                    } else if (id.isNotBlank()) {
+                        ids.add(id)
+                    }
+                }
+            }
+        }
+        return ids.toList()
+    }
+
     fun save(p: SharedPreferences, base: String, key: String, model: String) {
         p.edit().putString(KEY_BASE, base.trim()).putString(KEY_KEY, key.trim()).putString(KEY_MODEL, model.trim()).apply()
     }

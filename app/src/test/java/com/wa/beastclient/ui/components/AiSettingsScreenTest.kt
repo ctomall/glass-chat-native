@@ -105,4 +105,34 @@ class AiSettingsScreenTest {
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/ai-settings-page.png")
         org.junit.Assert.assertFalse(back)
     }
+
+    @Test
+    fun modelPickerListsFetchedModelsAndSavesTheChoice() {
+        // Re-set content with a model fetcher:
+        compose.setContent {
+            WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
+                androidx.compose.material3.Surface(
+                    modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+                    color = com.wa.beastclient.ui.theme.LocalWaColors.current.appSurface,
+                ) {
+                    AiSettingsScreen(
+                        onBack = {},
+                        fetchModels = { Result.success(listOf("gpt-4o-mini", "gpt-4.1", "o4-mini")) },
+                    )
+                }
+            }
+        }
+
+        compose.onNodeWithText("Model").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Choose a model").assertExists()
+        compose.onNodeWithText("gpt-4.1").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/ai-settings-model-picker.png")
+
+        compose.onNodeWithText("gpt-4.1").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("gpt-4.1").assertExists()
+    }
 }

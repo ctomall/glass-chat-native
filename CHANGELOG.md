@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.27] - 2026-12-06
+
+### AI assistant
+- The model is now picked from a list fetched from the endpoint's /models route instead of being typed by hand, with a refresh action in the picker.
 ## [0.2.26] - 2026-12-06
 
 ### Fixes
