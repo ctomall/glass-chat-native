@@ -105,7 +105,7 @@ fun model(p: SharedPreferences): String = (p.getString(KEY_MODEL, null) ?: "").t
         val text = complete(
             p,
             appString(R.string.glassx_ai_prompt_replies),
-            transcript(lines.takeLast(12)) + "\n\n" + appString(R.string.glassx_ai_prompt_reply_target, last.text),
+            transcript(lines.takeLast(12))
         )
         return text.lines()
             .map { it.replace(Regex("^\\s*(?:[-–•\\d.、)）:：\"“]+\\s*)"), "") }
@@ -123,6 +123,26 @@ fun model(p: SharedPreferences): String = (p.getString(KEY_MODEL, null) ?: "").t
     suspend fun translate(p: SharedPreferences, draft: String): String {
         if (!configured(p)) throw IOException(appString(R.string.glassx_ai_needs_api))
         return complete(p, appString(R.string.glassx_ai_prompt_translate), draft)
+    }
+
+    /** Translates text into a named language, used for the "reply in their language" mode. */
+    suspend fun translateTo(p: SharedPreferences, text: String, languageLabel: String): String {
+        if (!configured(p)) throw IOException(appString(R.string.glassx_ai_needs_api))
+        return complete(p, appString(R.string.glassx_ai_prompt_translate_to, languageLabel), text)
+    }
+
+    /**
+     * The chat partner language, when the incoming messages are clear enough
+     * to bet on. Null means "do not offer translation yet".
+     */
+    fun partnerLanguage(lines: List<Line>): LanguageGuess.Result? {
+        val incoming = lines.asSequence()
+            .filter { !it.fromMe && it.text.isNotBlank() }
+            .toList()
+            .takeLast(12)
+            .joinToString(" ") { it.text }
+        if (incoming.isBlank()) return null
+        return LanguageGuess.confidentTarget(incoming)
     }
 
     private fun transcript(lines: List<Line>): String =
@@ -201,7 +221,7 @@ private suspend fun complete(p: SharedPreferences, system: String, user: String)
     private val JSON = "application/json; charset=utf-8".toMediaType()
 }
 
-private enum class AiMode { SUMMARY, REPLIES, POLISH, TRANSLATE }
+private enum class AiMode { SUMMARY, REPLIES, POLISH, TRANSLATE, TRANSLATE_PARTNER, TRANSLATE_LAST }
 
 /**
  * Bottom sheet with the four assistant modes. [onUseDraft] receives text for the composer.
@@ -240,6 +260,12 @@ fun GlassxAiSheet(
                     AiMode.REPLIES -> GlassxAi.replies(prefs, lines)
                     AiMode.POLISH -> listOf(GlassxAi.polish(prefs, draft))
                     AiMode.TRANSLATE -> listOf(GlassxAi.translate(prefs, draft))
+                    AiMode.TRANSLATE_PARTNER -> listOf(
+                        GlassxAi.translateTo(prefs, draft, GlassxAi.partnerLanguage(lines)?.label ?: "English")
+                    )
+                    AiMode.TRANSLATE_LAST -> listOf(
+                        GlassxAi.translate(prefs, lines.lastOrNull { !it.fromMe }?.text.orEmpty())
+                    )
                 }
             }
             busy = false
@@ -289,6 +315,29 @@ fun GlassxAiSheet(
                     modifier = Modifier.weight(1f),
                 ) { run(AiMode.TRANSLATE) }
             }
+            val partner = remember(lines) { GlassxAi.partnerLanguage(lines) }
+            if (partner != null) {
+                Text(
+                    appString(R.string.glassx_ai_partner_language, partner.label),
+                    color = colors.textSecondary,
+                    fontSize = WuppTextSize.BodySmall,
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                AiModeButton(
+                    appString(R.string.glassx_ai_mode_translate_partner),
+                    enabled = !busy && !needsDraft && partner != null,
+                    colors = colors,
+                    modifier = Modifier.weight(1f),
+                ) { run(AiMode.TRANSLATE_PARTNER) }
+                AiModeButton(
+                    appString(R.string.glassx_ai_mode_translate_last),
+                    enabled = !busy && lines.any { !it.fromMe },
+                    colors = colors,
+                    modifier = Modifier.weight(1f),
+                ) { run(AiMode.TRANSLATE_LAST) }
+            }
+
             if (needsDraft) {
                 Text(appString(R.string.glassx_ai_no_draft), color = colors.textSecondary, fontSize = WuppTextSize.BodySmall)
             }
