@@ -2112,6 +2112,10 @@
     <string name="bridge_modes_odoo_on">Yapılandırıldı · Odoo</string>
     <string name="bridge_modes_odoo_off">Henüz yapılandırılmadı</string>
     <string name="odoo_chats_title">Odoo sohbetleri</string>
+    <string name="odoo_sync_button">Telefona eşitle</string>
+    <string name="odoo_sync_done">%1$d sohbet eşitlendi</string>
+    <string name="odoo_sync_failed">Eşitleme başarısız: %1$s</string>
+    <string name="odoo_sync_hint">Bu sohbetleri normal listeye kopyalar</string>
     <string name="odoo_chats_subtitle">Modülden salt okunur görünüm</string>
     <string name="odoo_chats_refresh">Yenile</string>
     <string name="odoo_chats_retry">Yeniden dene</string>

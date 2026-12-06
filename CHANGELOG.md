@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.34] - 2026-12-06
+
+### Dual mode
+- Sync Odoo chats into the phone database: they appear in the normal chat list, marked as coming from Odoo.
 ## [0.2.33] - 2026-12-06
 
 ### Dual mode

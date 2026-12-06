@@ -71,12 +71,31 @@ class OdooBridgeRepository(private val prefs: SharedPreferences) : OdooRepositor
 fun OdooChatsScreen(
     repo: OdooRepository,
     onBack: () -> Unit,
+    syncToLocal: (suspend () -> Result<Int>)? = null,
 ) {
     val colors = LocalWaColors.current
     val scope = rememberCoroutineScope()
     var loading by remember { mutableStateOf(true) }
     var error by remember { mutableStateOf<String?>(null) }
     var chats by remember { mutableStateOf<List<OdooBridge.Chat>>(emptyList()) }
+    var syncing by remember { mutableStateOf(false) }
+    var syncStatus by remember { mutableStateOf<String?>(null) }
+
+    fun runSync() {
+        val job = syncToLocal ?: return
+        if (syncing) return
+        syncing = true
+        syncStatus = null
+        scope.launch {
+            job().fold(
+                onSuccess = { count -> syncStatus = appString(R.string.odoo_sync_done, count) },
+                onFailure = { err -> syncStatus = appString(R.string.odoo_sync_failed, err.message ?: err.javaClass.simpleName) },
+            )
+            syncing = false
+        }
+    }
+
+
     var openChat by remember { mutableStateOf<OdooBridge.Chat?>(null) }
 
     fun load() {
@@ -123,6 +142,22 @@ fun OdooChatsScreen(
                 Icon(Icons.Rounded.Refresh, contentDescription = appString(R.string.odoo_chats_refresh), tint = colors.brightGreen)
             }
         }
+        if (syncToLocal != null) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                androidx.compose.material3.TextButton(onClick = { runSync() }, enabled = !syncing) {
+                    Text(appString(R.string.odoo_sync_button), color = colors.brightGreen, fontSize = WuppTextSize.BodySmall)
+                }
+                if (syncing) {
+                    CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 1.5.dp, color = colors.brightGreen)
+                }
+                syncStatus?.let { Text(it, color = colors.textSecondary, fontSize = WuppTextSize.Caption) }
+            }
+        }
+
 
         when {
             loading -> CenterBox {
