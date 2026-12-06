@@ -1,0 +1,67 @@
+package com.wa.beastclient.ui.components
+
+import android.app.Application
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+
+/** Parsing and storing the Odoo bridge settings, without touching a server. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], application = Application::class)
+class OdooBridgeTest {
+
+    private val prefs by lazy { OdooBridge.prefs(RuntimeEnvironment.getApplication()) }
+
+    @Test
+    fun configRoundTripsAndTrims() {
+        OdooBridge.clear(prefs)
+        OdooBridge.save(prefs, OdooBridge.Config(" https://odoo.test/ ", " abc ", " user ", " pass "))
+        val loaded = OdooBridge.config(prefs)
+        assertEquals("https://odoo.test", loaded.base)
+        assertEquals("abc", loaded.apiKey)
+        assertEquals("user", loaded.login)
+        assertEquals(" pass ", loaded.password)
+        assertTrue(loaded.configured)
+    }
+
+    @Test
+    fun configuredNeedsBaseAndEitherKeyOrAccount() {
+        assertFalse(OdooBridge.Config("", "", "", "").configured)
+        assertFalse(OdooBridge.Config("https://x", "", "", "").configured)
+        assertTrue(OdooBridge.Config("https://x", "key", "", "").configured)
+        assertTrue(OdooBridge.Config("https://x", "", "user", "pass").configured)
+    }
+
+    @Test
+    fun parsesChatsFromTheChatsEnvelope() {
+        val body = """{"chats":[{"key":"5511@s.whatsapp.net","name":"Cliente","unread":3}]}"""
+        val chats = OdooBridge.parseChats(body)
+        assertEquals(1, chats.size)
+        assertEquals("5511@s.whatsapp.net", chats[0].key)
+        assertEquals("Cliente", chats[0].name)
+        assertEquals(3, chats[0].unread)
+    }
+
+    @Test
+    fun parsesChatsFromABareArrayWithJidField() {
+        val body = """[{"jid":"x@s.whatsapp.net","name":"A"}]"""
+        assertEquals("x@s.whatsapp.net", OdooBridge.parseChats(body).single().key)
+    }
+
+    @Test
+    fun parsesMessagesAndKeepsDirectionAndTimestamp() {
+        val body = """{"messages":[{"id":"m1","chat":"c1","from_me":false,"sender":"Ana","text":"Oi","timestamp":1700},{"id":"m2","chat":"c1","from_me":true,"body":"Ola","timestamp":1800}]}"""
+        val messages = OdooBridge.parseMessages(body, "c1")
+        assertEquals(2, messages.size)
+        assertEquals("Oi", messages[0].text)
+        assertFalse(messages[0].fromMe)
+        assertTrue(messages[1].fromMe)
+        assertEquals("Ola", messages[1].text)
+        assertEquals(1800L, messages[1].timestamp)
+    }
+}

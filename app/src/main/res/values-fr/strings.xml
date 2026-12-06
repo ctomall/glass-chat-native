@@ -2107,4 +2107,20 @@
     <string name="username_found">Trouvé : %1$s</string>
     <string name="username_open_chat">Ouvrir la discussion</string>
     <string name="username_search">Rechercher</string>
+    <string name="odoo_settings_title">Pont Odoo</string>
+    <string name="odoo_settings_intro">Lisez les discussions et messages de votre module Odoo, ou envoyez via celui-ci.</string>
+    <string name="odoo_settings_apikey">Clé API</string>
+    <string name="odoo_settings_login">Compte</string>
+    <string name="odoo_settings_password">Mot de passe</string>
+    <string name="odoo_settings_section_connection">Connexion</string>
+    <string name="odoo_settings_status_ready">Configuré</string>
+    <string name="odoo_settings_status_missing">Pas encore configuré</string>
+    <string name="odoo_settings_test">Tester la connexion</string>
+    <string name="odoo_settings_testing">Test en cours…</string>
+    <string name="odoo_settings_test_ok">Connecté en %1$d ms</string>
+    <string name="odoo_settings_test_failed">Échec de connexion : %1$s</string>
+    <string name="odoo_settings_saved">Enregistré</string>
+    <string name="odoo_settings_cleared">Réglages Odoo effacés</string>
+    <string name="odoo_settings_clear">Effacer les réglages Odoo</string>
+    <string name="odoo_settings_entry_configured">Configuré · Odoo</string>
 </resources>
