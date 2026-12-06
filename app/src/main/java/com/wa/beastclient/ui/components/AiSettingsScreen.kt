@@ -84,7 +84,7 @@ fun AiSettingsScreen(
     var status by remember { mutableStateOf<String?>(null) }
     var statusOk by remember { mutableStateOf(false) }
     var saved by remember { mutableStateOf(false) }
-    val configured = GlassxAi.configured(prefs)
+    var configured by remember { mutableStateOf(GlassxAi.configured(prefs)) }
 
     val cardColor = if (colors.isDark) Color(0xFF17191C) else colors.elevatedBar
     val fieldShape = RoundedCornerShape(WuppRadius.Large)
@@ -331,15 +331,20 @@ private fun ToggleRow(
 @Composable
 fun AiSettingsEntryCard(modifier: Modifier = Modifier) {
     val colors = LocalWaColors.current
+    val context = LocalContext.current
+    val prefs = remember { GlassxAi.prefs(context) }
     var open by remember { mutableStateOf(false) }
+    // Re-read after closing the page so a newly picked model shows up here.
+    var model by remember { mutableStateOf(GlassxAi.model(prefs)) }
+    var configured by remember { mutableStateOf(GlassxAi.configured(prefs)) }
 
     if (open) {
         androidx.compose.ui.window.Dialog(
-            onDismissRequest = { open = false },
+            onDismissRequest = { open = false; model = GlassxAi.model(prefs); configured = GlassxAi.configured(prefs) },
             properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
         ) {
             Surface(modifier = Modifier.fillMaxSize(), color = colors.appSurface) {
-                AiSettingsScreen(onBack = { open = false })
+                AiSettingsScreen(onBack = { open = false; model = GlassxAi.model(prefs); configured = GlassxAi.configured(prefs) })
             }
         }
     }
@@ -368,7 +373,8 @@ fun AiSettingsEntryCard(modifier: Modifier = Modifier) {
                     fontSize = WuppTextSize.BodyLarge,
                 )
                 Text(
-                    appString(R.string.ai_settings_intro),
+                    if (configured) appString(R.string.ai_settings_entry_configured, model)
+                    else appString(R.string.ai_settings_intro),
                     color = colors.textSecondary,
                     fontSize = WuppTextSize.Caption,
                 )
