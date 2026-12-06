@@ -318,6 +318,7 @@ import com.wa.beastclient.ui.components.SettingsBackupDialog
 import com.wa.beastclient.ui.components.SettingsBackupMode
 import com.wa.beastclient.ui.components.SettingsProfileHeaderCard
 import com.wa.beastclient.ui.components.AiSettingsEntryCard
+import com.wa.beastclient.ui.components.OdooBridgeEntryCard
 import com.wa.beastclient.ui.components.StatusComposerMode
 import com.wa.beastclient.ui.components.StatusComposerSheet
 import com.wa.beastclient.ui.components.StatusGroup
@@ -6594,6 +6595,10 @@ private fun ToolsVaultTab(
 
                 item(key = "ai_assistant_settings_entry") {
                     AiSettingsEntryCard()
+                }
+
+                item(key = "odoo_bridge_settings_entry") {
+                    OdooBridgeEntryCard()
                 }
 
                 item(key = "patch_ios_quick_group_card") {

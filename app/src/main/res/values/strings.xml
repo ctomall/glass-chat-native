@@ -2205,6 +2205,22 @@
     <!-- GlassX AI assistant -->
     <string name="glassx_ai_title">AI Assistant</string>
     <string name="ai_settings_title">AI Assistant settings</string>
+    <string name="odoo_settings_title">Odoo bridge</string>
+    <string name="odoo_settings_intro">Read chats and messages from your Odoo module, or send through it.</string>
+    <string name="odoo_settings_apikey">API key</string>
+    <string name="odoo_settings_login">Login</string>
+    <string name="odoo_settings_password">Password</string>
+    <string name="odoo_settings_section_connection">Connection</string>
+    <string name="odoo_settings_status_ready">Configured</string>
+    <string name="odoo_settings_status_missing">Not configured yet</string>
+    <string name="odoo_settings_test">Test connection</string>
+    <string name="odoo_settings_testing">Testing…</string>
+    <string name="odoo_settings_test_ok">Connected in %1$d ms</string>
+    <string name="odoo_settings_test_failed">Connection failed: %1$s</string>
+    <string name="odoo_settings_saved">Saved</string>
+    <string name="odoo_settings_cleared">Odoo settings cleared</string>
+    <string name="odoo_settings_clear">Clear Odoo settings</string>
+    <string name="odoo_settings_entry_configured">Configured · Odoo</string>
     <string name="ai_settings_section_connection">Connection</string>
     <string name="ai_settings_model_label">Model</string>
     <string name="ai_settings_models_title">Choose a model</string>

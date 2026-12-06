@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.29] - 2026-12-06
+
+### Odoo bridge
+- New Odoo bridge settings: base URL, API key or account, and a connection test against the module.
 ## [0.2.28] - 2026-12-06
 
 ### AI assistant

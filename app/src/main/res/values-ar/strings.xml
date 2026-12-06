@@ -2093,4 +2093,20 @@
     <string name="username_found">تم العثور على: %1$s</string>
     <string name="username_open_chat">فتح الدردشة</string>
     <string name="username_search">بحث</string>
+    <string name="odoo_settings_title">جسر Odoo</string>
+    <string name="odoo_settings_intro">اقرأ المحادثات والرسائل من وحدة Odoo الخاصة بك، أو أرسل عبرها.</string>
+    <string name="odoo_settings_apikey">مفتاح API</string>
+    <string name="odoo_settings_login">الحساب</string>
+    <string name="odoo_settings_password">كلمة المرور</string>
+    <string name="odoo_settings_section_connection">الاتصال</string>
+    <string name="odoo_settings_status_ready">تم الإعداد</string>
+    <string name="odoo_settings_status_missing">لم يُعد بعد</string>
+    <string name="odoo_settings_test">اختبار الاتصال</string>
+    <string name="odoo_settings_testing">جارٍ الاختبار…</string>
+    <string name="odoo_settings_test_ok">تم الاتصال في %1$d مللي ثانية</string>
+    <string name="odoo_settings_test_failed">فشل الاتصال: %1$s</string>
+    <string name="odoo_settings_saved">تم الحفظ</string>
+    <string name="odoo_settings_cleared">تم مسح إعدادات Odoo</string>
+    <string name="odoo_settings_clear">مسح إعدادات Odoo</string>
+    <string name="odoo_settings_entry_configured">تم الإعداد · Odoo</string>
 </resources>

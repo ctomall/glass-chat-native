@@ -2102,4 +2102,20 @@
     <string name="username_found">Bulundu: %1$s</string>
     <string name="username_open_chat">Sohbeti aç</string>
     <string name="username_search">Ara</string>
+    <string name="odoo_settings_title">Odoo köprüsü</string>
+    <string name="odoo_settings_intro">Odoo modülünüzden sohbetleri ve mesajları okuyun veya onun üzerinden gönderin.</string>
+    <string name="odoo_settings_apikey">API anahtarı</string>
+    <string name="odoo_settings_login">Hesap</string>
+    <string name="odoo_settings_password">Parola</string>
+    <string name="odoo_settings_section_connection">Bağlantı</string>
+    <string name="odoo_settings_status_ready">Yapılandırıldı</string>
+    <string name="odoo_settings_status_missing">Henüz yapılandırılmadı</string>
+    <string name="odoo_settings_test">Bağlantıyı test et</string>
+    <string name="odoo_settings_testing">Test ediliyor…</string>
+    <string name="odoo_settings_test_ok">%1$d ms içinde bağlandı</string>
+    <string name="odoo_settings_test_failed">Bağlantı başarısız: %1$s</string>
+    <string name="odoo_settings_saved">Kaydedildi</string>
+    <string name="odoo_settings_cleared">Odoo ayarları temizlendi</string>
+    <string name="odoo_settings_clear">Odoo ayarlarını temizle</string>
+    <string name="odoo_settings_entry_configured">Yapılandırıldı · Odoo</string>
 </resources>
