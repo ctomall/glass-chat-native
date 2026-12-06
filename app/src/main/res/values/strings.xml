@@ -2207,6 +2207,7 @@
     <string name="ai_settings_title">AI Assistant settings</string>
     <string name="odoo_settings_title">Odoo bridge</string>
     <string name="bridge_modes_title">Connection modes</string>
+    <string name="bridge_modes_counts">%1$d chats</string>
     <string name="bridge_modes_hint">Both can be set up at once; the local bridge stays the default.</string>
     <string name="bridge_modes_local">On-phone bridge</string>
     <string name="bridge_modes_local_off">Not paired</string>

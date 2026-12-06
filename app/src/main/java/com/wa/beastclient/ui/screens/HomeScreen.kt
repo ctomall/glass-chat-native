@@ -6607,6 +6607,8 @@ private fun ToolsVaultTab(
                     BridgeModesCard(
                         localJid = bridgeStatus.ownJid,
                         odooConfigured = com.wa.beastclient.ui.components.OdooBridge.config(odooPrefs).configured,
+                        localCount = allChats.count { it.provider == "local" },
+                        odooCount = allChats.count { it.provider == "odoo" },
                         onOpenOdoo = null,
                     )
                 }

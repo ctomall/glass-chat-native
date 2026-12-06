@@ -2095,6 +2095,7 @@
     <string name="username_search">بحث</string>
     <string name="odoo_settings_title">جسر Odoo</string>
     <string name="bridge_modes_title">أوضاع الاتصال</string>
+    <string name="bridge_modes_counts">%1$d محادثة</string>
     <string name="bridge_modes_hint">يمكن إعداد الاثنين معًا، ويبقى الجسر المحلي هو الافتراضي.</string>
     <string name="bridge_modes_local">جسر الهاتف</string>
     <string name="bridge_modes_local_off">غير مقترن</string>

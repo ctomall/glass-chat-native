@@ -2109,6 +2109,7 @@
     <string name="username_search">Rechercher</string>
     <string name="odoo_settings_title">Pont Odoo</string>
     <string name="bridge_modes_title">Modes de connexion</string>
+    <string name="bridge_modes_counts">%1$d discussions</string>
     <string name="bridge_modes_hint">Les deux peuvent être configurés ; le pont local reste par défaut.</string>
     <string name="bridge_modes_local">Pont du téléphone</string>
     <string name="bridge_modes_local_off">Non appairé</string>

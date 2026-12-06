@@ -35,6 +35,8 @@ import com.wa.beastclient.ui.theme.WuppTextSize
 fun BridgeModesCard(
     localJid: String,
     odooConfigured: Boolean,
+    localCount: Int = 0,
+    odooCount: Int = 0,
     onOpenOdoo: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
@@ -61,14 +63,20 @@ fun BridgeModesCard(
             Spacer(modifier = Modifier.padding(top = 8.dp))
             ModeRow(
                 name = appString(R.string.bridge_modes_local),
-                detail = if (localReady) localJid else appString(R.string.bridge_modes_local_off),
+                detail = buildString {
+                    append(if (localReady) localJid else appString(R.string.bridge_modes_local_off))
+                    if (localCount > 0) append(" · ").append(appString(R.string.bridge_modes_counts, localCount))
+                },
                 ready = localReady,
                 colors = colors,
             )
             Spacer(modifier = Modifier.padding(top = 6.dp))
             ModeRow(
                 name = appString(R.string.bridge_modes_odoo),
-                detail = if (odooConfigured) appString(R.string.bridge_modes_odoo_on) else appString(R.string.bridge_modes_odoo_off),
+                detail = buildString {
+                    append(if (odooConfigured) appString(R.string.bridge_modes_odoo_on) else appString(R.string.bridge_modes_odoo_off))
+                    if (odooCount > 0) append(" · ").append(appString(R.string.bridge_modes_counts, odooCount))
+                },
                 ready = odooConfigured,
                 colors = colors,
                 onClick = onOpenOdoo,
