@@ -6493,7 +6493,7 @@ private fun ActionSheetRow(
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun MessageBubbleRow(
+internal fun MessageBubbleRow(
     msg: MessageEntity,
     isGroup: Boolean,
     isChannel: Boolean = false,
@@ -7946,6 +7946,13 @@ private fun MessageBubbleRow(
                 )
             }
         }
+            if (!effectiveOutgoing && !isSelectionMode && !isChannel && msg.msgType == "TEXT" && msg.body.isNotBlank()) {
+                        MessageAiTranslationLine(
+                            messageId = msg.id,
+                            text = msg.body,
+                            modifier = Modifier.padding(top = 2.dp),
+                        )
+            }
         }
         if (!effectiveOutgoing && isMediaCard && hasVaultFile && onQuickForward != null && !isSelectionMode && !isChannel) {
             Box(
@@ -7963,13 +7970,6 @@ private fun MessageBubbleRow(
                     contentDescription = appString(R.string.chat_forward_media),
                     tint = if (colors.isDark) Color.White else colors.textPrimary,
                     modifier = Modifier.size(17.dp)
-                )
-            }
-            if (!effectiveOutgoing && !isSelectionMode && !isChannel && msg.msgType == "TEXT" && msg.body.isNotBlank()) {
-                MessageAiTranslationLine(
-                    messageId = msg.id,
-                    text = msg.body,
-                    modifier = Modifier.padding(top = 2.dp),
                 )
             }
         }
@@ -8854,7 +8854,7 @@ private fun formatVideoDuration(seconds: Int): String {
     return String.format(Locale.US, "%d:%02d", mins, rem)
 }
 
-private data class SenderDisplayInfo(
+internal data class SenderDisplayInfo(
     val primary: String,
     val secondaryPhone: String = "",
     val keyForColor: String = primary
