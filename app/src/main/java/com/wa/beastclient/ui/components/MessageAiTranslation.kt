@@ -3,6 +3,7 @@ package com.wa.beastclient.ui.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
@@ -62,6 +63,7 @@ fun MessageAiTranslationLine(
         runCatching { GlassxAi.translate(prefs, input) }.getOrNull()
     }
     var state by remember(messageId) { mutableStateOf<AiLineState>(AiLineState.Idle) }
+    var expanded by remember(messageId) { mutableStateOf(false) }
 
     fun start() {
         state = AiLineState.Busy
@@ -110,14 +112,28 @@ fun MessageAiTranslationLine(
                 }
             }
             is AiLineState.Done -> {
-                Text(
-                    current.translation,
-                    color = colors.textSecondary,
-                    fontSize = WuppTextSize.Caption,
-                    modifier = Modifier
-                        .padding(start = 2.dp, end = 2.dp)
-                        .padding(vertical = 2.dp),
-                )
+                val long = current.translation.length > 90
+                Column(modifier = Modifier.padding(start = 2.dp, end = 2.dp).padding(vertical = 2.dp)) {
+                    Text(
+                        current.translation,
+                        color = colors.textSecondary,
+                        fontSize = WuppTextSize.Caption,
+                        maxLines = if (long && !expanded) 2 else Int.MAX_VALUE,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        modifier = Modifier.clickable(enabled = long) { expanded = !expanded },
+                    )
+                    if (long) {
+                        Text(
+                            if (expanded) appString(R.string.chat_ai_translate_less) else appString(R.string.chat_ai_translate_more),
+                            color = colors.brightGreen,
+                            fontSize = WuppTextSize.Caption,
+                            fontWeight = FontWeight.Medium,
+                            modifier = Modifier
+                                .clickable { expanded = !expanded }
+                                .padding(top = 2.dp),
+                        )
+                    }
+                }
             }
             is AiLineState.Failed -> {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {

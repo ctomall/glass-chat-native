@@ -2090,6 +2090,8 @@
     <string name="chat_ai_translate_working">翻译中…</string>
     <string name="chat_ai_translate_failed">翻译失败</string>
     <string name="chat_ai_translate_retry">重试</string>
+    <string name="chat_ai_translate_more">展开</string>
+    <string name="chat_ai_translate_less">收起</string>
     <string name="glassx_ai_prompt_translate_to">把下面的文本翻译成%1$s。只输出译文，不要引号、不要解释。</string>
     <string name="glassx_ai_working">生成中…</string>
     <string name="glassx_ai_too_short">目前只有 %1$d 条消息，直接看一遍更快。</string>
