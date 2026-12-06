@@ -2212,6 +2212,10 @@
     <string name="glassx_ai_mode_translate_partner">Translate for them</string>
     <string name="glassx_ai_mode_translate_last">Translate their last message</string>
     <string name="glassx_ai_partner_language">Partner language: %1$s</string>
+    <string name="chat_ai_translate_action">Translate</string>
+    <string name="chat_ai_translate_working">Translating…</string>
+    <string name="chat_ai_translate_failed">Translation failed</string>
+    <string name="chat_ai_translate_retry">Retry</string>
     <string name="glassx_ai_prompt_translate_to">Translate the text into %1$s. Reply with the translation only, no quotes, no explanation.</string>
     <string name="glassx_ai_working">Working…</string>
     <string name="glassx_ai_too_short">Only %1$d messages so far - quicker to read them directly.</string>

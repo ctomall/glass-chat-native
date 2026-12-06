@@ -309,6 +309,7 @@ import com.wa.beastclient.ui.components.InlineTimestampMessage
 import com.wa.beastclient.ui.components.jumboEmojiCount
 import com.wa.beastclient.ui.components.LocationMessageCard
 import com.wa.beastclient.ui.components.MessageHistorySheet
+import com.wa.beastclient.ui.components.MessageAiTranslationLine
 import com.wa.beastclient.ui.components.ShareLocationSheet
 import com.wa.beastclient.ui.components.clipboardImage
 import androidx.compose.foundation.text.contextmenu.builder.item
@@ -7962,6 +7963,13 @@ private fun MessageBubbleRow(
                     contentDescription = appString(R.string.chat_forward_media),
                     tint = if (colors.isDark) Color.White else colors.textPrimary,
                     modifier = Modifier.size(17.dp)
+                )
+            }
+            if (!effectiveOutgoing && !isSelectionMode && !isChannel && msg.msgType == "TEXT" && msg.body.isNotBlank()) {
+                MessageAiTranslationLine(
+                    messageId = msg.id,
+                    text = msg.body,
+                    modifier = Modifier.padding(top = 2.dp),
                 )
             }
         }
