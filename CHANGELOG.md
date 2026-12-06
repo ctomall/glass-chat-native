@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.39] - 2026-12-06
+
+### Odoo bridge
+- The Odoo chat list has a search box and an unread filter, so a long list stays usable.
 ## [0.2.38] - 2026-12-06
 
 ### Composer

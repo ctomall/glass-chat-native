@@ -2072,6 +2072,9 @@
     <string name="bridge_modes_odoo_on">已配置 · Odoo</string>
     <string name="bridge_modes_odoo_off">尚未配置</string>
     <string name="odoo_chats_title">Odoo 会话</string>
+    <string name="odoo_chats_search_hint">搜索会话</string>
+    <string name="odoo_filter_all">全部</string>
+    <string name="odoo_filter_unread">仅未读</string>
     <string name="odoo_sync_button">同步到本机</string>
     <string name="odoo_sync_done">已同步 %1$d 个会话</string>
     <string name="odoo_sync_failed">同步失败：%1$s</string>

@@ -2215,6 +2215,9 @@
     <string name="bridge_modes_odoo_on">Configured · Odoo</string>
     <string name="bridge_modes_odoo_off">Not configured</string>
     <string name="odoo_chats_title">Odoo chats</string>
+    <string name="odoo_chats_search_hint">Search chats</string>
+    <string name="odoo_filter_all">All</string>
+    <string name="odoo_filter_unread">Unread only</string>
     <string name="odoo_sync_button">Sync to phone</string>
     <string name="odoo_sync_done">%1$d chats synced</string>
     <string name="odoo_sync_failed">Sync failed: %1$s</string>
