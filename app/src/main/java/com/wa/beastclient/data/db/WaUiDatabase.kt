@@ -26,7 +26,7 @@ import java.io.File
         PollVoteEntity::class,
         ContactUsernameEntity::class
     ],
-    version = 14,
+    version = 15,
     exportSchema = true
 )
 abstract class WaUiDatabase : RoomDatabase() {
@@ -183,6 +183,13 @@ abstract class WaUiDatabase : RoomDatabase() {
             }
         }
 
+        /** 14 to 15: every chat records which bridge it came from. */
+        internal val MIGRATION_14_15 = object : Migration(14, 15) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE chats ADD COLUMN provider TEXT NOT NULL DEFAULT 'local'")
+            }
+        }
+
         fun getInstance(context: Context): WaUiDatabase {
             AccountManager.init(context)
             return INSTANCE ?: synchronized(this) {
@@ -204,7 +211,8 @@ abstract class WaUiDatabase : RoomDatabase() {
                         MIGRATION_10_11,
                         MIGRATION_11_12,
                         MIGRATION_12_13,
-                        MIGRATION_13_14
+                        MIGRATION_13_14,
+                        MIGRATION_14_15
                     )
                     .setJournalMode(JournalMode.WRITE_AHEAD_LOGGING)
                     .addCallback(object : Callback() {

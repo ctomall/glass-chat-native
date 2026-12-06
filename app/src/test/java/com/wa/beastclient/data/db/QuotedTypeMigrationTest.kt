@@ -49,7 +49,7 @@ class QuotedTypeMigrationTest {
         // Room runs the migration, then checks every table against what the app expects.
         // A wrong migration throws here.
         val room = Room.databaseBuilder(context, WaUiDatabase::class.java, dbFile.absolutePath)
-            .addMigrations(WaUiDatabase.MIGRATION_13_14)
+            .addMigrations(WaUiDatabase.MIGRATION_13_14, WaUiDatabase.MIGRATION_14_15)
             .allowMainThreadQueries()
             .build()
         try {
@@ -86,7 +86,22 @@ class QuotedTypeMigrationTest {
         error("no $table")
     }
 
-    private fun createFromSchema(db: SQLiteDatabase, schema: JSONObject) {
+    private fun chatFields(db: JSONObject): List<Pair<String, String>> {
+        val entities = db.getJSONArray("entities")
+        for (i in 0 until entities.length()) {
+            val e = entities.getJSONObject(i)
+            if (e.getString("tableName") != "chats") continue
+            val fields = e.getJSONArray("fields")
+            return (0 until fields.length()).map { idx ->
+                val f = fields.getJSONObject(idx)
+                f.getString("columnName") to f.optString("affinity")
+            }
+        }
+        error("no chats")
+    }
+
+    private fun createFromSchema(
+db: SQLiteDatabase, schema: JSONObject) {
         val entities = schema.getJSONArray("entities")
         for (i in 0 until entities.length()) {
             val e = entities.getJSONObject(i)
@@ -101,5 +116,48 @@ class QuotedTypeMigrationTest {
         }
         val setup = schema.getJSONArray("setupQueries")
         for (i in 0 until setup.length()) db.execSQL(setup.getString(i))
+    }
+    @Test
+    fun migration14To15DefaultsProviderToLocal() {
+        assertEquals(14, WaUiDatabase.MIGRATION_14_15.startVersion)
+        assertEquals(15, WaUiDatabase.MIGRATION_14_15.endVersion)
+
+        val context = RuntimeEnvironment.getApplication()
+        val dbFile = context.getDatabasePath("migration_14_15.db")
+        dbFile.parentFile?.mkdirs()
+        dbFile.delete()
+
+        val v14 = JSONObject(File(schemaDir, "14.json").readText()).getJSONObject("database")
+        SQLiteDatabase.openOrCreateDatabase(dbFile, null).use { db ->
+            createFromSchema(db, v14)
+            // Supply every NOT NULL column the schema declares.
+            val fields = chatFields(v14)
+            val names = fields.joinToString(", ") { it.first }
+            val values = fields.joinToString(", ") { (name, affinity) ->
+                when {
+                    name == "jid" -> "'c@s.whatsapp.net'"
+                    name == "name" -> "'Cliente'"
+                    affinity.contains("INT") -> "0"
+                    else -> "''"
+                }
+            }
+            db.execSQL("INSERT INTO chats ($names) VALUES ($values)")
+            db.version = 14
+        }
+
+        val room = Room.databaseBuilder(context, WaUiDatabase::class.java, dbFile.absolutePath)
+            .addMigrations(WaUiDatabase.MIGRATION_14_15)
+            .allowMainThreadQueries()
+            .build()
+        try {
+            val db = room.openHelper.writableDatabase
+            db.query("SELECT provider FROM chats WHERE jid = 'c@s.whatsapp.net'").use { c ->
+                assertTrue(c.moveToFirst())
+                assertEquals("local", c.getString(0))
+            }
+        } finally {
+            room.close()
+            dbFile.delete()
+        }
     }
 }

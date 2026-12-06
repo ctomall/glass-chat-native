@@ -27,11 +27,11 @@ class BridgeModesCardTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private fun render(jid: String, odooConfigured: Boolean) {
+    private fun render(jid: String, odooConfigured: Boolean, localCount: Int = 0, odooCount: Int = 0) {
         compose.setContent {
             WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
                 Surface(modifier = Modifier.fillMaxSize(), color = LocalWaColors.current.appSurface) {
-                    BridgeModesCard(localJid = jid, odooConfigured = odooConfigured)
+                    BridgeModesCard(localJid = jid, odooConfigured = odooConfigured, localCount = localCount, odooCount = odooCount)
                 }
             }
         }
@@ -39,12 +39,12 @@ class BridgeModesCardTest {
 
     @Test
     fun showsBothModesReady() {
-        render(jid = "5511999999999@s.whatsapp.net", odooConfigured = true)
+        render(jid = "5511999999999@s.whatsapp.net", odooConfigured = true, localCount = 12, odooCount = 3)
 
         compose.onNodeWithText("On-phone bridge").assertExists()
-        compose.onNodeWithText("5511999999999@s.whatsapp.net").assertExists()
+        compose.onNodeWithText("5511999999999@s.whatsapp.net · 12 chats").assertExists()
         compose.onNodeWithText("Odoo bridge").assertExists()
-        compose.onNodeWithText("Configured · Odoo").assertExists()
+        compose.onNodeWithText("Configured · Odoo · 3 chats").assertExists()
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/bridge-modes.png")
     }
 

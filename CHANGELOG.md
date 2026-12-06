@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.33] - 2026-12-06
+
+### Dual mode
+- Chats now record which bridge they came from, and the Connection modes card shows how many chats each side has.
 ## [0.2.32] - 2026-12-06
 
 ### Dual mode

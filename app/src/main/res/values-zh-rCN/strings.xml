@@ -2064,6 +2064,7 @@
     <string name="ai_settings_title">AI 助手设置</string>
     <string name="odoo_settings_title">Odoo 桥接</string>
     <string name="bridge_modes_title">连接方式</string>
+    <string name="bridge_modes_counts">%1$d 条会话</string>
     <string name="bridge_modes_hint">两种可以同时配置，本机桥仍是默认。</string>
     <string name="bridge_modes_local">本机协议桥</string>
     <string name="bridge_modes_local_off">未配对</string>

@@ -69,8 +69,11 @@ data class ChatEntity(
     val isDefaultSubgroup: Boolean = false,
     @ColumnInfo(name = "is_locked", defaultValue = "0")
     val isLocked: Boolean = false,
-    @ColumnInfo(name = "local_archive_override", defaultValue = "0")
-    val localArchiveOverride: Int = 0
+    @ColumnInfo(name = "local_archive_override")
+    val localArchiveOverride: Int = 0,
+    /** Which bridge produced this chat: "local" for the on-phone bridge, "odoo" for the module. */
+    @ColumnInfo(name = "provider")
+    val provider: String = "local"
 ) {
     /** True for empty DM stubs with no preview or message ID (e.g. unchatted @lid contacts). */
     fun isPhantomEmptyDm(): Boolean =
