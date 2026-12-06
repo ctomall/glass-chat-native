@@ -559,6 +559,8 @@ fun HomeScreen(
     var quickControlsWallpaperChat by remember { mutableStateOf<ChatEntity?>(null) }
     var showLockedChatsPinPrompt by remember { mutableStateOf(false) }
     var chatSelectionState by remember { mutableStateOf(ChatSelectionState()) }
+    // Chats synced from the Odoo module open in the module thread, not the local chat page.
+    var odooThreadChat by remember { mutableStateOf<ChatEntity?>(null) }
     // Menus read the chat with its Wupp-only pin applied, so a chat pinned past WhatsApp's
     // 3-pin limit shows "Unpin" instead of "Pin".
     val localPins = stealth.localPinnedChats
@@ -782,6 +784,31 @@ fun HomeScreen(
         chatSelectionState = ChatSelectionState()
         selectionOverflowExpanded = false
     }
+
+    // Chats synced from the Odoo module open the module thread, not the local page.
+    odooThreadChat?.let { odooChat ->
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val prefs = remember { com.wa.beastclient.ui.components.OdooBridge.prefs(context) }
+        androidx.compose.ui.window.Dialog(
+            onDismissRequest = { odooThreadChat = null },
+            properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
+        ) {
+            Surface(modifier = Modifier.fillMaxSize(), color = LocalWaColors.current.appSurface) {
+                com.wa.beastclient.ui.components.OdooThreadScreen(
+                    chat = com.wa.beastclient.ui.components.OdooBridge.Chat(
+                        key = com.wa.beastclient.ui.components.ChatRouting.odooChatKey(odooChat.jid),
+                        name = odooChat.name,
+                        unread = 0,
+                    ),
+                    repo = com.wa.beastclient.ui.components.OdooBridgeRepository(prefs),
+                    onBack = { odooThreadChat = null },
+                )
+            }
+        }
+    }
+
+    BackHandler(enabled = odooThreadChat != null) { odooThreadChat = null }
+
 
     val backdropState = rememberWuppBackdropState()
     val homeAppearance by HomeAppearanceManager.config.collectAsStateWithLifecycle()
@@ -1721,7 +1748,13 @@ fun HomeScreen(
             if (chatSelectionState.hasAnySelection) toggleSelection(chat) else quickContactTarget = chat
         }
         val handleChatClick: (ChatEntity) -> Unit = { chat ->
-            if (chatSelectionState.hasAnySelection) toggleSelection(chat) else onOpenChat(chat.jid)
+            if (chatSelectionState.hasAnySelection) {
+                toggleSelection(chat)
+            } else if (chat.provider == "odoo") {
+                odooThreadChat = chat
+            } else {
+                onOpenChat(chat.jid)
+            }
         }
         val revealIfLockedFilter: (HomeFilterChip) -> Unit = { chip ->
             if (chip == HomeFilterChip.LOCKED &&

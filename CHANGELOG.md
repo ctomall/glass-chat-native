@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.36] - 2026-12-06
+
+### Dual mode
+- Tapping a chat that came from Odoo now opens the Odoo thread instead of the on-phone chat page.
 ## [0.2.35] - 2026-12-06
 
 ### Dual mode

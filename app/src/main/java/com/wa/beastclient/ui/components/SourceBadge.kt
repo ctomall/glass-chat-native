@@ -29,3 +29,13 @@ fun SourceBadge(provider: String, modifier: Modifier = Modifier) {
             .padding(horizontal = 6.dp, vertical = 1.dp),
     )
 }
+/**
+ * Which page a chat row should open. Kept out of HomeScreen so the rule is
+ * testable: Odoo chats never open the local chat page, because the local page
+ * would try to speak the on-phone protocol for a chat it cannot reach.
+ */
+object ChatRouting {
+    fun opensOdooThread(provider: String): Boolean = provider == "odoo"
+
+    fun odooChatKey(jid: String): String = jid.removePrefix(OdooSync.JID_PREFIX)
+}
