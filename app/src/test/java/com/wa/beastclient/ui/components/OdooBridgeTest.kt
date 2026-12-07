@@ -70,4 +70,11 @@ class OdooBridgeTest {
         val shown = formatOdooTime(1_800_000_000_000)
         assertTrue(shown, Regex("^\\d{2}:\\d{2}$").matches(shown))
     }
+    @Test
+    fun chatsCarryTheLastMessagePreviewWhenTheModuleSendsIt() {
+        val body = """{"chats":[{"key":"c1","name":"Cliente","unread":1,"last_text":"Oi","last_ts":1800}]}"""
+        val chat = OdooBridge.parseChats(body).single()
+        assertEquals("Oi", chat.lastText)
+        assertEquals(1800L, chat.lastTimestamp)
+    }
 }
