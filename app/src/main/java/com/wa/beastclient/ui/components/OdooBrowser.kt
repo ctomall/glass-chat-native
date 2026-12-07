@@ -35,7 +35,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -350,6 +353,8 @@ fun OdooThreadScreen(
     var error by remember { mutableStateOf<String?>(null) }
     var messages by remember { mutableStateOf<List<OdooBridge.Message>>(emptyList()) }
     var pageSize by remember { mutableStateOf(50) }
+    val messageListState = androidx.compose.foundation.lazy.rememberLazyListState()
+    val jumpScope = rememberCoroutineScope()
     // The thread shows the newest window first; earlier messages load on demand.
     val visibleMessages = messages.takeLast(pageSize)
 
@@ -476,6 +481,7 @@ fun OdooThreadScreen(
                     Text(appString(R.string.odoo_thread_empty), color = colors.textSecondary, fontSize = WuppTextSize.BodySmall)
                 }
                 else -> LazyColumn(
+                    state = messageListState,
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -505,6 +511,30 @@ fun OdooThreadScreen(
                         is OdooThreadEntry.Msg -> MessageRow(entry.message, colors)
                     }
                 }
+                }
+            }
+
+            // A long thread starts at the top; this brings you back to the newest message.
+            if (messages.isNotEmpty() && messageListState.canScrollForward) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(14.dp)
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(colors.brightGreen)
+                        .clickable {
+                            jumpScope.launch {
+                                messageListState.animateScrollToItem(threadEntries.size)
+                            }
+                        },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        "↓",
+                        modifier = Modifier.semantics { contentDescription = appString(R.string.odoo_jump_latest) },
+                        color = colors.appSurface,
+                    )
                 }
             }
         }

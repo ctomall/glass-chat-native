@@ -2115,6 +2115,7 @@
     <string name="odoo_chats_subtitle">عرض للقراءة فقط من الوحدة</string>
     <string name="odoo_chats_updated">تم التحديث %1$s</string>
     <string name="odoo_jid_copied">تم النسخ</string>
+    <string name="odoo_jump_latest">الانتقال إلى الأحدث</string>
     <string name="odoo_chats_refresh">تحديث</string>
     <string name="odoo_chats_retry">إعادة المحاولة</string>
     <string name="odoo_chats_empty">لا توجد محادثات</string>

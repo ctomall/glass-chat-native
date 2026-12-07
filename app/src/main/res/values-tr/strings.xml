@@ -2124,6 +2124,7 @@
     <string name="odoo_chats_subtitle">Modülden salt okunur görünüm</string>
     <string name="odoo_chats_updated">güncellendi %1$s</string>
     <string name="odoo_jid_copied">Kopyalandı</string>
+    <string name="odoo_jump_latest">En sona git</string>
     <string name="odoo_chats_refresh">Yenile</string>
     <string name="odoo_chats_retry">Yeniden dene</string>
     <string name="odoo_chats_empty">Sohbet dönmedi</string>
