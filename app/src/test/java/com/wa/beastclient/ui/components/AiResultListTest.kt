@@ -60,6 +60,25 @@ class AiResultListTest {
     }
 
     @Test
+    fun shortResultsShowNoMoreLink() {
+        compose.setContent {
+            WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
+                Surface(modifier = Modifier.fillMaxSize(), color = LocalWaColors.current.appSurface) {
+                    AiResultList(
+                        items = listOf("Got it, thanks!"),
+                        colors = LocalWaColors.current,
+                        usable = true,
+                        modifier = Modifier.padding(16.dp),
+                    )
+                }
+            }
+        }
+
+        compose.onNodeWithText("Got it, thanks!").assertExists()
+        compose.onNodeWithText("More").assertDoesNotExist()
+    }
+
+    @Test
     fun longResultsFoldBehindMore() {
         val long = "Cliente: o pedido de 500 unidades foi confirmado e segue para a transportadora hoje à tarde. ".repeat(4)
         compose.setContent {

@@ -576,8 +576,8 @@ fun AiResultCard(text: String, highlighted: Boolean, colors: WaColors, clickable
     val shape = RoundedCornerShape(WuppRadius.Medium)
     val fill = if (highlighted) colors.brightGreen.copy(alpha = 0.14f) else colors.textSecondary.copy(alpha = 0.08f)
     val base = Modifier.fillMaxWidth().clip(shape).background(fill)
-    // Long results fold to a few lines so they do not push the sheet apart.
-    val long = text.length > 220
+    // Long results fold only when the text really overflows five lines.
+    var folded by remember(text) { mutableStateOf(false) }
     var expanded by remember(text) { mutableStateOf(false) }
     Column(
         (if (clickable) base.clickable(onClick = onClick) else base).padding(horizontal = 14.dp, vertical = 12.dp)
@@ -586,10 +586,11 @@ fun AiResultCard(text: String, highlighted: Boolean, colors: WaColors, clickable
             text,
             color = colors.textPrimary,
             fontSize = WuppTextSize.BodyLarge,
-            maxLines = if (long && !expanded) 5 else Int.MAX_VALUE,
+            maxLines = if (expanded) Int.MAX_VALUE else 5,
+            onTextLayout = { result -> if (!expanded && result.hasVisualOverflow) folded = true },
             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
         )
-        if (long) {
+        if (folded) {
             Text(
                 appString(if (expanded) R.string.chat_ai_translate_less else R.string.chat_ai_translate_more),
                 color = colors.brightGreen,
