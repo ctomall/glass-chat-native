@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.59] - 2026-12-07
+
+### Home list
+- The source filter scrolls sideways, so long translations and small screens no longer squeeze the labels.
 ## [0.2.58] - 2026-12-07
 
 ### AI assistant
