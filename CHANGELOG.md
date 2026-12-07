@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.51] - 2026-12-07
+
+### Odoo bridge
+- The Odoo chat list shows when it was last refreshed.
 ## [0.2.50] - 2026-12-07
 
 ### Odoo bridge

@@ -2127,6 +2127,7 @@
     <string name="odoo_sync_failed">Sincronizzazione fallita: %1$s</string>
     <string name="odoo_sync_hint">Copia queste chat nella lista normale</string>
     <string name="odoo_chats_subtitle">Vista in sola lettura dal modulo</string>
+    <string name="odoo_chats_updated">aggiornato %1$s</string>
     <string name="odoo_chats_refresh">Aggiorna</string>
     <string name="odoo_chats_retry">Riprova</string>
     <string name="odoo_chats_empty">Nessuna chat</string>

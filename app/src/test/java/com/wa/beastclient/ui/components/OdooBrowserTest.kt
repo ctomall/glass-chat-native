@@ -247,6 +247,14 @@ class OdooBrowserTest {
     }
 
     @Test
+    fun listShowsWhenItWasLastRefreshed() {
+        render(FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)))
+
+        compose.waitForIdle()
+        compose.onNodeWithText("updated", substring = true).assertExists()
+    }
+
+    @Test
     fun showsEmptyState() {
         render(FakeRepo(Result.success(emptyList()), Result.success(emptyList())))
 
