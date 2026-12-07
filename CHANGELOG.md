@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.63] - 2026-12-07
+
+### Odoo bridge
+- Threads mark where the new messages start after your last reply.
 ## [0.2.62] - 2026-12-07
 
 ### Odoo bridge

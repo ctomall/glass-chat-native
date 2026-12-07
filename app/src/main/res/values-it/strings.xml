@@ -2130,6 +2130,7 @@
     <string name="odoo_chats_updated">aggiornato %1$s</string>
     <string name="odoo_jid_copied">Copiato</string>
     <string name="odoo_jump_latest">Vai al più recente</string>
+    <string name="odoo_new_messages">Nuovi messaggi</string>
     <string name="odoo_chats_refresh">Aggiorna</string>
     <string name="odoo_chats_retry">Riprova</string>
     <string name="odoo_chats_empty">Nessuna chat</string>
