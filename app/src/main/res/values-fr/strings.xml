@@ -2131,6 +2131,7 @@
     <string name="odoo_chats_empty">Aucune discussion</string>
     <string name="odoo_thread_empty">Pas encore de messages</string>
     <string name="odoo_thread_hint">Message</string>
+    <string name="odoo_thread_load_earlier">Charger les messages précédents</string>
     <string name="composer_ai_summary">Résumer</string>
     <string name="composer_ai_replies">Suggérer</string>
     <string name="composer_ai_translate">Traduire</string>

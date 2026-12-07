@@ -2086,6 +2086,7 @@
     <string name="odoo_chats_empty">没有返回会话</string>
     <string name="odoo_thread_empty">还没有消息</string>
     <string name="odoo_thread_hint">发消息</string>
+    <string name="odoo_thread_load_earlier">加载更早的消息</string>
     <string name="composer_ai_summary">总结</string>
     <string name="composer_ai_replies">建议</string>
     <string name="composer_ai_translate">翻译</string>

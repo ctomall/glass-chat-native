@@ -2126,6 +2126,7 @@
     <string name="odoo_chats_empty">Sohbet dönmedi</string>
     <string name="odoo_thread_empty">Henüz mesaj yok</string>
     <string name="odoo_thread_hint">Mesaj</string>
+    <string name="odoo_thread_load_earlier">Daha eski mesajları yükle</string>
     <string name="composer_ai_summary">Özetle</string>
     <string name="composer_ai_replies">Öner</string>
     <string name="composer_ai_translate">Çevir</string>
