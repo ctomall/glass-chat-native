@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.64] - 2026-12-07
+
+### Odoo bridge
+- The chat list groups conversations under Today, Yesterday, This week and Earlier.
 ## [0.2.63] - 2026-12-07
 
 ### Odoo bridge

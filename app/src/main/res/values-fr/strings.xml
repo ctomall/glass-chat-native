@@ -2131,6 +2131,8 @@
     <string name="odoo_jid_copied">Copié</string>
     <string name="odoo_jump_latest">Aller au plus récent</string>
     <string name="odoo_new_messages">Nouveaux messages</string>
+    <string name="odoo_group_week">Cette semaine</string>
+    <string name="odoo_group_earlier">Plus anciens</string>
     <string name="odoo_chats_refresh">Actualiser</string>
     <string name="odoo_chats_retry">Réessayer</string>
     <string name="odoo_chats_empty">Aucune discussion</string>
