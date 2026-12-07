@@ -71,7 +71,10 @@ class GlassxAiSheetTest {
 
         compose.waitForIdle()
         compose.onNodeWithText("8 messages, 4 from the other side. Key lines:", substring = true).assertExists()
-        compose.onRoot().captureRoboImage("build/outputs/roborazzi/ai-sheet-autorun.png")
+        // Scroll the sheet so the generated summary itself is in the frame.
+        compose.onNodeWithText("Key lines:", substring = true).performScrollTo()
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/ai-sheet-summary.png")
     }
 
     @Test

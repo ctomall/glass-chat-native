@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.57] - 2026-12-07
+
+### AI assistant
+- The offline summary picks repeated topics and fresher lines, and stops repeating the same message.
 ## [0.2.56] - 2026-12-07
 
 ### Odoo bridge
