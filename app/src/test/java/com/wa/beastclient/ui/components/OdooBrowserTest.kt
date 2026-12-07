@@ -217,6 +217,35 @@ class OdooBrowserTest {
     }
 
     @Test
+    fun syncReportsChatsThatFailed() {
+        compose.setContent {
+            WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
+                androidx.compose.material3.Surface(
+                    modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+                    color = com.wa.beastclient.ui.theme.LocalWaColors.current.appSurface,
+                ) {
+                    OdooChatsScreen(
+                        repo = FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)),
+                        onBack = {},
+                        syncToLocal = {
+                            Result.success(
+                                OdooSync.SyncResult(chats = 1, messages = 3, failed = listOf("Cliente SP"))
+                            )
+                        },
+                    )
+                }
+            }
+        }
+
+        compose.waitForIdle()
+        compose.onNodeWithText("Sync to phone").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("1 failed: Cliente SP", substring = true).assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-sync-partial.png")
+    }
+
+    @Test
     fun showsEmptyState() {
         render(FakeRepo(Result.success(emptyList()), Result.success(emptyList())))
 

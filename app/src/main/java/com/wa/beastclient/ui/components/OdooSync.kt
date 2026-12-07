@@ -40,7 +40,15 @@ object OdooSync {
         private fun key(chatKey: String) = "since:$chatKey"
     }
 
-    data class SyncResult(val chats: Int, val messages: Int)
+    /**
+     * [chats] and [messages] count what was stored; [failed] names the chats
+     * whose messages could not be fetched, so a partial sync can say so.
+     */
+    data class SyncResult(
+        val chats: Int,
+        val messages: Int,
+        val failed: List<String> = emptyList(),
+    )
 
     fun localJidFor(chatKey: String): String = JID_PREFIX + chatKey
 
@@ -53,20 +61,28 @@ object OdooSync {
         val chats = repo.chats().getOrThrow()
         var chatsSynced = 0
         var messagesWritten = 0
+        val failed = ArrayList<String>()
+
         for (chat in chats) {
             val jid = localJidFor(chat.key)
             val since = cursor.since(chat.key)
-            val messages = repo.messages(chat.key, since).getOrThrow()
+            // One broken chat should not stop the rest of the sync.
+            val messages = runCatching { repo.messages(chat.key, since).getOrThrow() }.getOrNull()
+            if (messages == null) {
+                failed.add(chat.name.ifBlank { chat.key })
+                continue
+            }
+            val newest = messages.maxByOrNull { it.timestamp }
             db.upsertChat(
                 ChatEntity(
                     jid = jid,
                     name = chat.name.ifBlank { chat.key },
                     unreadCount = chat.unread,
                     provider = "odoo",
-                    lastMessageTimestamp = messages.maxOfOrNull { it.timestamp } ?: now,
-                    lastMessagePreview = messages.maxByOrNull { it.timestamp }?.text.orEmpty(),
+                    lastMessageTimestamp = newest?.timestamp ?: now,
+                    lastMessagePreview = newest?.text.orEmpty(),
                     lastMessageType = "TEXT",
-                    lastMessageFromMe = messages.maxByOrNull { it.timestamp }?.fromMe ?: false,
+                    lastMessageFromMe = newest?.fromMe ?: false,
                 )
             )
             for (message in messages) {
@@ -85,10 +101,10 @@ object OdooSync {
                 messagesWritten++
             }
             // Only move the cursor when we actually got something back.
-            cursor.remember(chat.key, messages.maxByOrNull { it.timestamp }?.id.orEmpty())
+            if (newest != null) cursor.remember(chat.key, newest.id)
             chatsSynced++
         }
-        SyncResult(chats = chatsSynced, messages = messagesWritten)
+        SyncResult(chats = chatsSynced, messages = messagesWritten, failed = failed)
     }
 
     /** Opening a thread clears its unread badge in the local list. */

@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.49] - 2026-12-07
+
+### Odoo bridge
+- A failing chat no longer stops the sync; the result lists which chats could not be fetched.
 ## [0.2.48] - 2026-12-07
 
 ### Odoo bridge

@@ -147,4 +147,27 @@ class OdooSyncTest {
         // The local chat is a different row and keeps its own badge.
         assertEquals(3, dao.getChat(chatKey)!!.unreadCount)
     }
+    @Test
+    fun oneBrokenChatDoesNotAbortTheRest() = runBlocking {
+        val good = OdooBridge.Chat("good@s.whatsapp.net", "Bom cliente", 0)
+        val bad = OdooBridge.Chat("bad@s.whatsapp.net", "Quebrado", 0)
+        val repo = object : OdooRepository {
+            override suspend fun chats() = Result.success(listOf(good, bad))
+            override suspend fun messages(chatKey: String, since: String): Result<List<OdooBridge.Message>> =
+                if (chatKey == bad.key) {
+                    Result.failure(IllegalStateException("HTTP 500"))
+                } else {
+                    Result.success(listOf(OdooBridge.Message("g1", chatKey, false, "Bom cliente", "oi", 1000)))
+                }
+            override suspend fun send(chatKey: String, text: String) = Result.success("")
+        }
+
+        val result = OdooSync.sync(db.waDao(), repo).getOrThrow()
+
+        assertEquals(1, result.chats)
+        assertEquals(1, result.messages)
+        assertEquals(listOf("Quebrado"), result.failed)
+        assertNotNull(db.waDao().getChat(OdooSync.localJidFor(good.key)))
+        assertNull(db.waDao().getChat(OdooSync.localJidFor(bad.key)))
+    }
 }
