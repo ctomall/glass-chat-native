@@ -2,6 +2,7 @@ package com.wa.beastclient.ui.components
 
 import android.app.Application
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -63,5 +64,10 @@ class OdooBridgeTest {
         assertTrue(messages[1].fromMe)
         assertEquals("Ola", messages[1].text)
         assertEquals(1800L, messages[1].timestamp)
+    }
+    @Test
+    fun messageTimesUseThePhonesClockFormat() {
+        val shown = formatOdooTime(1_800_000_000_000)
+        assertTrue(shown, Regex("^\\d{2}:\\d{2}$").matches(shown))
     }
 }
