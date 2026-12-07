@@ -2127,6 +2127,7 @@
     <string name="odoo_sync_failed">Échec de synchronisation : %1$s</string>
     <string name="odoo_sync_hint">Copie ces discussions dans la liste normale</string>
     <string name="odoo_chats_subtitle">Vue en lecture seule du module</string>
+    <string name="odoo_chats_updated">mis à jour %1$s</string>
     <string name="odoo_chats_refresh">Actualiser</string>
     <string name="odoo_chats_retry">Réessayer</string>
     <string name="odoo_chats_empty">Aucune discussion</string>

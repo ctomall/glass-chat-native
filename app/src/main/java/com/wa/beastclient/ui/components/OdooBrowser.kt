@@ -80,6 +80,7 @@ fun OdooChatsScreen(
     var chats by remember { mutableStateOf<List<OdooBridge.Chat>>(emptyList()) }
     var query by remember { mutableStateOf("") }
     var unreadOnly by remember { mutableStateOf(false) }
+    var refreshedAt by remember { mutableStateOf("") }
     var syncing by remember { mutableStateOf(false) }
     var syncStatus by remember { mutableStateOf<String?>(null) }
 
@@ -119,7 +120,7 @@ fun OdooChatsScreen(
         error = null
         scope.launch {
             repo.chats().fold(
-                onSuccess = { chats = it },
+                onSuccess = { chats = it; refreshedAt = formatOdooTime(System.currentTimeMillis()) },
                 onFailure = { error = it.message ?: it.javaClass.simpleName },
             )
             loading = false
@@ -152,7 +153,12 @@ fun OdooChatsScreen(
                     fontSize = WuppTextSize.TitleLarge,
                     fontWeight = FontWeight.SemiBold,
                 )
-                Text(appString(R.string.odoo_chats_subtitle), color = colors.textSecondary, fontSize = WuppTextSize.Caption)
+                Text(
+                    if (refreshedAt.isBlank()) appString(R.string.odoo_chats_subtitle)
+                    else appString(R.string.odoo_chats_subtitle) + " · " + appString(R.string.odoo_chats_updated, refreshedAt),
+                    color = colors.textSecondary,
+                    fontSize = WuppTextSize.Caption,
+                )
             }
             IconButton(onClick = { load() }) {
                 Icon(Icons.Rounded.Refresh, contentDescription = appString(R.string.odoo_chats_refresh), tint = colors.brightGreen)
