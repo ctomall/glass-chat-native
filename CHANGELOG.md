@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.45] - 2026-12-07
+
+### Odoo bridge
+- Odoo chat rows show the last message and its time when the module sends them.
 ## [0.2.44] - 2026-12-07
 
 ### Odoo bridge

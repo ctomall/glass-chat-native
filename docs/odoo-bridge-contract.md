@@ -27,6 +27,8 @@ so renaming them is a one-line change per route.
 ```
 
 A bare array is also accepted. `key` may be `jid` or `id`; `unread` defaults to 0.
+Optional `last_text` (or `last_message` / `preview`) and `last_ts` (or `timestamp`)
+fill the preview line and the time on the chat row.
 
 ### GET /api/glassx/messages?chat=<key>&since=<id>
 

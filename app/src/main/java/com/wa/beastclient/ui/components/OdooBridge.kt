@@ -32,7 +32,13 @@ object OdooBridge {
         val configured: Boolean get() = base.isNotBlank() && (apiKey.isNotBlank() || (login.isNotBlank() && password.isNotBlank()))
     }
 
-    data class Chat(val key: String, val name: String, val unread: Int)
+    data class Chat(
+        val key: String,
+        val name: String,
+        val unread: Int,
+        val lastText: String = "",
+        val lastTimestamp: Long = 0L,
+    )
 
     data class Message(
         val id: String,
@@ -198,7 +204,18 @@ object OdooBridge {
             val item = array.optJSONObject(i) ?: continue
             val key = item.optString("key").ifBlank { item.optString("jid") }.ifBlank { item.optString("id") }
             if (key.isBlank()) continue
-            out.add(Chat(key = key, name = item.optString("name"), unread = item.optInt("unread", 0)))
+            val preview = item.optString("last_text")
+                .ifBlank { item.optString("last_message") }
+                .ifBlank { item.optString("preview") }
+            out.add(
+                Chat(
+                    key = key,
+                    name = item.optString("name"),
+                    unread = item.optInt("unread", 0),
+                    lastText = preview,
+                    lastTimestamp = item.optLong("last_ts", item.optLong("timestamp", 0L)),
+                )
+            )
         }
         return out
     }

@@ -39,8 +39,8 @@ class OdooBrowserTest {
     }
 
     private val sampleChats = listOf(
-        OdooBridge.Chat("5511999999999@s.whatsapp.net", "Cliente SP", 2),
-        OdooBridge.Chat("5521888888888@s.whatsapp.net", "Loja Rio", 0),
+        OdooBridge.Chat("5511999999999@s.whatsapp.net", "Cliente SP", 2, lastText = "Bom dia, chegou o pedido?", lastTimestamp = 1_800_000_000_000),
+        OdooBridge.Chat("5521888888888@s.whatsapp.net", "Loja Rio", 0, lastText = "Obrigado!", lastTimestamp = 1_800_000_100_000),
     )
 
     private val sampleMessages = listOf(

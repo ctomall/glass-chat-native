@@ -265,8 +265,23 @@ chat: OdooBridge.Chat, colors: com.wa.beastclient.ui.theme.WaColors, onClick: ()
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text(chat.name.ifBlank { chat.key }, color = colors.textPrimary, fontSize = WuppTextSize.BodyLarge)
-                Text(chat.key, color = colors.textSecondary, fontSize = WuppTextSize.Caption)
+                Text(
+                    chat.lastText.ifBlank { chat.key },
+                    color = colors.textSecondary,
+                    fontSize = WuppTextSize.Caption,
+                    maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                )
             }
+            if (chat.lastTimestamp > 0L) {
+                Text(
+                    formatOdooTime(chat.lastTimestamp),
+                    color = colors.textSecondary,
+                    fontSize = WuppTextSize.Caption,
+                )
+                Spacer(Modifier.width(8.dp))
+            }
+
             if (chat.unread > 0) {
                 Box(
                     modifier = Modifier.background(colors.brightGreen, CircleShape).padding(horizontal = 7.dp, vertical = 2.dp),
