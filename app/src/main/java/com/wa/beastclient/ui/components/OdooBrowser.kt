@@ -361,6 +361,7 @@ fun OdooThreadScreen(
     // Group into day headers so a long thread stays readable.
     val threadEntries = remember(visibleMessages) {
         val out = ArrayList<OdooThreadEntry>(visibleMessages.size + 4)
+        val dividerBefore = unreadDividerMessageId(visibleMessages)
         var lastDay = ""
         visibleMessages.forEach { message ->
             val day = formatOdooDay(message.timestamp)
@@ -368,6 +369,7 @@ fun OdooThreadScreen(
                 out.add(OdooThreadEntry.Day(day))
                 lastDay = day
             }
+            if (message.id == dividerBefore) out.add(OdooThreadEntry.Divider)
             out.add(OdooThreadEntry.Msg(message))
         }
         out
@@ -503,11 +505,13 @@ fun OdooThreadScreen(
                 items(threadEntries, key = { entry ->
                     when (entry) {
                         is OdooThreadEntry.Day -> "day-${entry.label}"
+                        is OdooThreadEntry.Divider -> "new-messages"
                         is OdooThreadEntry.Msg -> entry.message.id
                     }
                 }) { entry ->
                     when (entry) {
                         is OdooThreadEntry.Day -> DayHeader(entry.label, colors)
+                        is OdooThreadEntry.Divider -> NewMessagesDivider(colors)
                         is OdooThreadEntry.Msg -> MessageRow(entry.message, colors)
                     }
                 }
@@ -645,6 +649,7 @@ internal fun formatOdooDay(timestamp: Long, now: Long = System.currentTimeMillis
 internal sealed interface OdooThreadEntry {
     data class Day(val label: String) : OdooThreadEntry
     data class Msg(val message: OdooBridge.Message) : OdooThreadEntry
+    data object Divider : OdooThreadEntry
 }
 
 @Composable
@@ -669,3 +674,36 @@ internal fun sortOdooChats(chats: List<OdooBridge.Chat>): List<OdooBridge.Chat> 
         compareByDescending<OdooBridge.Chat> { it.lastTimestamp }
             .thenBy { it.name.lowercase() }
     )
+/**
+ * The message that starts the unread run: the first incoming message after the
+ * last one I sent. Null when the conversation ends with my own message.
+ */
+internal fun unreadDividerMessageId(messages: List<OdooBridge.Message>): String? {
+    val lastMine = messages.indexOfLast { it.fromMe }
+    if (lastMine < 0) return null
+    return messages.drop(lastMine + 1).firstOrNull { !it.fromMe }?.id
+}
+
+@Composable
+private fun NewMessagesDivider(colors: com.wa.beastclient.ui.theme.WaColors) {
+    androidx.compose.foundation.layout.Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        androidx.compose.material3.HorizontalDivider(
+            modifier = Modifier.weight(1f),
+            color = colors.brightGreen.copy(alpha = 0.5f),
+        )
+        Text(
+            appString(R.string.odoo_new_messages),
+            color = colors.brightGreen,
+            fontSize = WuppTextSize.Caption,
+            fontWeight = FontWeight.Medium,
+        )
+        androidx.compose.material3.HorizontalDivider(
+            modifier = Modifier.weight(1f),
+            color = colors.brightGreen.copy(alpha = 0.5f),
+        )
+    }
+}

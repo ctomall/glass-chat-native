@@ -514,6 +514,35 @@ class OdooBrowserTest {
 
 
     @Test
+    fun unreadDividerSitsBeforeTheFirstIncomingAfterMyLastMessage() {
+        val msgs = listOf(
+            OdooBridge.Message("m1", "5511999999999@s.whatsapp.net", false, "Cliente SP", "Bom dia", 1800),
+            OdooBridge.Message("m2", "5511999999999@s.whatsapp.net", true, "Me", "Oi, tudo bem?", 1810),
+            OdooBridge.Message("m3", "5511999999999@s.whatsapp.net", false, "Cliente SP", "Tudo e voce?", 1820),
+            OdooBridge.Message("m4", "5511999999999@s.whatsapp.net", false, "Cliente SP", "Segue o pedido", 1830),
+        )
+        assertEquals("m3", unreadDividerMessageId(msgs))
+        assertEquals(null, unreadDividerMessageId(msgs.take(2)))
+        assertEquals(null, unreadDividerMessageId(msgs.filter { !it.fromMe }))
+    }
+
+    @Test
+    fun threadDrawsTheUnreadDivider() {
+        val msgs = listOf(
+            OdooBridge.Message("m1", "5511999999999@s.whatsapp.net", false, "Cliente SP", "Bom dia", 1800),
+            OdooBridge.Message("m2", "5511999999999@s.whatsapp.net", true, "Me", "Oi, tudo bem?", 1810),
+            OdooBridge.Message("m3", "5511999999999@s.whatsapp.net", false, "Cliente SP", "Tudo e voce?", 1820),
+        )
+        render(FakeRepo(Result.success(sampleChats), Result.success(msgs)))
+        compose.waitForIdle()
+        compose.onNodeWithText("Cliente SP").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("New messages").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-unread-divider.png")
+    }
+
+    @Test
     fun longThreadOffersJumpToLatest() {
         val many = (1..40).map { n ->
             OdooBridge.Message("m$n", "5511999999999@s.whatsapp.net", n % 2 == 0, if (n % 2 == 0) "Me" else "Cliente SP", "mensagem $n", 1800L + n)
