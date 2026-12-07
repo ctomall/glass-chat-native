@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.55] - 2026-12-07
+
+### Odoo bridge
+- Tap the line under the chat name to copy the chat id.
 ## [0.2.54] - 2026-12-07
 
 ### Home list
