@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.53] - 2026-12-07
+
+### Odoo bridge
+- The thread header says how many messages the chat has.
 ## [0.2.52] - 2026-12-07
 
 ### Odoo bridge

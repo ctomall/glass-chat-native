@@ -416,14 +416,19 @@ fun OdooThreadScreen(
     Column(modifier = Modifier.fillMaxSize()) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 8.dp, top = 6.dp, bottom = 2.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = Alignment.Top,
         ) {
             IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, tint = colors.textPrimary)
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text(chat.name.ifBlank { chat.key }, color = colors.textPrimary, fontSize = WuppTextSize.TitleLarge, fontWeight = FontWeight.SemiBold)
-                Text(chat.key, color = colors.textSecondary, fontSize = WuppTextSize.Caption)
+                Text(
+                    if (messages.isEmpty()) chat.key
+                    else com.wa.beastclient.core.i18n.AppStrings.getQuantity(R.plurals.odoo_thread_message_count, messages.size),
+                    color = colors.textSecondary,
+                    fontSize = WuppTextSize.Caption,
+                )
             }
             IconButton(onClick = { load() }) {
                 Icon(Icons.Rounded.Refresh, contentDescription = appString(R.string.odoo_chats_refresh), tint = colors.brightGreen)
