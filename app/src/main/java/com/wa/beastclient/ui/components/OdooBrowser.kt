@@ -90,7 +90,15 @@ fun OdooChatsScreen(
         syncStatus = null
         scope.launch {
             job().fold(
-                onSuccess = { result -> syncStatus = appString(R.string.odoo_sync_done_full, result.chats, result.messages) },
+                onSuccess = { result ->
+                    syncStatus = buildString {
+                        append(appString(R.string.odoo_sync_done_full, result.chats, result.messages))
+                        if (result.failed.isNotEmpty()) {
+                            append(" · ")
+                            append(appString(R.string.odoo_sync_partial, result.failed.size, result.failed.joinToString(", ")))
+                        }
+                    }
+                },
                 onFailure = { err -> syncStatus = appString(R.string.odoo_sync_failed, err.message ?: err.javaClass.simpleName) },
             )
             syncing = false

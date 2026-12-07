@@ -2123,6 +2123,7 @@
     <string name="odoo_sync_button">Synchroniser sur le téléphone</string>
     <string name="odoo_sync_done">%1$d discussions synchronisées</string>
     <string name="odoo_sync_done_full">%1$d discussions · %2$d messages synchronisés</string>
+    <string name="odoo_sync_partial">%1$d en échec : %2$s</string>
     <string name="odoo_sync_failed">Échec de synchronisation : %1$s</string>
     <string name="odoo_sync_hint">Copie ces discussions dans la liste normale</string>
     <string name="odoo_chats_subtitle">Vue en lecture seule du module</string>
