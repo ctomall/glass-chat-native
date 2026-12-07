@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.56] - 2026-12-07
+
+### Odoo bridge
+- The Odoo chat list sorts by the latest message, so the freshest conversation is on top.
 ## [0.2.55] - 2026-12-07
 
 ### Odoo bridge

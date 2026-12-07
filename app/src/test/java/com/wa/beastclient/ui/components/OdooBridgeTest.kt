@@ -87,4 +87,16 @@ class OdooBridgeTest {
         assertTrue(older.isNotBlank())
         assertTrue(older != "Today" && older != "Yesterday")
     }
+    @Test
+    fun chatsSortNewestFirstAndDontShuffleOnTies() {
+        val older = OdooBridge.Chat("a@s.whatsapp.net", "Ana", 0, lastText = "oi", lastTimestamp = 1000)
+        val newer = OdooBridge.Chat("b@s.whatsapp.net", "Bruno", 0, lastText = "oi", lastTimestamp = 3000)
+        val tieB = OdooBridge.Chat("c@s.whatsapp.net", "Carla", 0, lastText = "oi", lastTimestamp = 2000)
+        val tieA = OdooBridge.Chat("d@s.whatsapp.net", "Bia", 0, lastText = "oi", lastTimestamp = 2000)
+        val noTime = OdooBridge.Chat("e@s.whatsapp.net", "Zeca", 0)
+
+        val ordered = sortOdooChats(listOf(older, tieB, newer, tieA, noTime))
+
+        assertEquals(listOf("Bruno", "Bia", "Carla", "Ana", "Zeca"), ordered.map { it.name })
+    }
 }
