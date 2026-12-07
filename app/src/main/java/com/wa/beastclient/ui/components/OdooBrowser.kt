@@ -92,7 +92,13 @@ fun OdooChatsScreen(
             job().fold(
                 onSuccess = { result ->
                     syncStatus = buildString {
-                        append(appString(R.string.odoo_sync_done_full, result.chats, result.messages))
+                        append(
+                            appString(
+                                R.string.odoo_sync_done_full,
+                                com.wa.beastclient.core.i18n.AppStrings.getQuantity(R.plurals.odoo_sync_chats, result.chats),
+                                com.wa.beastclient.core.i18n.AppStrings.getQuantity(R.plurals.odoo_sync_messages, result.messages),
+                            )
+                        )
                         if (result.failed.isNotEmpty()) {
                             append(" · ")
                             append(appString(R.string.odoo_sync_partial, result.failed.size, result.failed.joinToString(", ")))

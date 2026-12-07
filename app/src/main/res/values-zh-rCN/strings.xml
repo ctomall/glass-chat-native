@@ -2077,7 +2077,7 @@
     <string name="odoo_filter_unread">仅未读</string>
     <string name="odoo_sync_button">同步到本机</string>
     <string name="odoo_sync_done">已同步 %1$d 个会话</string>
-    <string name="odoo_sync_done_full">%1$d 个会话 · %2$d 条消息已同步</string>
+    <string name="odoo_sync_done_full">%1$s · 已同步 %2$s</string>
     <string name="odoo_sync_partial">%1$d 个失败：%2$s</string>
     <string name="odoo_sync_failed">同步失败：%1$s</string>
     <string name="odoo_sync_hint">把这些会话复制到正常列表</string>
@@ -2179,4 +2179,12 @@
     <string name="glassx_ai_cue_ok">好</string>
     <string name="glassx_ai_reply_ok">好，到时候见！</string>
     <string name="glassx_ai_reply_q">问得好，我确认一下再回复你。</string>
+    <plurals name="odoo_sync_chats">
+        <item quantity="one">1 个会话</item>
+        <item quantity="other">%1$d 个会话</item>
+    </plurals>
+    <plurals name="odoo_sync_messages">
+        <item quantity="one">1 条消息</item>
+        <item quantity="other">%1$d 条消息</item>
+    </plurals>
 </resources>

@@ -2108,7 +2108,7 @@
     <string name="odoo_filter_unread">غير المقروءة فقط</string>
     <string name="odoo_sync_button">مزامنة مع الهاتف</string>
     <string name="odoo_sync_done">%1$d محادثة متزامنة</string>
-    <string name="odoo_sync_done_full">%1$d محادثة · %2$d رسالة تمت مزامنتها</string>
+    <string name="odoo_sync_done_full">%1$s · تمت مزامنة %2$s</string>
     <string name="odoo_sync_partial">فشل %1$d: %2$s</string>
     <string name="odoo_sync_failed">فشل المزامنة: %1$s</string>
     <string name="odoo_sync_hint">انسخ هذه المحادثات إلى القائمة العادية</string>
@@ -2142,4 +2142,12 @@
     <string name="odoo_settings_cleared">تم مسح إعدادات Odoo</string>
     <string name="odoo_settings_clear">مسح إعدادات Odoo</string>
     <string name="odoo_settings_entry_configured">تم الإعداد · Odoo</string>
+    <plurals name="odoo_sync_chats">
+        <item quantity="one">محادثة واحدة</item>
+        <item quantity="other">%1$d محادثة</item>
+    </plurals>
+    <plurals name="odoo_sync_messages">
+        <item quantity="one">رسالة واحدة</item>
+        <item quantity="other">%1$d رسالة</item>
+    </plurals>
 </resources>

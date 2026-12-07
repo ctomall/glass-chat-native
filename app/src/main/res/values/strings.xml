@@ -2220,7 +2220,7 @@
     <string name="odoo_filter_unread">Unread only</string>
     <string name="odoo_sync_button">Sync to phone</string>
     <string name="odoo_sync_done">%1$d chats synced</string>
-    <string name="odoo_sync_done_full">%1$d chats · %2$d messages synced</string>
+    <string name="odoo_sync_done_full">%1$s · %2$s synced</string>
     <string name="odoo_sync_partial">%1$d failed: %2$s</string>
     <string name="odoo_sync_failed">Sync failed: %1$s</string>
     <string name="odoo_sync_hint">Copies these chats into the normal list</string>
@@ -2322,4 +2322,12 @@
     <string name="glassx_ai_cue_ok">ok</string>
     <string name="glassx_ai_reply_ok">Great, see you then!</string>
     <string name="glassx_ai_reply_q">Good question - let me check and get back to you.</string>
+    <plurals name="odoo_sync_chats">
+        <item quantity="one">1 chat</item>
+        <item quantity="other">%1$d chats</item>
+    </plurals>
+    <plurals name="odoo_sync_messages">
+        <item quantity="one">1 message</item>
+        <item quantity="other">%1$d messages</item>
+    </plurals>
 </resources>

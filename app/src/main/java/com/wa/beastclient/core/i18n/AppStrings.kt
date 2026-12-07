@@ -2,6 +2,7 @@ package com.wa.beastclient.core.i18n
 
 import android.content.Context
 import android.content.res.Resources
+import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import com.wa.beastclient.R
 import com.wa.beastclient.ui.theme.LocaleHelper
@@ -45,15 +46,31 @@ object AppStrings {
      * the English text straight from values/strings.xml so code under test
      * still returns real strings. The app itself never reaches this path.
      */
+    /** Pluralised lookup so counts read naturally in every language. */
+    fun getQuantity(@PluralsRes id: Int, quantity: Int): String {
+        val ctx = localizedContext() ?: return JvmFallback.getQuantity(id, quantity)
+        // Pass the count as the format argument too, so "%1$d chats" is substituted.
+        return ctx.resources.getQuantityString(id, quantity, quantity)
+    }
     private object JvmFallback {
         private val english: Map<String, String> by lazy { load() }
+        private val englishPlurals: Map<String, Map<String, String>> by lazy { loadPlurals() }
         private val names: Map<Int, String> by lazy {
             R.string::class.java.fields.associate { it.getInt(null) to it.name }
+        }
+        private val pluralNames: Map<Int, String> by lazy {
+            R.plurals::class.java.fields.associate { it.getInt(null) to it.name }
         }
 
         fun get(id: Int, vararg args: Any?): String {
             val raw = names[id]?.let { english[it] } ?: return ""
             return if (args.isEmpty()) raw else String.format(raw, *args)
+        }
+
+        fun getQuantity(id: Int, quantity: Int): String {
+            val forms = pluralNames[id]?.let { englishPlurals[it] } ?: return quantity.toString()
+            val form = if (quantity == 1) forms["one"] ?: forms["other"] else forms["other"] ?: forms["one"]
+            return form.orEmpty().replace("%1\$d", quantity.toString())
         }
 
         private fun load(): Map<String, String> {
@@ -71,25 +88,32 @@ object AppStrings {
             return out
         }
 
-        private fun unescape(s: String): String {
-            val sb = StringBuilder(s.length)
-            var i = 0
-            while (i < s.length) {
-                val c = s[i]
-                if (c == '\\' && i + 1 < s.length) {
-                    when (val n = s[i + 1]) {
-                        'n' -> sb.append('\n')
-                        't' -> sb.append('\t')
-                        else -> sb.append(n)
-                    }
-                    i += 2
-                } else {
-                    sb.append(c)
-                    i++
+        /** Reads the "other" form of each <plurals> block from the default values file. */
+        private fun loadPlurals(): Map<String, Map<String, String>> {
+            val file = listOf("src/main/res/values/strings.xml", "app/src/main/res/values/strings.xml")
+                .map(::File).firstOrNull { it.isFile } ?: return emptyMap()
+            val doc = javax.xml.parsers.DocumentBuilderFactory.newInstance()
+                .newDocumentBuilder().parse(file)
+            val nodes = doc.getElementsByTagName("plurals")
+            val out = HashMap<String, Map<String, String>>(nodes.length)
+            for (i in 0 until nodes.length) {
+                val el = nodes.item(i) as org.w3c.dom.Element
+                val items = el.getElementsByTagName("item")
+                val forms = HashMap<String, String>()
+                for (j in 0 until items.length) {
+                    val item = items.item(j) as org.w3c.dom.Element
+                    forms[item.getAttribute("quantity")] = unescape(item.textContent)
                 }
+                out[el.getAttribute("name")] = forms
             }
-            return sb.toString()
+            return out
         }
+
+        private fun unescape(s: String): String = s
+            .replace("\\n", "\n")
+            .replace("\\t", "\t")
+            .replace("\\\"", "\"")
+            .replace("\\'", "'")
     }
 }
 

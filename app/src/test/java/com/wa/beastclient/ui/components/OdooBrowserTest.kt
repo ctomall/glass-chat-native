@@ -130,7 +130,8 @@ class OdooBrowserTest {
         compose.onNodeWithText("Sync to phone").performClick()
         compose.waitForIdle()
 
-        compose.onNodeWithText("2 chats · 5 messages synced").assertExists()
+        compose.onNodeWithText("2 chats", substring = true).assertExists()
+        compose.onNodeWithText("5 messages synced", substring = true).assertExists()
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-sync.png")
     }
 
