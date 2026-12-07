@@ -2160,4 +2160,12 @@
         <item quantity="one">1 mesaj</item>
         <item quantity="other">%1$d mesaj</item>
     </plurals>
+    <plurals name="odoo_thread_message_count">
+        <item quantity="one">
+1 mesaj
+</item>
+        <item quantity="other">
+%1$d mesaj
+</item>
+    </plurals>
 </resources>

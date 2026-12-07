@@ -2331,4 +2331,12 @@
         <item quantity="one">1 message</item>
         <item quantity="other">%1$d messages</item>
     </plurals>
+    <plurals name="odoo_thread_message_count">
+        <item quantity="one">
+1 message
+</item>
+        <item quantity="other">
+%1$d messages
+</item>
+    </plurals>
 </resources>
