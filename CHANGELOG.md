@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.44] - 2026-12-07
+
+### Odoo bridge
+- Long Odoo threads open on the newest messages, with a Load earlier messages button instead of hundreds of bubbles at once.
 ## [0.2.43] - 2026-12-07
 
 ### Odoo bridge

@@ -290,6 +290,9 @@ fun OdooThreadScreen(
     var loading by remember { mutableStateOf(true) }
     var error by remember { mutableStateOf<String?>(null) }
     var messages by remember { mutableStateOf<List<OdooBridge.Message>>(emptyList()) }
+    var pageSize by remember { mutableStateOf(50) }
+    // The thread shows the newest window first; earlier messages load on demand.
+    val visibleMessages = messages.takeLast(pageSize)
     var draft by remember { mutableStateOf("") }
     var aiAction by remember { mutableStateOf<ComposerAiAction?>(null) }
     var sending by remember { mutableStateOf(false) }
@@ -375,7 +378,21 @@ fun OdooThreadScreen(
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    items(messages, key = { it.id }) { message -> MessageRow(message, colors) }
+                item(key = "load_earlier") {
+                    if (messages.size > pageSize) {
+                        androidx.compose.material3.TextButton(
+                            onClick = { pageSize += 50 },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(
+                                appString(R.string.odoo_thread_load_earlier),
+                                color = colors.brightGreen,
+                                fontSize = WuppTextSize.BodySmall,
+                            )
+                        }
+                    }
+                }
+                items(visibleMessages, key = { it.id }) { message -> MessageRow(message, colors) }
                 }
             }
         }

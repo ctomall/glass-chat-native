@@ -160,6 +160,27 @@ class OdooBrowserTest {
     }
 
     @Test
+    fun threadLoadsEarlierMessagesOnDemand() {
+        val many = (0 until 60).map { i ->
+            OdooBridge.Message("m$i", "5511999999999@s.whatsapp.net", i % 2 == 0, "Cliente", "mensagem $i", 1000L + i)
+        }
+        render(FakeRepo(Result.success(sampleChats), Result.success(many)))
+
+        compose.waitForIdle()
+        compose.onNodeWithText("Cliente SP").performClick()
+        compose.waitForIdle()
+
+        // Only the newest window is on screen, so the oldest message is not there yet.
+        compose.onNodeWithText("mensagem 0").assertDoesNotExist()
+        compose.onNodeWithText("Load earlier messages").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-thread-paged.png")
+
+        compose.onNodeWithText("Load earlier messages").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("mensagem 0").assertExists()
+    }
+
+    @Test
     fun showsEmptyState() {
         render(FakeRepo(Result.success(emptyList()), Result.success(emptyList())))
 
