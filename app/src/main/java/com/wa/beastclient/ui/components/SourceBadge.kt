@@ -59,6 +59,9 @@ fun SourceFilterRow(
     selected: SourceFilter,
     onSelect: (SourceFilter) -> Unit,
     modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier,
+    allCount: Int? = null,
+    localCount: Int? = null,
+    odooCount: Int? = null,
 ) {
     val colors = LocalWaColors.current
     androidx.compose.foundation.layout.Row(
@@ -68,13 +71,14 @@ fun SourceFilterRow(
         horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
     ) {
         listOf(
-            SourceFilter.ALL to com.wa.beastclient.R.string.odoo_filter_all,
-            SourceFilter.LOCAL to com.wa.beastclient.R.string.bridge_modes_local,
-            SourceFilter.ODOO to com.wa.beastclient.R.string.bridge_modes_odoo,
-        ).forEach { (filter, labelRes) ->
+            Triple(SourceFilter.ALL, com.wa.beastclient.R.string.odoo_filter_all, allCount),
+            Triple(SourceFilter.LOCAL, com.wa.beastclient.R.string.bridge_modes_local, localCount),
+            Triple(SourceFilter.ODOO, com.wa.beastclient.R.string.bridge_modes_odoo, odooCount),
+        ).forEach { (filter, labelRes, count) ->
             val active = filter == selected
+            val label = com.wa.beastclient.core.i18n.appString(labelRes)
             Text(
-                text = com.wa.beastclient.core.i18n.appString(labelRes),
+                text = if (count == null) label else "$label · $count",
                 color = if (active) colors.appSurface else colors.textSecondary,
                 fontSize = WuppTextSize.Caption,
                 fontWeight = FontWeight.Medium,
