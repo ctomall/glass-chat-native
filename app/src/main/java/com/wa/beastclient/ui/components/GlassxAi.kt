@@ -576,10 +576,30 @@ fun AiResultCard(text: String, highlighted: Boolean, colors: WaColors, clickable
     val shape = RoundedCornerShape(WuppRadius.Medium)
     val fill = if (highlighted) colors.brightGreen.copy(alpha = 0.14f) else colors.textSecondary.copy(alpha = 0.08f)
     val base = Modifier.fillMaxWidth().clip(shape).background(fill)
+    // Long results fold to a few lines so they do not push the sheet apart.
+    val long = text.length > 220
+    var expanded by remember(text) { mutableStateOf(false) }
     Column(
         (if (clickable) base.clickable(onClick = onClick) else base).padding(horizontal = 14.dp, vertical = 12.dp)
     ) {
-        Text(text, color = colors.textPrimary, fontSize = WuppTextSize.BodyLarge)
+        Text(
+            text,
+            color = colors.textPrimary,
+            fontSize = WuppTextSize.BodyLarge,
+            maxLines = if (long && !expanded) 5 else Int.MAX_VALUE,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+        )
+        if (long) {
+            Text(
+                appString(if (expanded) R.string.chat_ai_translate_less else R.string.chat_ai_translate_more),
+                color = colors.brightGreen,
+                fontSize = WuppTextSize.Caption,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier
+                    .clickable { expanded = !expanded }
+                    .padding(top = 4.dp),
+            )
+        }
     }
 }
 /**

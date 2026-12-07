@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.60] - 2026-12-07
+
+### AI assistant
+- Long assistant results fold to five lines with a More link instead of taking over the sheet.
 ## [0.2.59] - 2026-12-07
 
 ### Home list
