@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.52] - 2026-12-07
+
+### Odoo bridge
+- Pull down on the Odoo chat list to refresh it.
 ## [0.2.51] - 2026-12-07
 
 ### Odoo bridge
