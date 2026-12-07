@@ -200,10 +200,14 @@ fun OdooChatsScreen(
 
 
 
-    val visibleChats = chats.filter { chat ->
+    // Newest chat first; chats without a timestamp keep a stable name order.
+    val orderedChats = sortOdooChats(chats)
+    val visibleChats = orderedChats.filter { chat ->
         (chat.name.contains(query, ignoreCase = true) || chat.key.contains(query, ignoreCase = true)) &&
             (!unreadOnly || chat.unread > 0)
     }
+
+    // Newest chat first; chats without a timestamp keep a stable name order.
 
     androidx.compose.material3.pulltorefresh.PullToRefreshBox(
         isRefreshing = refreshing,
@@ -629,3 +633,9 @@ private fun DayHeader(label: String, colors: com.wa.beastclient.ui.theme.WaColor
         )
     }
 }
+/** Newest first, then by name, so the list order is stable between refreshes. */
+internal fun sortOdooChats(chats: List<OdooBridge.Chat>): List<OdooBridge.Chat> =
+    chats.sortedWith(
+        compareByDescending<OdooBridge.Chat> { it.lastTimestamp }
+            .thenBy { it.name.lowercase() }
+    )
