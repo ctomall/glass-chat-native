@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.54] - 2026-12-07
+
+### Home list
+- The source filter shows how many chats each side has, and remembers the choice after a restart.
 ## [0.2.53] - 2026-12-07
 
 ### Odoo bridge

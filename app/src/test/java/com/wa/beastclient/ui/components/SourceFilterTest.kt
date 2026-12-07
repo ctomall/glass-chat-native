@@ -47,17 +47,23 @@ class SourceFilterTest {
         compose.setContent {
             WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
                 Surface(modifier = Modifier.fillMaxSize(), color = LocalWaColors.current.appSurface) {
-                    SourceFilterRow(selected = SourceFilter.ALL, onSelect = { picked = it })
+                    SourceFilterRow(
+                        selected = SourceFilter.ALL,
+                        onSelect = { picked = it },
+                        allCount = 12,
+                        localCount = 9,
+                        odooCount = 3,
+                    )
                 }
             }
         }
 
-        compose.onNodeWithText("All").assertExists()
-        compose.onNodeWithText("On-phone bridge").assertExists()
-        compose.onNodeWithText("Odoo bridge").assertExists()
+        compose.onNodeWithText("All · 12").assertExists()
+        compose.onNodeWithText("On-phone bridge · 9").assertExists()
+        compose.onNodeWithText("Odoo bridge · 3").assertExists()
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/source-filter-row.png")
 
-        compose.onNodeWithText("Odoo bridge").performClick()
+        compose.onNodeWithText("Odoo bridge · 3").performClick()
         assertEquals(SourceFilter.ODOO, picked)
     }
 }

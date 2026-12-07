@@ -459,7 +459,14 @@ fun HomeScreen(
     val mono = LocalWaMonoFamily.current
 
     val chats by viewModel.filteredChats.collectAsStateWithLifecycle()
-    var sourceFilter by rememberSaveable { mutableStateOf(com.wa.beastclient.ui.components.SourceFilter.ALL) }
+    val sourcePrefs = androidx.compose.ui.platform.LocalContext.current
+        .getSharedPreferences("glassx_home_source", android.content.Context.MODE_PRIVATE)
+    var sourceFilter by rememberSaveable {
+        mutableStateOf(
+            runCatching { com.wa.beastclient.ui.components.SourceFilter.valueOf(sourcePrefs.getString("filter", "ALL")!!) }
+                .getOrDefault(com.wa.beastclient.ui.components.SourceFilter.ALL)
+        )
+    }
     val groupsChats by viewModel.filteredGroups.collectAsStateWithLifecycle()
     val allChats by viewModel.allChats.collectAsStateWithLifecycle()
     val allContacts by viewModel.allContacts.collectAsStateWithLifecycle()
@@ -1880,7 +1887,10 @@ fun HomeScreen(
                                 }
                                 ChatsTabContent(
             sourceFilter = sourceFilter,
-            onSelectSourceFilter = { sourceFilter = it },
+            onSelectSourceFilter = {
+                sourceFilter = it
+                sourcePrefs.edit().putString("filter", it.name).apply()
+            },
             chats = com.wa.beastclient.ui.components.filterBySource(
                 if (isGroupsTab) groupsChats else chats,
                 sourceFilter,
@@ -3718,6 +3728,9 @@ private fun ChatsTabContent(
                             com.wa.beastclient.ui.components.SourceFilterRow(
                                 selected = sourceFilter,
                                 onSelect = onSelectSourceFilter,
+                                allCount = nonCommunityChats.size,
+                                localCount = nonCommunityChats.count { it.provider != "odoo" },
+                                odooCount = nonCommunityChats.count { it.provider == "odoo" },
                                 modifier = Modifier.padding(bottom = 2.dp),
                             )
                         }
