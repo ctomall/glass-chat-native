@@ -369,7 +369,10 @@ fun GlassxAiSheet(
             ComposerAiAction.SUMMARY -> run(AiMode.SUMMARY)
             ComposerAiAction.REPLIES -> run(AiMode.REPLIES)
             ComposerAiAction.POLISH -> run(AiMode.POLISH)
-            ComposerAiAction.TRANSLATE -> run(AiMode.TRANSLATE)
+            // With an empty composer there is nothing to translate: translate their last message instead.
+            ComposerAiAction.TRANSLATE -> run(
+                if (draft.isBlank() && lines.any { !it.fromMe }) AiMode.TRANSLATE_LAST else AiMode.TRANSLATE
+            )
             null -> Unit
         }
     }

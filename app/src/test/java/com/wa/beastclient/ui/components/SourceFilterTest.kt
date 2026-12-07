@@ -1,0 +1,63 @@
+package com.wa.beastclient.ui.components
+
+import android.app.Application
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import com.github.takahirom.roborazzi.captureRoboImage
+import com.wa.beastclient.data.db.ChatEntity
+import com.wa.beastclient.ui.theme.LocalWaColors
+import com.wa.beastclient.ui.theme.WuppTheme
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** Home-list source filter: rule, row and tap handling. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], application = Application::class, qualifiers = "w411dp-h891dp-xxhdpi")
+class SourceFilterTest {
+
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val local = ChatEntity(jid = "5511@s.whatsapp.net", name = "Cliente local")
+    private val odoo = ChatEntity(jid = "odoo:5511@s.whatsapp.net", name = "Cliente Odoo", provider = "odoo")
+
+    @Test
+    fun filterKeepsTheRightChats() {
+        val all = listOf(local, odoo)
+        assertEquals(all, filterBySource(all, SourceFilter.ALL))
+        assertEquals(listOf(local), filterBySource(all, SourceFilter.LOCAL))
+        assertEquals(listOf(odoo), filterBySource(all, SourceFilter.ODOO))
+    }
+
+    @Test
+    fun rowShowsAllThreeChoicesAndReportsTaps() {
+        var picked: SourceFilter? = null
+        compose.setContent {
+            WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
+                Surface(modifier = Modifier.fillMaxSize(), color = LocalWaColors.current.appSurface) {
+                    SourceFilterRow(selected = SourceFilter.ALL, onSelect = { picked = it })
+                }
+            }
+        }
+
+        compose.onNodeWithText("All").assertExists()
+        compose.onNodeWithText("On-phone bridge").assertExists()
+        compose.onNodeWithText("Odoo bridge").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/source-filter-row.png")
+
+        compose.onNodeWithText("Odoo bridge").performClick()
+        assertEquals(SourceFilter.ODOO, picked)
+    }
+}
