@@ -2117,7 +2117,7 @@
     <string name="odoo_filter_unread">Yalnızca okunmamış</string>
     <string name="odoo_sync_button">Telefona eşitle</string>
     <string name="odoo_sync_done">%1$d sohbet eşitlendi</string>
-    <string name="odoo_sync_done_full">%1$d sohbet · %2$d mesaj eşitlendi</string>
+    <string name="odoo_sync_done_full">%1$s · %2$s eşitlendi</string>
     <string name="odoo_sync_partial">%1$d başarısız: %2$s</string>
     <string name="odoo_sync_failed">Eşitleme başarısız: %1$s</string>
     <string name="odoo_sync_hint">Bu sohbetleri normal listeye kopyalar</string>
@@ -2151,4 +2151,12 @@
     <string name="odoo_settings_cleared">Odoo ayarları temizlendi</string>
     <string name="odoo_settings_clear">Odoo ayarlarını temizle</string>
     <string name="odoo_settings_entry_configured">Yapılandırıldı · Odoo</string>
+    <plurals name="odoo_sync_chats">
+        <item quantity="one">1 sohbet</item>
+        <item quantity="other">%1$d sohbet</item>
+    </plurals>
+    <plurals name="odoo_sync_messages">
+        <item quantity="one">1 mesaj</item>
+        <item quantity="other">%1$d mesaj</item>
+    </plurals>
 </resources>

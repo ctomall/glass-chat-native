@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.50] - 2026-12-07
+
+### Odoo bridge
+- Sync counts read naturally now: "1 chat" instead of "1 chats", in every language.
 ## [0.2.49] - 2026-12-07
 
 ### Odoo bridge

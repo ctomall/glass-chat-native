@@ -2122,7 +2122,7 @@
     <string name="odoo_filter_unread">Non lus seulement</string>
     <string name="odoo_sync_button">Synchroniser sur le téléphone</string>
     <string name="odoo_sync_done">%1$d discussions synchronisées</string>
-    <string name="odoo_sync_done_full">%1$d discussions · %2$d messages synchronisés</string>
+    <string name="odoo_sync_done_full">%1$s · %2$s synchronisés</string>
     <string name="odoo_sync_partial">%1$d en échec : %2$s</string>
     <string name="odoo_sync_failed">Échec de synchronisation : %1$s</string>
     <string name="odoo_sync_hint">Copie ces discussions dans la liste normale</string>
@@ -2156,4 +2156,12 @@
     <string name="odoo_settings_cleared">Réglages Odoo effacés</string>
     <string name="odoo_settings_clear">Effacer les réglages Odoo</string>
     <string name="odoo_settings_entry_configured">Configuré · Odoo</string>
+    <plurals name="odoo_sync_chats">
+        <item quantity="one">1 discussion</item>
+        <item quantity="other">%1$d discussions</item>
+    </plurals>
+    <plurals name="odoo_sync_messages">
+        <item quantity="one">1 message</item>
+        <item quantity="other">%1$d messages</item>
+    </plurals>
 </resources>
