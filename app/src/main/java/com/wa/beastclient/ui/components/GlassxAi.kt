@@ -572,7 +572,7 @@ private fun AiModeButton(
 }
 
 @Composable
-private fun AiResultCard(text: String, highlighted: Boolean, colors: WaColors, clickable: Boolean, onClick: () -> Unit) {
+fun AiResultCard(text: String, highlighted: Boolean, colors: WaColors, clickable: Boolean, onClick: () -> Unit) {
     val shape = RoundedCornerShape(WuppRadius.Medium)
     val fill = if (highlighted) colors.brightGreen.copy(alpha = 0.14f) else colors.textSecondary.copy(alpha = 0.08f)
     val base = Modifier.fillMaxWidth().clip(shape).background(fill)
@@ -580,5 +580,25 @@ private fun AiResultCard(text: String, highlighted: Boolean, colors: WaColors, c
         (if (clickable) base.clickable(onClick = onClick) else base).padding(horizontal = 14.dp, vertical = 12.dp)
     ) {
         Text(text, color = colors.textPrimary, fontSize = WuppTextSize.BodyLarge)
+    }
+}
+/**
+ * The list of assistant results, in the order the sheet shows them. Kept public
+ * so a test (and therefore a screenshot) can render results without the sheet.
+ */
+@Composable
+fun AiResultList(
+    items: List<String>,
+    colors: WaColors,
+    usable: Boolean,
+    onUse: (String) -> Unit = {},
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        items.forEachIndexed { index, text ->
+            AiResultCard(text, highlighted = usable && index == 0, colors = colors, clickable = usable) {
+                onUse(text)
+            }
+        }
     }
 }

@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.58] - 2026-12-07
+
+### AI assistant
+- The assistant results are a standalone component now, so they can be previewed and screenshotted on their own.
 ## [0.2.57] - 2026-12-07
 
 ### AI assistant
