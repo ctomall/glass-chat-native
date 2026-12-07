@@ -2084,6 +2084,7 @@
     <string name="odoo_chats_subtitle">直接读取自研模块，只读</string>
     <string name="odoo_chats_updated">更新于 %1$s</string>
     <string name="odoo_jid_copied">已复制</string>
+    <string name="odoo_jump_latest">跳到最新</string>
     <string name="odoo_chats_refresh">刷新</string>
     <string name="odoo_chats_retry">重试</string>
     <string name="odoo_chats_empty">没有返回会话</string>

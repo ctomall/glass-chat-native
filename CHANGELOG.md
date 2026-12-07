@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.62] - 2026-12-07
+
+### Odoo bridge
+- Long threads get a jump-to-latest button that disappears once you reach the end.
 ## [0.2.61] - 2026-12-07
 
 ### AI assistant

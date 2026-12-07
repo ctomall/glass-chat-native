@@ -514,6 +514,25 @@ class OdooBrowserTest {
 
 
     @Test
+    fun longThreadOffersJumpToLatest() {
+        val many = (1..40).map { n ->
+            OdooBridge.Message("m$n", "5511999999999@s.whatsapp.net", n % 2 == 0, if (n % 2 == 0) "Me" else "Cliente SP", "mensagem $n", 1800L + n)
+        }
+        render(FakeRepo(Result.success(sampleChats), Result.success(many)))
+        compose.waitForIdle()
+        compose.onNodeWithText("Cliente SP").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithContentDescription("Jump to latest").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-thread-jump.png")
+
+        compose.onNodeWithContentDescription("Jump to latest").performClick()
+        compose.waitUntil(4_000) {
+            compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Jump to latest")).fetchSemanticsNodes().isEmpty()
+        }
+    }
+
+    @Test
     fun tappingTheCountCopiesTheJid() {
         render(FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)))
 
