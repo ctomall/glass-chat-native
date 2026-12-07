@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.61] - 2026-12-07
+
+### AI assistant
+- Results fold only when they really overflow five lines, so short answers never show a More link.
 ## [0.2.60] - 2026-12-07
 
 ### AI assistant
