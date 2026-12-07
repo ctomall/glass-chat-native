@@ -366,6 +366,15 @@ fun OdooThreadScreen(
     var draft by remember { mutableStateOf("") }
     var aiAction by remember { mutableStateOf<ComposerAiAction?>(null) }
     var suggestions by remember { mutableStateOf<List<String>>(emptyList()) }
+    var jidCopied by remember { mutableStateOf(false) }
+    // Flash the "copied" label briefly, then go back to the count.
+    LaunchedEffect(jidCopied) {
+        if (jidCopied) {
+            kotlinx.coroutines.delay(1500)
+            jidCopied = false
+        }
+    }
+    val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
     var sending by remember { mutableStateOf(false) }
     var sendError by remember { mutableStateOf<String?>(null) }
 
@@ -424,8 +433,15 @@ fun OdooThreadScreen(
             Column(modifier = Modifier.weight(1f)) {
                 Text(chat.name.ifBlank { chat.key }, color = colors.textPrimary, fontSize = WuppTextSize.TitleLarge, fontWeight = FontWeight.SemiBold)
                 Text(
-                    if (messages.isEmpty()) chat.key
-                    else com.wa.beastclient.core.i18n.AppStrings.getQuantity(R.plurals.odoo_thread_message_count, messages.size),
+                    when {
+                        jidCopied -> appString(R.string.odoo_jid_copied)
+                        messages.isEmpty() -> chat.key
+                        else -> com.wa.beastclient.core.i18n.AppStrings.getQuantity(R.plurals.odoo_thread_message_count, messages.size)
+                    },
+                    modifier = Modifier.clickable {
+                        clipboard.setText(androidx.compose.ui.text.AnnotatedString(chat.key))
+                        jidCopied = true
+                    },
                     color = colors.textSecondary,
                     fontSize = WuppTextSize.Caption,
                 )

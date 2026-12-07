@@ -514,6 +514,20 @@ class OdooBrowserTest {
 
 
     @Test
+    fun tappingTheCountCopiesTheJid() {
+        render(FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)))
+
+        compose.waitForIdle()
+        compose.onNodeWithText("Cliente SP").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("2 messages", substring = true).performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Copied").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-jid-copied.png")
+    }
+
 
     fun showsEmptyState() {
 

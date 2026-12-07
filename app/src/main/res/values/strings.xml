@@ -2226,6 +2226,7 @@
     <string name="odoo_sync_hint">Copies these chats into the normal list</string>
     <string name="odoo_chats_subtitle">Read-only view straight from the module</string>
     <string name="odoo_chats_updated">updated %1$s</string>
+    <string name="odoo_jid_copied">Copied</string>
     <string name="odoo_chats_refresh">Refresh</string>
     <string name="odoo_chats_retry">Retry</string>
     <string name="odoo_chats_empty">No chats returned</string>
