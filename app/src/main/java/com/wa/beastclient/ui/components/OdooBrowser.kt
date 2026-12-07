@@ -417,6 +417,14 @@ private fun MessageRow(message: OdooBridge.Message, colors: com.wa.beastclient.u
                     Text(message.sender, color = colors.brightGreen, fontSize = WuppTextSize.Caption, fontWeight = FontWeight.Medium)
                 }
                 Text(message.text, color = colors.textPrimary, fontSize = WuppTextSize.BodyLarge)
+                if (message.timestamp > 0L) {
+                    Text(
+                        formatOdooTime(message.timestamp),
+                        color = colors.textSecondary,
+                        fontSize = WuppTextSize.Caption,
+                        modifier = Modifier.align(Alignment.End),
+                    )
+                }
             }
         }
     }
@@ -425,4 +433,10 @@ private fun MessageRow(message: OdooBridge.Message, colors: com.wa.beastclient.u
 @Composable
 private fun CenterBox(content: @Composable () -> Unit) {
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { content() }
+}
+
+/** Time shown under a module message, in the phone's own format. */
+internal fun formatOdooTime(timestamp: Long): String {
+    val formatter = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault())
+    return formatter.format(java.util.Date(timestamp))
 }

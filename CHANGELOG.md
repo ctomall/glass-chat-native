@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.43] - 2026-12-07
+
+### Odoo bridge
+- Messages in the Odoo thread show their time, so a reply written hours ago is easy to spot.
 ## [0.2.42] - 2026-12-07
 
 ### Home list and composer
