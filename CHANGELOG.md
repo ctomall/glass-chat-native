@@ -1,4 +1,9 @@
 # Changelog
+## [0.2.42] - 2026-12-07
+
+### Home list and composer
+- The chat list has an All / On-phone / Odoo filter.
+- The Translate chip now translates the other side's last message when your draft is empty.
 ## [0.2.41] - 2026-12-06
 
 ### Odoo bridge

@@ -1,6 +1,8 @@
 package com.wa.beastclient.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -38,4 +40,52 @@ object ChatRouting {
     fun opensOdooThread(provider: String): Boolean = provider == "odoo"
 
     fun odooChatKey(jid: String): String = jid.removePrefix(OdooSync.JID_PREFIX)
+}
+/** Which bridge a chat came from, for the home list filter. */
+enum class SourceFilter { ALL, LOCAL, ODOO }
+
+/** Pure filter so the rule can be tested without composing the list. */
+fun filterBySource(
+    chats: List<com.wa.beastclient.data.db.ChatEntity>,
+    filter: SourceFilter,
+): List<com.wa.beastclient.data.db.ChatEntity> = when (filter) {
+    SourceFilter.ALL -> chats
+    SourceFilter.LOCAL -> chats.filter { it.provider != "odoo" }
+    SourceFilter.ODOO -> chats.filter { it.provider == "odoo" }
+}
+/** All / Local / Odoo selector shown above the home chat list. */
+@androidx.compose.runtime.Composable
+fun SourceFilterRow(
+    selected: SourceFilter,
+    onSelect: (SourceFilter) -> Unit,
+    modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier,
+) {
+    val colors = LocalWaColors.current
+    androidx.compose.foundation.layout.Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 14.dp),
+        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+    ) {
+        listOf(
+            SourceFilter.ALL to com.wa.beastclient.R.string.odoo_filter_all,
+            SourceFilter.LOCAL to com.wa.beastclient.R.string.bridge_modes_local,
+            SourceFilter.ODOO to com.wa.beastclient.R.string.bridge_modes_odoo,
+        ).forEach { (filter, labelRes) ->
+            val active = filter == selected
+            Text(
+                text = com.wa.beastclient.core.i18n.appString(labelRes),
+                color = if (active) colors.appSurface else colors.textSecondary,
+                fontSize = WuppTextSize.Caption,
+                fontWeight = FontWeight.Medium,
+                modifier = androidx.compose.ui.Modifier
+                    .background(
+                        if (active) colors.brightGreen else colors.textSecondary.copy(alpha = 0.12f),
+                        RoundedCornerShape(50),
+                    )
+                    .padding(horizontal = 10.dp, vertical = 4.dp)
+                    .clickable { onSelect(filter) },
+            )
+        }
+    }
 }

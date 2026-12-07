@@ -459,6 +459,7 @@ fun HomeScreen(
     val mono = LocalWaMonoFamily.current
 
     val chats by viewModel.filteredChats.collectAsStateWithLifecycle()
+    var sourceFilter by rememberSaveable { mutableStateOf(com.wa.beastclient.ui.components.SourceFilter.ALL) }
     val groupsChats by viewModel.filteredGroups.collectAsStateWithLifecycle()
     val allChats by viewModel.allChats.collectAsStateWithLifecycle()
     val allContacts by viewModel.allContacts.collectAsStateWithLifecycle()
@@ -1872,7 +1873,12 @@ fun HomeScreen(
                                     else -> null
                                 }
                                 ChatsTabContent(
-                                    chats = if (isGroupsTab) groupsChats else chats,
+            sourceFilter = sourceFilter,
+            onSelectSourceFilter = { sourceFilter = it },
+            chats = com.wa.beastclient.ui.components.filterBySource(
+                if (isGroupsTab) groupsChats else chats,
+                sourceFilter,
+            ),
                                     allChats = allChats,
                                     selectedChip = if (isGroupsTab) selectedGroupsChip else selectedChip,
                                     ftsHits = ftsHits,
@@ -3553,6 +3559,8 @@ private fun ChatsTabContent(
     singleSelectedChatJid: String? = null,
     onRowBoundsChanged: (String, Rect) -> Unit = { _, _ -> },
     onDismissSelection: () -> Unit = {},
+    sourceFilter: com.wa.beastclient.ui.components.SourceFilter = com.wa.beastclient.ui.components.SourceFilter.ALL,
+    onSelectSourceFilter: (com.wa.beastclient.ui.components.SourceFilter) -> Unit = {},
     bottomPadding: Dp = 96.dp,
     archivedCount: Int = 0,
     archivedUnreadCount: Int = 0,
@@ -3700,6 +3708,13 @@ private fun ChatsTabContent(
                 }
                 HomeSectionKind.FILTER_CHIPS -> {
                     if (homeAppearance.showFilterChips) {
+                        item(key = "source_filter_row") {
+                            com.wa.beastclient.ui.components.SourceFilterRow(
+                                selected = sourceFilter,
+                                onSelect = onSelectSourceFilter,
+                                modifier = Modifier.padding(bottom = 2.dp),
+                            )
+                        }
                         item(key = "filter_chips") {
                             val hasLockedChats = remember(nonCommunityChats, hideLockedCurrently) {
                                 !hideLockedCurrently && nonCommunityChats.any { it.isLocked }
