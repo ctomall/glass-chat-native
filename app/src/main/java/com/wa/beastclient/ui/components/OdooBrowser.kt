@@ -308,6 +308,21 @@ fun OdooThreadScreen(
     var pageSize by remember { mutableStateOf(50) }
     // The thread shows the newest window first; earlier messages load on demand.
     val visibleMessages = messages.takeLast(pageSize)
+
+    // Group into day headers so a long thread stays readable.
+    val threadEntries = remember(visibleMessages) {
+        val out = ArrayList<OdooThreadEntry>(visibleMessages.size + 4)
+        var lastDay = ""
+        visibleMessages.forEach { message ->
+            val day = formatOdooDay(message.timestamp)
+            if (day.isNotBlank() && day != lastDay) {
+                out.add(OdooThreadEntry.Day(day))
+                lastDay = day
+            }
+            out.add(OdooThreadEntry.Msg(message))
+        }
+        out
+    }
     var draft by remember { mutableStateOf("") }
     var aiAction by remember { mutableStateOf<ComposerAiAction?>(null) }
     var suggestions by remember { mutableStateOf<List<String>>(emptyList()) }
@@ -414,7 +429,17 @@ fun OdooThreadScreen(
                         }
                     }
                 }
-                items(visibleMessages, key = { it.id }) { message -> MessageRow(message, colors) }
+                items(threadEntries, key = { entry ->
+                    when (entry) {
+                        is OdooThreadEntry.Day -> "day-${entry.label}"
+                        is OdooThreadEntry.Msg -> entry.message.id
+                    }
+                }) { entry ->
+                    when (entry) {
+                        is OdooThreadEntry.Day -> DayHeader(entry.label, colors)
+                        is OdooThreadEntry.Msg -> MessageRow(entry.message, colors)
+                    }
+                }
                 }
             }
         }
@@ -498,4 +523,48 @@ private fun CenterBox(content: @Composable () -> Unit) {
 internal fun formatOdooTime(timestamp: Long): String {
     val formatter = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault())
     return formatter.format(java.util.Date(timestamp))
+}
+/** Day bucket for the thread separators: Today / Yesterday / a short date. */
+internal fun formatOdooDay(timestamp: Long, now: Long = System.currentTimeMillis()): String {
+    if (timestamp <= 0L) return ""
+    val zone = java.util.TimeZone.getDefault()
+    fun startOfDay(ts: Long): Long {
+        val cal = java.util.Calendar.getInstance(zone)
+        cal.timeInMillis = ts
+        cal.set(java.util.Calendar.HOUR_OF_DAY, 0)
+        cal.set(java.util.Calendar.MINUTE, 0)
+        cal.set(java.util.Calendar.SECOND, 0)
+        cal.set(java.util.Calendar.MILLISECOND, 0)
+        return cal.timeInMillis
+    }
+    val day = startOfDay(timestamp)
+    val today = startOfDay(now)
+    val dayMs = 24L * 60L * 60L * 1000L
+    return when {
+        day == today -> "Today"
+        day == today - dayMs -> "Yesterday"
+        else -> java.text.SimpleDateFormat("d MMM", java.util.Locale.getDefault()).format(java.util.Date(timestamp))
+    }
+}
+/** One row in the thread: either a day separator or a message. */
+internal sealed interface OdooThreadEntry {
+    data class Day(val label: String) : OdooThreadEntry
+    data class Msg(val message: OdooBridge.Message) : OdooThreadEntry
+}
+
+@Composable
+private fun DayHeader(label: String, colors: com.wa.beastclient.ui.theme.WaColors) {
+    androidx.compose.foundation.layout.Box(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            label,
+            color = colors.textSecondary,
+            fontSize = WuppTextSize.Caption,
+            modifier = Modifier
+                .background(colors.textSecondary.copy(alpha = 0.10f), RoundedCornerShape(50))
+                .padding(horizontal = 10.dp, vertical = 3.dp),
+        )
+    }
 }

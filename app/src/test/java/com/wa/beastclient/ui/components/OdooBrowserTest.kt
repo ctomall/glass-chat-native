@@ -197,6 +197,26 @@ class OdooBrowserTest {
     }
 
     @Test
+    fun threadShowsDaySeparators() {
+        val day = 24L * 60L * 60L * 1000L
+        val now = System.currentTimeMillis()
+        val spaced = listOf(
+            OdooBridge.Message("old", "5511999999999@s.whatsapp.net", false, "Cliente", "antigo", now - 2 * day),
+            OdooBridge.Message("yest", "5511999999999@s.whatsapp.net", true, "Me", "ontem", now - day),
+            OdooBridge.Message("today", "5511999999999@s.whatsapp.net", false, "Cliente", "hoje", now),
+        )
+        render(FakeRepo(Result.success(sampleChats), Result.success(spaced)))
+
+        compose.waitForIdle()
+        compose.onNodeWithText("Cliente SP").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Today").assertExists()
+        compose.onNodeWithText("Yesterday").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-thread-days.png")
+    }
+
+    @Test
     fun showsEmptyState() {
         render(FakeRepo(Result.success(emptyList()), Result.success(emptyList())))
 
