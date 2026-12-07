@@ -2228,6 +2228,8 @@
     <string name="odoo_chats_retry">Retry</string>
     <string name="odoo_chats_empty">No chats returned</string>
     <string name="odoo_thread_empty">No messages yet</string>
+    <string name="odoo_day_today">Today</string>
+    <string name="odoo_day_yesterday">Yesterday</string>
     <string name="odoo_thread_hint">Message</string>
     <string name="odoo_thread_load_earlier">Load earlier messages</string>
     <string name="composer_ai_summary">Summarise</string>

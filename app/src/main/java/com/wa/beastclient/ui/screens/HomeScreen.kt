@@ -790,6 +790,12 @@ fun HomeScreen(
     odooThreadChat?.let { odooChat ->
         val context = androidx.compose.ui.platform.LocalContext.current
         val prefs = remember { com.wa.beastclient.ui.components.OdooBridge.prefs(context) }
+        LaunchedEffect(odooChat.jid) {
+            com.wa.beastclient.ui.components.OdooSync.markRead(
+                com.wa.beastclient.ui.components.OdooSync.dao(context),
+                com.wa.beastclient.ui.components.ChatRouting.odooChatKey(odooChat.jid),
+            )
+        }
         androidx.compose.ui.window.Dialog(
             onDismissRequest = { odooThreadChat = null },
             properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),

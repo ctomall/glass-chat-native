@@ -91,6 +91,13 @@ object OdooSync {
         SyncResult(chats = chatsSynced, messages = messagesWritten)
     }
 
+    /** Opening a thread clears its unread badge in the local list. */
+    suspend fun markRead(db: WaDao, chatKey: String) {
+        val jid = localJidFor(chatKey)
+        val chat = db.getChat(jid) ?: return
+        if (chat.unreadCount != 0) db.upsertChat(chat.copy(unreadCount = 0))
+    }
+
     fun dao(context: Context): WaDao =
         com.wa.beastclient.data.db.WaUiDatabase.getInstance(context).waDao()
 }
