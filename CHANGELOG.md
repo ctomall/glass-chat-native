@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.46] - 2026-12-07
+
+### Odoo bridge
+- Reply ideas appear above the composer; tap one to put it in the box.
 ## [0.2.45] - 2026-12-07
 
 ### Odoo bridge

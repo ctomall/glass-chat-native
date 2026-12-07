@@ -181,6 +181,22 @@ class OdooBrowserTest {
     }
 
     @Test
+    fun replyIdeasFillTheComposer() {
+        render(FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)))
+
+        compose.waitForIdle()
+        compose.onNodeWithText("Cliente SP").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Got it, thanks!").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-reply-ideas.png")
+
+        compose.onNodeWithText("Got it, thanks!").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Got it, thanks!").assertExists()
+    }
+
+    @Test
     fun showsEmptyState() {
         render(FakeRepo(Result.success(emptyList()), Result.success(emptyList())))
 

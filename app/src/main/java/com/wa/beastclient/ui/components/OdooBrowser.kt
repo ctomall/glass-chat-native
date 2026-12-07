@@ -310,6 +310,7 @@ fun OdooThreadScreen(
     val visibleMessages = messages.takeLast(pageSize)
     var draft by remember { mutableStateOf("") }
     var aiAction by remember { mutableStateOf<ComposerAiAction?>(null) }
+    var suggestions by remember { mutableStateOf<List<String>>(emptyList()) }
     var sending by remember { mutableStateOf(false) }
     var sendError by remember { mutableStateOf<String?>(null) }
 
@@ -350,6 +351,12 @@ fun OdooThreadScreen(
     }
 
     LaunchedEffect(chat.key) { load() }
+
+    // Reply ideas come from the on-device helper, so they cost nothing and work offline.
+    LaunchedEffect(messages) {
+        val lastIncoming = messages.lastOrNull { !it.fromMe }?.text.orEmpty()
+        suggestions = if (lastIncoming.isBlank()) emptyList() else GlassxAi.localReplies(lastIncoming)
+    }
 
     Column(modifier = Modifier.fillMaxSize()) {
         Row(
@@ -413,6 +420,26 @@ fun OdooThreadScreen(
         }
 
         sendError?.let { Text(it, color = Color(0xFFD96459), fontSize = WuppTextSize.Caption, modifier = Modifier.padding(horizontal = 14.dp)) }
+        if (draft.isBlank() && suggestions.isNotEmpty()) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                suggestions.take(3).forEach { idea ->
+                    Text(
+                        idea,
+                        color = colors.brightGreen,
+                        fontSize = WuppTextSize.Caption,
+                        maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        modifier = Modifier
+                            .background(colors.brightGreen.copy(alpha = 0.12f), RoundedCornerShape(50))
+                            .clickable { draft = idea }
+                            .padding(horizontal = 10.dp, vertical = 5.dp),
+                    )
+                }
+            }
+        }
         AiComposerBar(
             draft = draft,
             placeholder = appString(R.string.odoo_thread_hint),
