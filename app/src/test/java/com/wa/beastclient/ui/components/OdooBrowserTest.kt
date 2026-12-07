@@ -1,273 +1,552 @@
 package com.wa.beastclient.ui.components
 
+
+
 import android.app.Application
+
 import androidx.compose.foundation.layout.fillMaxSize
+
 import androidx.compose.ui.test.junit4.createComposeRule
+
 import androidx.compose.ui.test.hasSetTextAction
+
 import androidx.compose.ui.test.onNodeWithContentDescription
+
 import androidx.compose.ui.test.onNodeWithText
+
 import androidx.compose.ui.test.onRoot
+
 import androidx.compose.ui.test.performClick
+
+
+
 import androidx.compose.ui.test.performTextInput
+
 import com.github.takahirom.roborazzi.captureRoboImage
+
 import com.wa.beastclient.ui.theme.WuppTheme
+
+import org.junit.Assert.assertEquals
 import org.junit.Rule
+
 import org.junit.Test
+
 import org.junit.runner.RunWith
+
 import org.robolectric.RobolectricTestRunner
+
 import org.robolectric.RuntimeEnvironment
+
 import org.robolectric.annotation.Config
+
 import org.robolectric.annotation.GraphicsMode
 
+
+
 /** The read-only Odoo browser: chat list, thread, empty and error states. */
+
 @RunWith(RobolectricTestRunner::class)
+
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
+
 @Config(sdk = [35], application = Application::class, qualifiers = "w411dp-h1000dp-xxhdpi")
+
 class OdooBrowserTest {
 
+
+
     @get:Rule
+
     val compose = createComposeRule()
 
+
+
     private class FakeRepo(
+
         private val chats: Result<List<OdooBridge.Chat>>,
+
         private val messages: Result<List<OdooBridge.Message>>,
+
         private val sendResult: Result<String> = Result.success("sent-1"),
+
     ) : OdooRepository {
+
         override suspend fun chats() = chats
+
         override suspend fun messages(chatKey: String, since: String) = messages
+
         override suspend fun send(chatKey: String, text: String) = sendResult
+
     }
+
+
 
     private val sampleChats = listOf(
+
         OdooBridge.Chat("5511999999999@s.whatsapp.net", "Cliente SP", 2, lastText = "Bom dia, chegou o pedido?", lastTimestamp = 1_800_000_000_000),
+
         OdooBridge.Chat("5521888888888@s.whatsapp.net", "Loja Rio", 0, lastText = "Obrigado!", lastTimestamp = 1_800_000_100_000),
+
     )
+
+
 
     private val sampleMessages = listOf(
+
         OdooBridge.Message("m1", "5511999999999@s.whatsapp.net", false, "Cliente SP", "Bom dia, chegou o pedido?", 1800),
+
         OdooBridge.Message("m2", "5511999999999@s.whatsapp.net", true, "Me", "Chegou sim, envio hoje.", 1900),
+
     )
 
+
+
     private fun render(repo: OdooRepository) {
+
         compose.setContent {
+
             WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
+
                 androidx.compose.material3.Surface(
+
                     modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+
                     color = com.wa.beastclient.ui.theme.LocalWaColors.current.appSurface,
+
                 ) {
+
                     OdooChatsScreen(repo = repo, onBack = {})
+
                 }
+
             }
+
         }
+
     }
 
+
+
     @Test
+
     fun listsChatsAndOpensOne() {
+
         render(FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)))
 
+
+
         compose.waitForIdle()
+
         compose.onNodeWithText("Cliente SP").assertExists()
+
         compose.onNodeWithText("Loja Rio").assertExists()
+
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-chats-list.png")
 
+
+
         compose.onNodeWithText("Cliente SP").performClick()
+
         compose.waitForIdle()
+
+
 
         compose.onNodeWithText("Bom dia, chegou o pedido?").assertExists()
+
         compose.onNodeWithText("Chegou sim, envio hoje.").assertExists()
+
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-thread.png")
+
     }
 
+
+
     @Test
+
     fun sendsAMessageFromTheThread() {
+
         render(FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)))
 
+
+
         compose.waitForIdle()
+
         compose.onNodeWithText("Cliente SP").performClick()
+
         compose.waitForIdle()
+
+
 
         compose.onNode(hasSetTextAction()).performTextInput("Confirmado, envio hoje.")
+
         compose.onNodeWithContentDescription("Send").performClick()
+
         compose.waitForIdle()
+
+
 
         compose.onNodeWithText("Confirmado, envio hoje.").assertExists()
+
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-thread-sent.png")
+
     }
 
+
+
     @Test
+
     fun sendFailureIsReported() {
+
         render(FakeRepo(Result.success(sampleChats), Result.success(sampleMessages), Result.failure(IllegalStateException("HTTP 502"))))
 
+
+
         compose.waitForIdle()
+
         compose.onNodeWithText("Cliente SP").performClick()
+
         compose.waitForIdle()
+
+
 
         compose.onNode(hasSetTextAction()).performTextInput("Teste")
+
         compose.onNodeWithContentDescription("Send").performClick()
+
         compose.waitForIdle()
+
+
 
         compose.onNodeWithText("HTTP 502").assertExists()
+
     }
 
+
+
     @Test
+
     fun syncButtonReportsTheCount() {
+
         compose.setContent {
+
             WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
+
                 androidx.compose.material3.Surface(
+
                     modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+
                     color = com.wa.beastclient.ui.theme.LocalWaColors.current.appSurface,
+
                 ) {
+
                     OdooChatsScreen(
+
                         repo = FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)),
+
                         onBack = {},
+
                         syncToLocal = { Result.success(OdooSync.SyncResult(chats = 2, messages = 5)) },
+
                     )
+
                 }
+
             }
+
         }
 
+
+
         compose.waitForIdle()
+
         compose.onNodeWithText("Sync to phone").performClick()
+
         compose.waitForIdle()
+
+
 
         compose.onNodeWithText("2 chats", substring = true).assertExists()
+
         compose.onNodeWithText("5 messages synced", substring = true).assertExists()
+
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-sync.png")
+
     }
 
+
+
     @Test
+
     fun searchFiltersTheChats() {
+
         render(FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)))
 
+
+
         compose.waitForIdle()
+
         compose.onNode(hasSetTextAction()).performTextInput("Loja")
+
         compose.waitForIdle()
+
+
 
         compose.onNodeWithText("Loja Rio").assertExists()
+
         compose.onNodeWithText("Cliente SP").assertDoesNotExist()
+
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-chats-search.png")
+
     }
 
+
+
     @Test
+
     fun unreadFilterHidesReadChats() {
+
         render(FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)))
 
+
+
         compose.waitForIdle()
+
         compose.onNodeWithText("Unread only").performClick()
+
         compose.waitForIdle()
+
+
 
         compose.onNodeWithText("Cliente SP").assertExists()
+
         compose.onNodeWithText("Loja Rio").assertDoesNotExist()
+
     }
 
+
+
     @Test
+
     fun threadLoadsEarlierMessagesOnDemand() {
+
         val many = (0 until 60).map { i ->
+
             OdooBridge.Message("m$i", "5511999999999@s.whatsapp.net", i % 2 == 0, "Cliente", "mensagem $i", 1000L + i)
+
         }
+
         render(FakeRepo(Result.success(sampleChats), Result.success(many)))
 
+
+
         compose.waitForIdle()
+
         compose.onNodeWithText("Cliente SP").performClick()
+
         compose.waitForIdle()
+
+
 
         // Only the newest window is on screen, so the oldest message is not there yet.
+
         compose.onNodeWithText("mensagem 0").assertDoesNotExist()
+
         compose.onNodeWithText("Load earlier messages").assertExists()
+
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-thread-paged.png")
 
+
+
         compose.onNodeWithText("Load earlier messages").performClick()
+
         compose.waitForIdle()
+
         compose.onNodeWithText("mensagem 0").assertExists()
+
     }
 
+
+
     @Test
+
     fun replyIdeasFillTheComposer() {
+
         render(FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)))
 
-        compose.waitForIdle()
-        compose.onNodeWithText("Cliente SP").performClick()
+
+
         compose.waitForIdle()
 
+        compose.onNodeWithText("Cliente SP").performClick()
+
+        compose.waitForIdle()
+
+
+
         compose.onNodeWithText("Got it, thanks!").assertExists()
+
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-reply-ideas.png")
 
+
+
         compose.onNodeWithText("Got it, thanks!").performClick()
+
         compose.waitForIdle()
+
         compose.onNodeWithText("Got it, thanks!").assertExists()
+
     }
 
+
+
     @Test
+
     fun threadShowsDaySeparators() {
+
         val day = 24L * 60L * 60L * 1000L
+
         val now = System.currentTimeMillis()
+
         val spaced = listOf(
+
             OdooBridge.Message("old", "5511999999999@s.whatsapp.net", false, "Cliente", "antigo", now - 2 * day),
+
             OdooBridge.Message("yest", "5511999999999@s.whatsapp.net", true, "Me", "ontem", now - day),
+
             OdooBridge.Message("today", "5511999999999@s.whatsapp.net", false, "Cliente", "hoje", now),
+
         )
+
         render(FakeRepo(Result.success(sampleChats), Result.success(spaced)))
 
+
+
         compose.waitForIdle()
+
         compose.onNodeWithText("Cliente SP").performClick()
+
         compose.waitForIdle()
+
+
 
         compose.onNodeWithText("Today").assertExists()
+
         compose.onNodeWithText("Yesterday").assertExists()
+
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-thread-days.png")
+
     }
 
+
+
     @Test
+
     fun syncReportsChatsThatFailed() {
+
         compose.setContent {
+
             WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
+
                 androidx.compose.material3.Surface(
+
                     modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+
                     color = com.wa.beastclient.ui.theme.LocalWaColors.current.appSurface,
+
                 ) {
+
                     OdooChatsScreen(
+
                         repo = FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)),
+
                         onBack = {},
+
                         syncToLocal = {
+
                             Result.success(
+
                                 OdooSync.SyncResult(chats = 1, messages = 3, failed = listOf("Cliente SP"))
+
                             )
+
                         },
+
                     )
+
                 }
+
             }
+
         }
 
+
+
         compose.waitForIdle()
+
         compose.onNodeWithText("Sync to phone").performClick()
+
         compose.waitForIdle()
+
+
 
         compose.onNodeWithText("1 failed: Cliente SP", substring = true).assertExists()
+
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-sync-partial.png")
+
     }
 
+
+
     @Test
+
     fun listShowsWhenItWasLastRefreshed() {
+
         render(FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)))
 
+
+
         compose.waitForIdle()
+
         compose.onNodeWithText("updated", substring = true).assertExists()
+
     }
 
+
+
     @Test
+
     fun showsEmptyState() {
+
         render(FakeRepo(Result.success(emptyList()), Result.success(emptyList())))
 
+
+
         compose.waitForIdle()
+
         compose.onNodeWithText("No chats returned").assertExists()
+
     }
+
+
 
     @Test
+
     fun showsErrorAndRetry() {
+
         render(FakeRepo(Result.failure(IllegalStateException("HTTP 500")), Result.success(emptyList())))
 
+
+
         compose.waitForIdle()
+
         compose.onNodeWithText("HTTP 500").assertExists()
+
         compose.onNodeWithText("Retry").assertExists()
+
     }
+
+
+
 }
+
+

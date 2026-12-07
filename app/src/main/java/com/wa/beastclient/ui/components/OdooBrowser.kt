@@ -81,6 +81,7 @@ fun OdooChatsScreen(
     var query by remember { mutableStateOf("") }
     var unreadOnly by remember { mutableStateOf(false) }
     var refreshedAt by remember { mutableStateOf("") }
+    var refreshing by remember { mutableStateOf(false) }
     var syncing by remember { mutableStateOf(false) }
     var syncStatus by remember { mutableStateOf<String?>(null) }
 
@@ -204,6 +205,24 @@ fun OdooChatsScreen(
             (!unreadOnly || chat.unread > 0)
     }
 
+    androidx.compose.material3.pulltorefresh.PullToRefreshBox(
+        isRefreshing = refreshing,
+        onRefresh = {
+            refreshing = true
+            scope.launch {
+                repo.chats().fold(
+                    onSuccess = {
+                        chats = it
+                        error = null
+                        refreshedAt = formatOdooTime(System.currentTimeMillis())
+                    },
+                    onFailure = { error = it.message ?: it.javaClass.simpleName },
+                )
+                refreshing = false
+            }
+        },
+        modifier = Modifier.fillMaxSize(),
+    ) {
         when {
             loading -> CenterBox {
                 CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = colors.brightGreen)
@@ -233,6 +252,7 @@ fun OdooChatsScreen(
                 }
             }
         }
+    }
     }
 }
 
