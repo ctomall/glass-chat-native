@@ -134,4 +134,17 @@ class OdooSyncTest {
         assertEquals(1, second.messages)
         assertEquals(3, dao.getMessagesForChat(OdooSync.localJidFor(chatKey)).size)
     }
+    @Test
+    fun markReadClearsTheUnreadBadgeForThatChatOnly() = runBlocking {
+        val dao = db.waDao()
+        val odooJid = OdooSync.localJidFor(chatKey)
+        dao.upsertChat(ChatEntity(jid = odooJid, name = "Cliente SP", provider = "odoo", unreadCount = 5))
+        dao.upsertChat(ChatEntity(jid = chatKey, name = "Local", provider = "local", unreadCount = 3))
+
+        OdooSync.markRead(dao, chatKey)
+
+        assertEquals(0, dao.getChat(odooJid)!!.unreadCount)
+        // The local chat is a different row and keeps its own badge.
+        assertEquals(3, dao.getChat(chatKey)!!.unreadCount)
+    }
 }

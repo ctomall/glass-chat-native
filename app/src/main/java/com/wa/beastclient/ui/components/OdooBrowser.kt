@@ -541,8 +541,8 @@ internal fun formatOdooDay(timestamp: Long, now: Long = System.currentTimeMillis
     val today = startOfDay(now)
     val dayMs = 24L * 60L * 60L * 1000L
     return when {
-        day == today -> "Today"
-        day == today - dayMs -> "Yesterday"
+        day == today -> com.wa.beastclient.core.i18n.appString(com.wa.beastclient.R.string.odoo_day_today)
+        day == today - dayMs -> com.wa.beastclient.core.i18n.appString(com.wa.beastclient.R.string.odoo_day_yesterday)
         else -> java.text.SimpleDateFormat("d MMM", java.util.Locale.getDefault()).format(java.util.Date(timestamp))
     }
 }

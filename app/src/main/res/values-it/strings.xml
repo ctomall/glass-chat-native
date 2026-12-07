@@ -2130,6 +2130,8 @@
     <string name="odoo_chats_retry">Riprova</string>
     <string name="odoo_chats_empty">Nessuna chat</string>
     <string name="odoo_thread_empty">Ancora nessun messaggio</string>
+    <string name="odoo_day_today">Oggi</string>
+    <string name="odoo_day_yesterday">Ieri</string>
     <string name="odoo_thread_hint">Messaggio</string>
     <string name="odoo_thread_load_earlier">Carica messaggi precedenti</string>
     <string name="composer_ai_summary">Riassumi</string>

@@ -2116,6 +2116,8 @@
     <string name="odoo_chats_retry">إعادة المحاولة</string>
     <string name="odoo_chats_empty">لا توجد محادثات</string>
     <string name="odoo_thread_empty">لا توجد رسائل بعد</string>
+    <string name="odoo_day_today">اليوم</string>
+    <string name="odoo_day_yesterday">أمس</string>
     <string name="odoo_thread_hint">رسالة</string>
     <string name="odoo_thread_load_earlier">تحميل الرسائل الأقدم</string>
     <string name="composer_ai_summary">تلخيص</string>

@@ -1,4 +1,9 @@
 # Changelog
+## [0.2.48] - 2026-12-07
+
+### Odoo bridge
+- Today and Yesterday are translated.
+- Opening an Odoo chat clears its unread badge.
 ## [0.2.47] - 2026-12-07
 
 ### Odoo bridge
