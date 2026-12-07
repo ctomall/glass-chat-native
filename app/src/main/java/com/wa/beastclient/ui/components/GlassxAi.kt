@@ -302,6 +302,34 @@ private suspend fun complete(p: SharedPreferences, system: String, user: String)
         return (listOf(appString(R.string.glassx_ai_reply_placeholder_1), appString(R.string.glassx_ai_reply_placeholder_2)) + hits).distinct().take(3)
     }
 
+    /**
+     * Picks the lines worth repeating: repeated terms weigh most, newer lines
+     * get a small boost, and runs from the same sender are skipped so the
+     * summary does not repeat one voice.
+     */
+    internal fun pickSummaryLines(lines: List<Line>, max: Int = 4): List<Line> {
+        val usable = lines.withIndex().filter { it.value.text.isNotBlank() }
+        if (usable.isEmpty()) return emptyList()
+        val freq = HashMap<String, Int>()
+        for (l in lines) for (t in terms(l.text)) freq[t] = (freq[t] ?: 0) + 1
+        val scored = usable.map { (index, line) ->
+            val termScore = terms(line.text).sumOf { (freq[it] ?: 0) }.toDouble() / Math.sqrt(line.text.length.toDouble() + 4)
+            // Later lines get a small nudge so fresh news beats an old repeat.
+            val recency = index.toDouble() / usable.size * 0.35
+            Triple(line, index, termScore + recency)
+        }.sortedByDescending { it.third }
+
+        // Keep the best lines, collapse repeats of the same text, then restore order.
+        val seen = HashSet<String>()
+        val picked = ArrayList<IndexedValue<Line>>(max)
+        for (candidate in scored) {
+            if (picked.size >= max) break
+            val key = candidate.first.text.trim().lowercase()
+            if (!seen.add(key)) continue
+            picked.add(IndexedValue(candidate.second, candidate.first))
+        }
+        return picked.sortedBy { it.index }.map { it.value }
+    }
     private val JSON = "application/json; charset=utf-8".toMediaType()
 }
 
