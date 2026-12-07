@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.wa.beastclient.ui.theme.LocalWaColors
@@ -56,6 +57,31 @@ class AiResultListTest {
 
         compose.onNodeWithText("o pedido de 500 unidades chega amanhã", substring = true).assertExists()
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/ai-summary-result.png")
+    }
+
+    @Test
+    fun longResultsFoldBehindMore() {
+        val long = "Cliente: o pedido de 500 unidades foi confirmado e segue para a transportadora hoje à tarde. ".repeat(4)
+        compose.setContent {
+            WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
+                Surface(modifier = Modifier.fillMaxSize(), color = LocalWaColors.current.appSurface) {
+                    AiResultList(
+                        items = listOf(long),
+                        colors = LocalWaColors.current,
+                        usable = false,
+                        modifier = Modifier.padding(16.dp),
+                    )
+                }
+            }
+        }
+
+        compose.onNodeWithText("More").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/ai-result-folded.png")
+
+        compose.onNodeWithText("More").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Less").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/ai-result-expanded.png")
     }
 
     @Test
