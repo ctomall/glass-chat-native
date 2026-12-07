@@ -254,8 +254,11 @@ fun OdooChatsScreen(
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                items(visibleChats, key = { it.key }) { chat ->
-                    ChatRow(chat, colors) { openChat = chat }
+                items(groupOdooChatsByDay(visibleChats), key = { it.key }) { entry ->
+                    when (entry) {
+                        is OdooChatGroup.Header -> ChatGroupHeader(entry.label, colors)
+                        is OdooChatGroup.Row -> ChatRow(entry.chat, colors) { openChat = entry.chat }
+                    }
                 }
             }
         }
@@ -706,4 +709,53 @@ private fun NewMessagesDivider(colors: com.wa.beastclient.ui.theme.WaColors) {
             color = colors.brightGreen.copy(alpha = 0.5f),
         )
     }
+}
+/** A chat list row: a time bucket heading or a chat. */
+internal sealed interface OdooChatGroup {
+    val key: String
+    data class Header(val label: String) : OdooChatGroup { override val key: String get() = "g-$label" }
+    data class Row(val chat: OdooBridge.Chat) : OdooChatGroup { override val key: String get() = "c-${chat.key}" }
+}
+
+/**
+ * Buckets the list into Today, Yesterday, This week and Earlier. Chats without
+ * a timestamp go to the last bucket so they stay reachable.
+ */
+internal fun groupOdooChatsByDay(chats: List<OdooBridge.Chat>, now: Long = System.currentTimeMillis()): List<OdooChatGroup> {
+    val out = ArrayList<OdooChatGroup>(chats.size + 4)
+    var lastBucket = ""
+    for (chat in sortOdooChats(chats)) {
+        val bucket = when {
+            chat.lastTimestamp <= 0L -> appString(R.string.odoo_group_earlier)
+            sameDay(chat.lastTimestamp, now) -> appString(R.string.odoo_day_today)
+            sameDay(chat.lastTimestamp, now - 86_400_000L) -> appString(R.string.odoo_day_yesterday)
+            now - chat.lastTimestamp <= 7 * 86_400_000L -> appString(R.string.odoo_group_week)
+            else -> appString(R.string.odoo_group_earlier)
+        }
+        if (bucket != lastBucket) {
+            out.add(OdooChatGroup.Header(bucket))
+            lastBucket = bucket
+        }
+        out.add(OdooChatGroup.Row(chat))
+    }
+    return out
+}
+
+/** True when both instants fall on the same calendar day in the device zone. */
+internal fun sameDay(a: Long, b: Long): Boolean {
+    val calA = java.util.Calendar.getInstance().apply { timeInMillis = a }
+    val calB = java.util.Calendar.getInstance().apply { timeInMillis = b }
+    return calA.get(java.util.Calendar.YEAR) == calB.get(java.util.Calendar.YEAR) &&
+        calA.get(java.util.Calendar.DAY_OF_YEAR) == calB.get(java.util.Calendar.DAY_OF_YEAR)
+}
+
+@Composable
+private fun ChatGroupHeader(label: String, colors: com.wa.beastclient.ui.theme.WaColors) {
+    Text(
+        label,
+        color = colors.textSecondary,
+        fontSize = WuppTextSize.Caption,
+        fontWeight = FontWeight.Medium,
+        modifier = Modifier.padding(start = 6.dp, top = 8.dp, bottom = 2.dp),
+    )
 }

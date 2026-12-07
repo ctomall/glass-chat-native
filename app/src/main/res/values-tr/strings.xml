@@ -2126,6 +2126,8 @@
     <string name="odoo_jid_copied">Kopyalandı</string>
     <string name="odoo_jump_latest">En sona git</string>
     <string name="odoo_new_messages">Yeni mesajlar</string>
+    <string name="odoo_group_week">Bu hafta</string>
+    <string name="odoo_group_earlier">Daha eski</string>
     <string name="odoo_chats_refresh">Yenile</string>
     <string name="odoo_chats_retry">Yeniden dene</string>
     <string name="odoo_chats_empty">Sohbet dönmedi</string>

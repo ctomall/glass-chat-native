@@ -527,6 +527,23 @@ class OdooBrowserTest {
     }
 
     @Test
+    fun chatsGroupIntoTodayYesterdayWeekAndEarlier() {
+        val now = 1_700_000_000_000L
+        val day = 86_400_000L
+        val chats = listOf(
+            OdooBridge.Chat("a@s.whatsapp.net", "Hoje", 0, lastTimestamp = now - 60_000L),
+            OdooBridge.Chat("b@s.whatsapp.net", "Ontem", 0, lastTimestamp = now - day),
+            OdooBridge.Chat("c@s.whatsapp.net", "Semana", 0, lastTimestamp = now - 3 * day),
+            OdooBridge.Chat("d@s.whatsapp.net", "Antigo", 0, lastTimestamp = now - 30 * day),
+            OdooBridge.Chat("e@s.whatsapp.net", "Sem data", 0),
+        )
+
+        val labels = groupOdooChatsByDay(chats, now).filterIsInstance<OdooChatGroup.Header>().map { it.label }
+
+        assertEquals(listOf("Today", "Yesterday", "This week", "Earlier"), labels)
+    }
+
+    @Test
     fun threadDrawsTheUnreadDivider() {
         val msgs = listOf(
             OdooBridge.Message("m1", "5511999999999@s.whatsapp.net", false, "Cliente SP", "Bom dia", 1800),
