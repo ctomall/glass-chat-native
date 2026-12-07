@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.47] - 2026-12-07
+
+### Odoo bridge
+- The Odoo thread splits messages by day, with Today and Yesterday labels.
 ## [0.2.46] - 2026-12-07
 
 ### Odoo bridge

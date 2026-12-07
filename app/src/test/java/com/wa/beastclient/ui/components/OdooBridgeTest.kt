@@ -77,4 +77,14 @@ class OdooBridgeTest {
         assertEquals("Oi", chat.lastText)
         assertEquals(1800L, chat.lastTimestamp)
     }
+    @Test
+    fun daysSplitIntoTodayYesterdayAndDates() {
+        val day = 24L * 60L * 60L * 1000L
+        val now = 1_800_000_000_000L
+        assertEquals("Today", formatOdooDay(now, now))
+        assertEquals("Yesterday", formatOdooDay(now - day, now))
+        val older = formatOdooDay(now - 5 * day, now)
+        assertTrue(older.isNotBlank())
+        assertTrue(older != "Today" && older != "Yesterday")
+    }
 }
