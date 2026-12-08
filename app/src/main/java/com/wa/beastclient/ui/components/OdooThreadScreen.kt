@@ -68,6 +68,16 @@ fun OdooThreadScreen(
     // The thread shows the newest window first; earlier messages load on demand.
     val visibleMessages = messages.takeLast(pageSize)
 
+    // When the module points at an unread message outside the window, grow it so the
+    // divider can be drawn instead of silently falling back to a guess.
+    LaunchedEffect(messages, chat.unreadFrom) {
+        val idx = messages.indexOfFirst { it.id == chat.unreadFrom }
+        if (idx >= 0) {
+            val needed = messages.size - idx + 4
+            if (needed > pageSize) pageSize = needed
+        }
+    }
+
     // Group into day headers so a long thread stays readable.
     val threadEntries = remember(visibleMessages) {
         val out = ArrayList<OdooThreadEntry>(visibleMessages.size + 4)
