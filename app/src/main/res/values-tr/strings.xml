@@ -1374,6 +1374,7 @@
     <string name="wupp_updater_github_api">GitHub API (%1$s): %2$s</string>
     <string name="wupp_updater_invalid_github_repository">Geçersiz GitHub deposu: %1$s</string>
     <string name="wupp_updater_apk_file_not_found">APK dosyası bulunamadı: %1$s</string>
+    <string name="wupp_updater_signature_mismatch">Bu güncelleme farklı bir anahtarla imzalanmış. GlassX\'i kaldırıp yeni sürümü kur.</string>
     <string name="wupp_updater_allow_install_unknown_apps_for_wupp">GlassX için \"Bilinmeyen uygulamaları yükle\"ye izin verin, sonra tekrar Şimdi yükle\'ye dokunun.</string>
     <string name="wupp_updater_could_not_open_downloads_output_stream">İndirilenler çıkış akışı açılamadı</string>
     <string name="wupp_updater_could_not_create_file_in_downloads">İndirilenler\'de dosya oluşturulamadı</string>

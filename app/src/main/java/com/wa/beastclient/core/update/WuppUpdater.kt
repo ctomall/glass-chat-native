@@ -524,10 +524,30 @@ object WuppUpdater {
         }
     }
 
+    /**
+     * True when the downloaded APK is signed with the same certificate as the
+     * running app. Android refuses anything else with NO_CERTIFICATES or a
+     * signature mismatch, so catch it here and say what to do.
+     */
+    private fun sameSigner(context: Context, apkFile: File): Boolean = runCatching {
+        val pm = context.packageManager
+        val flags = android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES
+        fun signers(info: android.content.pm.PackageInfo?): Set<String> =
+            info?.signingInfo?.apkContentsSigners?.map { it.toCharsString() }?.toSet().orEmpty()
+        val installed = pm.getPackageInfo(context.packageName, flags)
+        val candidate = pm.getPackageArchiveInfo(apkFile.absolutePath, flags)
+        val a = signers(installed)
+        val b = signers(candidate)
+        a.isNotEmpty() && a == b
+    }.getOrDefault(false)
+
     fun installApk(context: Context, apkFile: File): Result<Unit> = runCatching {
         val appCtx = context.applicationContext
         if (!apkFile.exists()) {
             throw IllegalStateException(appString(R.string.wupp_updater_apk_file_not_found, apkFile.name))
+        }
+        if (!sameSigner(appCtx, apkFile)) {
+            throw IllegalStateException(appString(R.string.wupp_updater_signature_mismatch))
         }
         val cur = _state.value
         val curRel = when (cur) {

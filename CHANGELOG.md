@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.86] - 2026-12-08
+
+### Updater
+- A downloaded update signed with another key now says to uninstall first, instead of failing with a parse error.
 ## [0.2.84] - 2026-12-08
 
 ### Composer

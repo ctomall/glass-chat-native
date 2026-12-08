@@ -1829,6 +1829,7 @@
     <string name="wupp_updater_github_api">GitHub API (%1$s): %2$s</string>
     <string name="wupp_updater_invalid_github_repository">Invalid GitHub repository: %1$s</string>
     <string name="wupp_updater_apk_file_not_found">APK file not found: %1$s</string>
+    <string name="wupp_updater_signature_mismatch">This update is signed with a different key. Uninstall GlassX, then install the new version.</string>
     <string name="wupp_updater_allow_install_unknown_apps_for_wupp">Allow \"Install unknown apps\" for GlassX, then tap Install now again.</string>
     <string name="wupp_updater_could_not_open_downloads_output_stream">Could not open Downloads output stream</string>
     <string name="wupp_updater_could_not_create_file_in_downloads">Could not create file in Downloads</string>

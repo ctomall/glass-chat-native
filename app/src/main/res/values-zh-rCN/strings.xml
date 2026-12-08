@@ -1709,6 +1709,7 @@
     <string name="wupp_updater_github_api">GitHub API（%1$s）：%2$s</string>
     <string name="wupp_updater_invalid_github_repository">GitHub 仓库无效：%1$s</string>
     <string name="wupp_updater_apk_file_not_found">找不到 APK 文件：%1$s</string>
+    <string name="wupp_updater_signature_mismatch">此更新的签名与已安装版本不一致。请先卸载 GlassX，再安装新版本。</string>
     <string name="wupp_updater_allow_install_unknown_apps_for_wupp">请先为 GlassX 允许「安装未知应用」，然后再点一次「立即安装」。</string>
     <string name="wupp_updater_could_not_open_downloads_output_stream">无法打开下载目录的输出流</string>
     <string name="wupp_updater_could_not_create_file_in_downloads">无法在下载目录中创建文件</string>
