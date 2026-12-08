@@ -5,6 +5,8 @@
 
     <!-- Common -->
     <string name="common_cancel">İptal</string>
+    <string name="odoo_message_copy">Kopyala</string>
+    <string name="odoo_message_use">Yanıtta kullan</string>
     <string name="common_ok">Tamam</string>
     <string name="common_save">Kaydet</string>
     <string name="common_done">Bitti</string>

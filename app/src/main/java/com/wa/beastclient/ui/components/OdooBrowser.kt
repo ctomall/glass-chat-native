@@ -387,6 +387,7 @@ fun OdooThreadScreen(
     var aiAction by remember { mutableStateOf<ComposerAiAction?>(null) }
     var suggestions by remember { mutableStateOf<List<String>>(emptyList()) }
     var jidCopied by remember { mutableStateOf(false) }
+    var menuMessage by remember { mutableStateOf<OdooBridge.Message?>(null) }
     // Flash the "copied" label briefly, then go back to the count.
     LaunchedEffect(jidCopied) {
         if (jidCopied) {
@@ -522,8 +523,7 @@ fun OdooThreadScreen(
                         is OdooThreadEntry.Day -> DayHeader(entry.label, colors)
                         is OdooThreadEntry.Divider -> NewMessagesDivider(colors)
                         is OdooThreadEntry.Msg -> MessageRow(entry.message, colors) { msg ->
-                            clipboard.setText(androidx.compose.ui.text.AnnotatedString(msg.text))
-                            jidCopied = true
+                            menuMessage = msg
                         }
                     }
                 }
@@ -594,6 +594,38 @@ fun OdooThreadScreen(
                 onDismiss = { aiAction = null },
                 onUseDraft = { picked -> draft = picked; aiAction = null },
                 initialAction = aiAction,
+            )
+
+        }
+
+        // Long press opens a small menu: copy the text or drop it in the composer.
+        menuMessage?.let { msg ->
+            androidx.compose.material3.AlertDialog(
+                onDismissRequest = { menuMessage = null },
+                title = {
+                    Text(
+                        msg.text.replace('\n', ' ').let { if (it.length > 60) it.take(60) + "…" else it },
+                        color = colors.textPrimary,
+                        fontSize = WuppTextSize.BodyLarge,
+                    )
+                },
+                confirmButton = {
+                    androidx.compose.material3.TextButton(onClick = {
+                        clipboard.setText(androidx.compose.ui.text.AnnotatedString(msg.text))
+                        jidCopied = true
+                        menuMessage = null
+                    }) {
+                        Text(appString(R.string.odoo_message_copy), color = colors.brightGreen)
+                    }
+                },
+                dismissButton = {
+                    androidx.compose.material3.TextButton(onClick = {
+                        draft = msg.text
+                        menuMessage = null
+                    }) {
+                        Text(appString(R.string.odoo_message_use), color = colors.brightGreen)
+                    }
+                },
             )
         }
     }

@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.68] - 2026-12-08
+
+### Odoo bridge
+- Long pressing a message opens a menu: copy the text or drop it straight into the composer.
 ## [0.2.67] - 2026-12-08
 
 ### Odoo bridge

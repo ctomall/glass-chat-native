@@ -4,6 +4,8 @@
     <string name="channel_realtime_name">GlassX 实时同步</string>
     <string name="channel_realtime_desc">维持加密的关联设备会话与本地媒体库</string>
     <string name="common_cancel">取消</string>
+    <string name="odoo_message_copy">复制</string>
+    <string name="odoo_message_use">填入输入框</string>
     <string name="common_ok">确定</string>
     <string name="common_save">保存</string>
     <string name="common_done">完成</string>

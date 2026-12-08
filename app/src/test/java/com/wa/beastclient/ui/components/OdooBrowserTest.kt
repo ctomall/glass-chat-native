@@ -16,6 +16,7 @@ import androidx.compose.ui.test.onNodeWithText
 
 import androidx.compose.ui.test.onRoot
 
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.longClick
@@ -610,13 +611,19 @@ class OdooBrowserTest {
     }
 
     @Test
-    fun longPressingAMessageCopiesItsText() {
+    fun longPressOffersCopyAndUseInReply() {
         render(FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)))
         compose.waitForIdle()
         compose.onNodeWithText("Cliente SP").performClick()
         compose.waitForIdle()
 
         compose.onNodeWithText("Bom dia, chegou o pedido?").performTouchInput { longClick() }
+        compose.waitForIdle()
+        compose.onNodeWithText("Copy").assertExists()
+        compose.onNodeWithText("Use in reply").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-message-menu.png")
+
+        compose.onNodeWithText("Copy").performClick()
         compose.waitForIdle()
 
         compose.onNodeWithText("Copied").assertExists()
@@ -625,6 +632,23 @@ class OdooBrowserTest {
             .primaryClip?.getItemAt(0)?.text?.toString()
         org.junit.Assert.assertEquals("Bom dia, chegou o pedido?", clip)
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-message-copied.png")
+    }
+
+    @Test
+    fun longPressCanDropTheMessageIntoTheComposer() {
+        render(FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)))
+        compose.waitForIdle()
+        compose.onNodeWithText("Cliente SP").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Bom dia, chegou o pedido?").performTouchInput { longClick() }
+        compose.waitForIdle()
+        compose.onNodeWithText("Use in reply").performClick()
+        compose.waitForIdle()
+
+        // The composer now holds the message text.
+        // One copy in the bubble, one now in the composer.
+        compose.onAllNodes(androidx.compose.ui.test.hasText("Bom dia, chegou o pedido?", substring = true)).assertCountEquals(2)
     }
 
     @Test

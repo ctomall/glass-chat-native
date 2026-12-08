@@ -5,6 +5,8 @@
     <string name="channel_realtime_desc">Maintains encrypted companion session and local media vault</string>
     <!-- Common -->
     <string name="common_cancel">Cancel</string>
+    <string name="odoo_message_copy">Copy</string>
+    <string name="odoo_message_use">Use in reply</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Save</string>
     <string name="common_done">Done</string>
