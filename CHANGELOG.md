@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.91] - 2026-12-09
+
+### Composer
+- The sticker slot is a Translate button now: it opens a small anchored preview with Replace and Undo instead of jumping to the assistant panel. Emoji and stickers stay in the attachment tray.
 ## [0.2.90] - 2026-12-09
 
 ### AI assistant
