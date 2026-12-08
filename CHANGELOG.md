@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.90] - 2026-12-09
+
+### AI assistant
+- The Chinese label for the translate action no longer says Chinese/English only, because it now follows your app language.
 ## [0.2.89] - 2026-12-09
 
 ### AI assistant

@@ -2157,7 +2157,7 @@
     <string name="glassx_ai_mode_summary">摘要</string>
     <string name="glassx_ai_mode_replies">回复建议</string>
     <string name="glassx_ai_mode_polish">润色草稿</string>
-    <string name="glassx_ai_mode_translate">中英互译</string>
+    <string name="glassx_ai_mode_translate">翻译</string>
     <string name="glassx_ai_mode_translate_partner">译成对方语言</string>
     <string name="glassx_ai_mode_translate_last">翻译对方最后一条</string>
     <string name="glassx_ai_partner_language">对方语言：%1$s</string>
