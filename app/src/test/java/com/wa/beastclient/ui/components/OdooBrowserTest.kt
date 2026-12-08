@@ -712,6 +712,27 @@ class OdooBrowserTest {
     }
 
     @Test
+    fun moduleUnreadPointerWinsOverTheLocalGuess() {
+        val msgs = listOf(
+            OdooBridge.Message("m1", "5511999999999@s.whatsapp.net", false, "Cliente SP", "Bom dia", 1800),
+            OdooBridge.Message("m2", "5511999999999@s.whatsapp.net", true, "Me", "Oi", 1810),
+            OdooBridge.Message("m3", "5511999999999@s.whatsapp.net", false, "Cliente SP", "Tudo bem?", 1820),
+        )
+        // The local guess would put the divider before m3; the module says m1.
+        val chats = listOf(OdooBridge.Chat("5511999999999@s.whatsapp.net", "Cliente SP", 2, unreadFrom = "m1"))
+        render(FakeRepo(Result.success(chats), Result.success(msgs)))
+        compose.waitForIdle()
+        compose.onNodeWithText("Cliente SP").performClick()
+        compose.waitForIdle()
+
+        val dividerTop = compose.onNodeWithText("New messages").fetchSemanticsNode().boundsInRoot.top
+        val firstMessageTop = compose.onNodeWithText("Bom dia").fetchSemanticsNode().boundsInRoot.top
+        // Divider sits above the first message, because that is where the module put it.
+        org.junit.Assert.assertTrue("divider $dividerTop should be above $firstMessageTop", dividerTop < firstMessageTop)
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-unread-from-module.png")
+    }
+
+    @Test
     fun threadDrawsTheUnreadDivider() {
         val msgs = listOf(
             OdooBridge.Message("m1", "5511999999999@s.whatsapp.net", false, "Cliente SP", "Bom dia", 1800),

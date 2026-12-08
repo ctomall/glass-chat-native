@@ -71,7 +71,9 @@ fun OdooThreadScreen(
     // Group into day headers so a long thread stays readable.
     val threadEntries = remember(visibleMessages) {
         val out = ArrayList<OdooThreadEntry>(visibleMessages.size + 4)
-        val dividerBefore = unreadDividerMessageId(visibleMessages)
+        // Prefer the module pointer when it matches a loaded message; otherwise guess locally.
+        val moduleDivider = chat.unreadFrom.takeIf { id -> visibleMessages.any { it.id == id } }
+        val dividerBefore = moduleDivider ?: unreadDividerMessageId(visibleMessages)
         var lastDay = ""
         visibleMessages.forEach { message ->
             val day = formatOdooDay(message.timestamp)
