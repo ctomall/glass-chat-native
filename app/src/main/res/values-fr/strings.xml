@@ -7,6 +7,7 @@
     <string name="odoo_message_copy">Copier</string>
     <string name="odoo_message_use">Utiliser en réponse</string>
     <string name="odoo_sync_view">Voir dans la liste</string>
+    <string name="odoo_send_retry">Réessayer</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Enregistrer</string>
     <string name="common_done">OK</string>

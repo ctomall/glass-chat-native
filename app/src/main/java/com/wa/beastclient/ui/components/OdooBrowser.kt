@@ -411,6 +411,8 @@ fun OdooThreadScreen(
     val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
     var sending by remember { mutableStateOf(false) }
     var sendError by remember { mutableStateOf<String?>(null) }
+    // Kept so a failed send can be retried without retyping.
+    var failedText by remember { mutableStateOf<String?>(null) }
 
     fun load() {
         loading = true
@@ -440,9 +442,13 @@ fun OdooThreadScreen(
                         text = text,
                         timestamp = System.currentTimeMillis(),
                     )
+                    failedText = null
                     draft = ""
                 },
-                onFailure = { sendError = it.message ?: it.javaClass.simpleName },
+                onFailure = {
+                    sendError = it.message ?: it.javaClass.simpleName
+                    failedText = text
+                },
             )
             sending = false
         }
@@ -568,7 +574,31 @@ fun OdooThreadScreen(
             }
         }
 
-        sendError?.let { Text(it, color = Color(0xFFD96459), fontSize = WuppTextSize.Caption, modifier = Modifier.padding(horizontal = 14.dp)) }
+        sendError?.let { message ->
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(message, color = Color(0xFFD96459), fontSize = WuppTextSize.Caption, modifier = Modifier.weight(1f))
+                failedText?.let { retry ->
+                    Text(
+                        appString(R.string.odoo_send_retry),
+                        color = colors.brightGreen,
+                        fontSize = WuppTextSize.Caption,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier
+                            .background(colors.brightGreen.copy(alpha = 0.14f), RoundedCornerShape(50))
+                            .clickable {
+                                draft = retry
+                                sendError = null
+                                send()
+                            }
+                            .padding(horizontal = 10.dp, vertical = 4.dp),
+                    )
+                }
+            }
+        }
         if (draft.isBlank() && suggestions.isNotEmpty()) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp),
