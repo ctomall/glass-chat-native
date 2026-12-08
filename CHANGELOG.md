@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.77] - 2026-12-08
+
+### Odoo bridge
+- The settings row also shows the module sub-path, so two installs on one host look different.
 ## [0.2.76] - 2026-12-08
 
 ### Odoo bridge
