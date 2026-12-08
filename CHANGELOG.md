@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.87] - 2026-12-08
+
+### AI translation
+- Translations land in your app language (not a fixed Chinese/English pair), say where they landed, and are cached so re-opening is instant.
 ## [0.2.86] - 2026-12-08
 
 ### Updater

@@ -372,12 +372,30 @@ fun GlassxAiSheet(
                     AiMode.SUMMARY -> listOf(GlassxAi.summarize(prefs, lines))
                     AiMode.REPLIES -> GlassxAi.replies(prefs, lines)
                     AiMode.POLISH -> listOf(GlassxAi.polish(prefs, draft))
-                    AiMode.TRANSLATE -> listOf(GlassxAi.translate(prefs, draft))
+            // Reading translation: land in the app language, or the partner language when
+            // the text is already in the app language.
+            AiMode.TRANSLATE -> listOf(
+                GlassxAi.translateTo(
+                    prefs,
+                    draft,
+                    translationTargetFor(
+                        effectiveAppLanguage(context),
+                        LanguageGuess.detect(draft)?.code.orEmpty(),
+                    ).promptLabel,
+                )
+            )
                     AiMode.TRANSLATE_PARTNER -> listOf(
                         GlassxAi.translateTo(prefs, draft, GlassxAi.partnerLanguage(lines)?.label ?: "English")
                     )
                     AiMode.TRANSLATE_LAST -> listOf(
-                        GlassxAi.translate(prefs, lines.lastOrNull { !it.fromMe }?.text.orEmpty())
+                        GlassxAi.translateTo(
+                            prefs,
+                            lines.lastOrNull { !it.fromMe }?.text.orEmpty(),
+                            translationTargetFor(
+                                effectiveAppLanguage(context),
+                                LanguageGuess.detect(lines.lastOrNull { !it.fromMe }?.text.orEmpty())?.code.orEmpty(),
+                            ).promptLabel,
+                        )
                     )
                 }
             }

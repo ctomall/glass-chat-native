@@ -2162,6 +2162,7 @@
     <string name="chat_ai_translate_action">AI 翻译</string>
     <string name="chat_ai_translate_working">翻译中…</string>
     <string name="chat_ai_translate_failed">翻译失败</string>
+    <string name="chat_ai_translate_into">已译为 %1$s</string>
     <string name="chat_ai_translate_retry">重试</string>
     <string name="chat_ai_translate_more">展开</string>
     <string name="chat_ai_translate_less">收起</string>

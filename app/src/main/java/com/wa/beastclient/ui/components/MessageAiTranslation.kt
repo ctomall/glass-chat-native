@@ -59,8 +59,19 @@ fun MessageAiTranslationLine(
     if (translate == null && (!GlassxAi.bubbleTranslateEnabled(prefs) || !GlassxAi.configured(prefs))) return
 
     val scope = rememberCoroutineScope()
+    // Where this message should land: the app language, or English/Chinese when the
+    // message is already in the app language. Kept per message so re-tapping is cheap.
+    val target = remember(text) {
+        translationTargetFor(
+            appLanguageTag = effectiveAppLanguage(context),
+            sourceTag = com.wa.beastclient.ui.components.LanguageGuess.detect(text)?.code.orEmpty(),
+        )
+    }
+    val cacheKey = remember(text, target) { target.promptLabel + "|" + text }
     val runTranslate: suspend (String) -> String? = translate ?: { input ->
-        runCatching { GlassxAi.translate(prefs, input) }.getOrNull()
+        TranslationCache.get(cacheKey) ?: runCatching {
+            GlassxAi.translateTo(prefs, input, target.promptLabel)
+        }.getOrNull()?.also { TranslationCache.put(cacheKey, it) }
     }
     var state by remember(messageId) { mutableStateOf<AiLineState>(AiLineState.Idle) }
     var expanded by remember(messageId) { mutableStateOf(false) }
@@ -115,6 +126,12 @@ fun MessageAiTranslationLine(
                 val long = current.translation.length > 90
                 Column(modifier = Modifier.padding(start = 2.dp, end = 2.dp).padding(vertical = 2.dp)) {
                     Text(
+                        appString(R.string.chat_ai_translate_into, target.displayLabel),
+                        color = colors.brightGreen.copy(alpha = 0.8f),
+                        fontSize = WuppTextSize.Caption,
+                        modifier = Modifier.padding(bottom = 2.dp),
+                    )
+                    Text(
                         current.translation,
                         color = colors.textSecondary,
                         fontSize = WuppTextSize.Caption,
@@ -160,4 +177,18 @@ private sealed interface AiLineState {
     data object Busy : AiLineState
     data class Done(val translation: String) : AiLineState
     data object Failed : AiLineState
+}
+/** Small in-memory cache so the same bubble is not translated twice. */
+internal object TranslationCache {
+    private val entries = object : LinkedHashMap<String, String>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, String>?): Boolean = size > 40
+    }
+
+    @Synchronized
+    fun get(key: String): String? = entries[key]
+
+    @Synchronized
+    fun put(key: String, value: String) {
+        entries[key] = value
+    }
 }
