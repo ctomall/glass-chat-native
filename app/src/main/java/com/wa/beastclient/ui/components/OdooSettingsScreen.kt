@@ -225,6 +225,7 @@ fun OdooSettingsScreen(
                     onBack = { browsing = false },
                     // After a sync the user can leave the module browser in one tap.
                     onOpenLocalList = {
+                        com.wa.beastclient.ui.components.HomeSourceFilter.set(context, com.wa.beastclient.ui.components.SourceFilter.ODOO)
                         browsing = false
                         onBack()
                     },

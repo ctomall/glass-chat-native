@@ -96,4 +96,24 @@ class SourceFilterTest {
         compose.onNodeWithText("Odoo bridge · 3").assertExists()
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/source-filter-scrolled.png")
     }
+
+    @Test
+    fun odooSelectedShowsTheSyncedSide() {
+        compose.setContent {
+            WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
+                Surface(modifier = Modifier.fillMaxSize(), color = LocalWaColors.current.appSurface) {
+                    SourceFilterRow(
+                        selected = SourceFilter.ODOO,
+                        onSelect = {},
+                        allCount = 12,
+                        localCount = 9,
+                        odooCount = 3,
+                    )
+                }
+            }
+        }
+
+        compose.onNodeWithText("Odoo bridge · 3").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/home-source-odoo.png")
+    }
 }
