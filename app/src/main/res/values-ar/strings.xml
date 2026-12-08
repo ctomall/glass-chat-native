@@ -5,6 +5,7 @@
     <string name="common_cancel">إلغاء</string>
     <string name="odoo_message_copy">نسخ</string>
     <string name="odoo_message_use">استخدام في الرد</string>
+    <string name="odoo_message_translate">ترجمة هذه الرسالة</string>
     <string name="odoo_sync_view">عرض في القائمة</string>
     <string name="odoo_send_retry">إعادة المحاولة</string>
     <string name="odoo_not_connected">لم يتم ربط أي وحدة</string>
