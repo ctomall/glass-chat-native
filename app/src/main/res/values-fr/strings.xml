@@ -2151,6 +2151,7 @@
     <string name="composer_ai_summary">Résumer</string>
     <string name="composer_ai_replies">Suggérer</string>
     <string name="composer_ai_translate">Traduire</string>
+    <string name="composer_ai_polish">Reformuler</string>
     <string name="odoo_thread_send">Envoyer</string>
     <string name="odoo_chats_open">Ouvrir les discussions Odoo</string>
     <string name="odoo_chats_loading">Chargement…</string>

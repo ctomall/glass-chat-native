@@ -183,6 +183,7 @@ private fun AiChip(
 fun ComposerAiChips(
     visible: Boolean,
     onAction: (ComposerAiAction) -> Unit,
+    hasDraft: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalWaColors.current
@@ -204,6 +205,12 @@ fun ComposerAiChips(
             }
             AiChip(appString(R.string.composer_ai_translate), Icons.Rounded.Translate, colors.brightGreen) {
                 onAction(ComposerAiAction.TRANSLATE)
+            }
+            // Polish only makes sense when there is something to polish.
+            if (hasDraft) {
+                AiChip(appString(R.string.composer_ai_polish), Icons.Rounded.AutoAwesome, colors.brightGreen) {
+                    onAction(ComposerAiAction.POLISH)
+                }
             }
         }
     }
