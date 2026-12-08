@@ -230,6 +230,39 @@ class OdooBrowserTest {
 
 
     @Test
+    fun endToEndSyncOpenSendKeepsTheThreadConsistent() {
+        compose.setContent {
+            WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
+                androidx.compose.material3.Surface(
+                    modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+                    color = com.wa.beastclient.ui.theme.LocalWaColors.current.appSurface,
+                ) {
+                    OdooChatsScreen(
+                        repo = FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)),
+                        onBack = {},
+                        syncToLocal = { Result.success(OdooSync.SyncResult(chats = 2, messages = 5)) },
+                    )
+                }
+            }
+        }
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Sync to phone").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("2 chats · 5 messages synced").assertExists()
+
+        compose.onNodeWithText("Cliente SP").performClick()
+        compose.waitForIdle()
+        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextInput("Pedido confirmado")
+        compose.onNodeWithContentDescription("Send").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Pedido confirmado", substring = true).assertExists()
+        compose.onNodeWithText("offline").assertDoesNotExist()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-flow.png")
+    }
+
+    @Test
     fun failedSendOffersRetry() {
         var attempts = 0
         val flaky = object : OdooRepository {
