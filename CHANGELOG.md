@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.72] - 2026-12-08
+
+### Odoo bridge
+- No behaviour change: the Odoo screens are split into their own files so the code stays readable.
 ## [0.2.71] - 2026-12-08
 
 ### Odoo bridge
