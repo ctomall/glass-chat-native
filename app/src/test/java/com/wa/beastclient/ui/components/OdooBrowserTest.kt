@@ -712,6 +712,24 @@ class OdooBrowserTest {
     }
 
     @Test
+    fun unreadPointerOutsideTheWindowGrowsIt() {
+        // 80 messages, the unread pointer sits on message 10, far outside the default 50.
+        val many = (1..80).map { n ->
+            OdooBridge.Message("m$n", "5511999999999@s.whatsapp.net", n % 2 == 0, if (n % 2 == 0) "Me" else "Cliente SP", "mensagem $n", 1800L + n)
+        }
+        val chats = listOf(OdooBridge.Chat("5511999999999@s.whatsapp.net", "Cliente SP", 70, unreadFrom = "m10"))
+        render(FakeRepo(Result.success(chats), Result.success(many)))
+        compose.waitForIdle()
+        compose.onNodeWithText("Cliente SP").performClick()
+        compose.waitForIdle()
+
+        // The window grew, so the divider exists and message 10 came with it.
+        compose.onNodeWithText("New messages").assertExists()
+        compose.onNodeWithText("mensagem 10", substring = true).assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-unread-window-grew.png")
+    }
+
+    @Test
     fun moduleUnreadPointerWinsOverTheLocalGuess() {
         val msgs = listOf(
             OdooBridge.Message("m1", "5511999999999@s.whatsapp.net", false, "Cliente SP", "Bom dia", 1800),

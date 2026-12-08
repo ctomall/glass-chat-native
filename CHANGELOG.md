@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.80] - 2026-12-08
+
+### Odoo bridge
+- When unread starts outside the loaded window, the thread widens it so the divider still appears.
 ## [0.2.79] - 2026-12-08
 
 ### Odoo bridge
