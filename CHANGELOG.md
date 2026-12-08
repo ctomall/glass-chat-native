@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.73] - 2026-12-08
+
+### Odoo bridge
+- An empty list before setup now says no module is connected and links to its settings.
 ## [0.2.72] - 2026-12-08
 
 ### Odoo bridge

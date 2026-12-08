@@ -8,6 +8,9 @@
     <string name="odoo_message_use">Usa nella risposta</string>
     <string name="odoo_sync_view">Vedi nella lista</string>
     <string name="odoo_send_retry">Riprova</string>
+    <string name="odoo_not_connected">Nessun modulo collegato</string>
+    <string name="odoo_open_settings">Apri impostazioni modulo</string>
+    <string name="odoo_not_connected_hint">Collega il tuo modulo Odoo per vedere le chat qui.</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Salva</string>
     <string name="common_done">Fatto</string>

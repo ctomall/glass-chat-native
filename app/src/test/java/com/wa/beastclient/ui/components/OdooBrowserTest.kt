@@ -262,6 +262,31 @@ class OdooBrowserTest {
     }
 
     @Test
+    fun emptyListWithoutAModulePointsAtSettings() {
+        var wentBack = 0
+        compose.setContent {
+            WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
+                androidx.compose.material3.Surface(
+                    modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+                    color = com.wa.beastclient.ui.theme.LocalWaColors.current.appSurface,
+                ) {
+                    OdooChatsScreen(
+                        repo = FakeRepo(Result.success(emptyList()), Result.success(emptyList())),
+                        onBack = { wentBack++ },
+                        configured = false,
+                    )
+                }
+            }
+        }
+
+        compose.onNodeWithText("No module connected yet").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-not-connected.png")
+
+        compose.onNodeWithText("Open module settings").performClick()
+        assertEquals(1, wentBack)
+    }
+
+    @Test
     fun afterSyncingYouCanLeaveForTheList() {
         var opened = 0
         compose.setContent {

@@ -7,6 +7,9 @@
     <string name="odoo_message_use">استخدام في الرد</string>
     <string name="odoo_sync_view">عرض في القائمة</string>
     <string name="odoo_send_retry">إعادة المحاولة</string>
+    <string name="odoo_not_connected">لم يتم ربط أي وحدة</string>
+    <string name="odoo_open_settings">فتح إعدادات الوحدة</string>
+    <string name="odoo_not_connected_hint">اربط وحدة Odoo لعرض المحادثات هنا.</string>
     <string name="common_ok">موافق</string>
     <string name="common_save">حفظ</string>
     <string name="common_done">تم</string>
