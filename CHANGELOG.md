@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.92] - 2026-12-09
+
+### Composer
+- The Translate button opens a bottom sheet with the preview, Replace and Undo.
 ## [0.2.91] - 2026-12-09
 
 ### Composer
