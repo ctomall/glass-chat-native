@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.84] - 2026-12-08
+
+### Composer
+- The send circle is its own component now; nothing changes on screen.
 ## [0.2.83] - 2026-12-08
 
 ### Composer

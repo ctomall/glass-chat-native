@@ -8803,119 +8803,40 @@ fun ChatScreen(
 
                                     if (typing) {
 
-                                        val sendInteraction = remember { MutableInteractionSource() }
-
-                                        val sendPressed by sendInteraction.collectIsPressedAsState()
-
-                                        val sendMorphShape = com.wa.beastclient.ui.components.rememberFabMorphShape(
-
-                                            active = sendPressed,
-
-                                            endPolygon = androidx.compose.material3.MaterialShapes.SoftBurst
-
+                                        com.wa.beastclient.ui.components.ChatSendButton(
+                                            enabled = canSendOutbound,
+                                            modifier = Modifier,
+                                            onClick = {
+                                                runWithOutboundGuard {
+                                                    scrollToBottomPending = true
+                                                    val (wireText, explicitCsv) = buildOutboundMentionPayload(
+                                                        draftValue.text,
+                                                        pendingMentions
+                                                    )
+                                                    viewModel.sendText(
+                                                        chatJid = chatJid,
+                                                        text = wireText,
+                                                        quoted = replyTarget,
+                                                        ghostMentionEveryone = ghostMentionEveryone,
+                                                        allowUnsavedColdStart = allowUnsavedColdStartFlag,
+                                                        explicitMentionsCsv = explicitCsv,
+                                                        linkPreview = activeDraftLinkPreview
+                                                    )
+                                                    draftValue = TextFieldValue("")
+                                                    draftLinkPreview = null
+                                                    dismissedLinkUrl = null
+                                                    pendingMentions.clear()
+                                                    viewModel.saveChatDraft(chatJid, "")
+                                                    replyTarget = null
+                                                    ghostMentionEveryone = false
+                                                    scope.launch { listState.animateScrollToItem(0) }
+                                                }
+                                            },
+                                            onLongClick = {
+                                                editingScheduledMessage = null
+                                                showScheduleDialog = true
+                                            },
                                         )
-
-                                        Box(
-
-                                            modifier = Modifier
-
-                                                .padding(bottom = 1.dp)
-
-                                                .size(38.dp)
-
-                                                .expressivePressScale(sendInteraction, pressedScale = 0.88f)
-
-                                                .clip(sendMorphShape)
-
-                                                .background(if (canSendOutbound) colors.brightGreen else colors.textSecondary)
-
-                                                .combinedClickable(
-
-                                                    enabled = canSendOutbound,
-
-                                                    interactionSource = sendInteraction,
-
-                                                    indication = null,
-
-                                                    onClick = {
-
-                                                        runWithOutboundGuard {
-
-                                                            scrollToBottomPending = true
-
-                                                            val (wireText, explicitCsv) = buildOutboundMentionPayload(
-
-                                                                draftValue.text,
-
-                                                                pendingMentions
-
-                                                            )
-
-                                                            viewModel.sendText(
-
-                                                                chatJid = chatJid,
-
-                                                                text = wireText,
-
-                                                                quoted = replyTarget,
-
-                                                                ghostMentionEveryone = ghostMentionEveryone,
-
-                                                                allowUnsavedColdStart = allowUnsavedColdStartFlag,
-
-                                                                explicitMentionsCsv = explicitCsv,
-
-                                                                linkPreview = activeDraftLinkPreview
-
-                                                            )
-
-                                                            draftValue = TextFieldValue("")
-
-                                                            draftLinkPreview = null
-
-                                                            dismissedLinkUrl = null
-
-                                                            pendingMentions.clear()
-
-                                                            viewModel.saveChatDraft(chatJid, "")
-
-                                                            replyTarget = null
-
-                                                            ghostMentionEveryone = false
-
-                                                            scope.launch { listState.animateScrollToItem(0) }
-
-                                                        }
-
-                                                    },
-
-                                                    onLongClick = {
-
-                                                        editingScheduledMessage = null
-
-                                                        showScheduleDialog = true
-
-                                                    }
-
-                                                ),
-
-                                            contentAlignment = Alignment.Center
-
-                                        ) {
-
-                                            Icon(
-
-                                                imageVector = Icons.AutoMirrored.Rounded.Send,
-
-                                                contentDescription = appString(R.string.chat_sticker_send),
-
-                                                tint = if (canSendOutbound) colors.brightGreen.contrastingContentColor() else Color.White,
-
-                                                modifier = Modifier.size(18.dp)
-
-                                            )
-
-                                        }
 
                                     } else {
 
