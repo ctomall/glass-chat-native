@@ -6,6 +6,7 @@
     <string name="common_cancel">Cancelar</string>
     <string name="odoo_message_copy">Copiar</string>
     <string name="odoo_message_use">Usar en la respuesta</string>
+    <string name="odoo_message_translate">Traducir este mensaje</string>
     <string name="odoo_sync_view">Ver en la lista</string>
     <string name="odoo_send_retry">Reintentar</string>
     <string name="odoo_not_connected">Aún no hay módulo conectado</string>

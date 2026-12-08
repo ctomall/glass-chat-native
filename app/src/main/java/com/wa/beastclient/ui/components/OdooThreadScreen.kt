@@ -101,6 +101,9 @@ fun OdooThreadScreen(
     var suggestions by remember { mutableStateOf<List<String>>(emptyList()) }
     var jidCopied by remember { mutableStateOf(false) }
     var menuMessage by remember { mutableStateOf<OdooBridge.Message?>(null) }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var menuTranslation by remember { mutableStateOf("") }
+    var menuBusy by remember { mutableStateOf(false) }
     // Flash the "copied" label briefly, then go back to the count.
     LaunchedEffect(jidCopied) {
         if (jidCopied) {
@@ -345,8 +348,16 @@ fun OdooThreadScreen(
 
         }
 
-        // Long press opens a small menu: copy the text or drop it in the composer.
+        // Long press opens a short action list: copy, reuse, or translate this message.
         menuMessage?.let { msg ->
+            val prefs = remember { GlassxAi.prefs(context) }
+            val canTranslate = GlassxAi.configured(prefs)
+            val target = remember(msg.text) {
+                translationTargetFor(
+                    appLanguageTag = effectiveAppLanguage(context),
+                    sourceTag = LanguageGuess.detect(msg.text)?.code.orEmpty(),
+                )
+            }
             androidx.compose.material3.AlertDialog(
                 onDismissRequest = { menuMessage = null },
                 title = {
@@ -356,21 +367,79 @@ fun OdooThreadScreen(
                         fontSize = WuppTextSize.BodyLarge,
                     )
                 },
-                confirmButton = {
-                    androidx.compose.material3.TextButton(onClick = {
-                        clipboard.setText(androidx.compose.ui.text.AnnotatedString(msg.text))
-                        jidCopied = true
-                        menuMessage = null
-                    }) {
-                        Text(appString(R.string.odoo_message_copy), color = colors.brightGreen)
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        // One tap per action, each row full width so it is easy to hit.
+                        MessageActionRow(
+                            label = appString(R.string.odoo_message_copy),
+                            colors = colors,
+                        ) {
+                            clipboard.setText(androidx.compose.ui.text.AnnotatedString(msg.text))
+                            jidCopied = true
+                            menuMessage = null
+                        }
+                        MessageActionRow(
+                            label = appString(R.string.odoo_message_use),
+                            colors = colors,
+                        ) {
+                            draft = msg.text
+                            menuMessage = null
+                        }
+                        if (canTranslate) {
+                            if (menuBusy) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    modifier = Modifier.padding(vertical = 6.dp),
+                                ) {
+                                    CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 1.5.dp, color = colors.brightGreen)
+                                    Text(
+                                        appString(R.string.chat_ai_translate_working),
+                                        color = colors.textSecondary,
+                                        fontSize = WuppTextSize.Caption,
+                                    )
+                                }
+                            } else {
+                                MessageActionRow(
+                                    label = appString(R.string.odoo_message_translate),
+                                    colors = colors,
+                                ) {
+                                    menuBusy = true
+                                    scope.launch {
+                                        menuTranslation = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                            runCatching {
+                                                GlassxAi.translateTo(prefs, msg.text, target.promptLabel)
+                                            }.getOrDefault("")
+                                        }
+                                        menuBusy = false
+                                    }
+                                }
+                            }
+                        }
+                        menuTranslation.takeIf { it.isNotBlank() }?.let { translated ->
+                            Column(modifier = Modifier.padding(top = 6.dp)) {
+                                Text(
+                                    appString(R.string.chat_ai_translate_into, target.displayLabel),
+                                    color = colors.brightGreen.copy(alpha = 0.8f),
+                                    fontSize = WuppTextSize.Caption,
+                                )
+                                Text(
+                                    translated,
+                                    color = colors.textSecondary,
+                                    fontSize = WuppTextSize.Body,
+                                    modifier = Modifier.padding(top = 2.dp),
+                                )
+                            }
+                        }
                     }
                 },
-                dismissButton = {
+                confirmButton = {
                     androidx.compose.material3.TextButton(onClick = {
-                        draft = msg.text
                         menuMessage = null
+                        menuTranslation = ""
+                        menuBusy = false
                     }) {
-                        Text(appString(R.string.odoo_message_use), color = colors.brightGreen)
+                        Text(appString(R.string.common_close), color = colors.brightGreen)
                     }
                 },
             )
@@ -412,4 +481,17 @@ private fun MessageRow(
         }
     }
 }
-
+/** One full-width action inside the message dialog, easy to hit with a thumb. */
+@Composable
+private fun MessageActionRow(label: String, colors: com.wa.beastclient.ui.theme.WaColors, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(WuppRadius.Medium))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 8.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(label, color = colors.brightGreen, fontSize = WuppTextSize.BodyLarge)
+    }
+}

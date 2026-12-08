@@ -7,6 +7,7 @@
     <string name="common_cancel">İptal</string>
     <string name="odoo_message_copy">Kopyala</string>
     <string name="odoo_message_use">Yanıtta kullan</string>
+    <string name="odoo_message_translate">Bu mesajı çevir</string>
     <string name="odoo_sync_view">Listede gör</string>
     <string name="odoo_send_retry">Yeniden dene</string>
     <string name="odoo_not_connected">Henüz modül bağlı değil</string>

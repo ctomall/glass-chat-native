@@ -1,5 +1,9 @@
 package com.wa.beastclient.ui.components
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Translate
+import androidx.compose.material3.Icon
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.compose.foundation.background
@@ -452,18 +456,20 @@ fun GlassxAiSheet(
             )
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                AiModeButton(appString(R.string.glassx_ai_mode_summary), enabled = !busy, colors = colors, modifier = Modifier.weight(1f)) { run(AiMode.SUMMARY) }
-                AiModeButton(appString(R.string.glassx_ai_mode_replies), enabled = !busy, colors = colors, modifier = Modifier.weight(1f)) { run(AiMode.REPLIES) }
+                AiModeButton(appString(R.string.glassx_ai_mode_summary), icon = Icons.Rounded.AutoAwesome, enabled = !busy, colors = colors, modifier = Modifier.weight(1f)) { run(AiMode.SUMMARY) }
+                AiModeButton(appString(R.string.glassx_ai_mode_replies), icon = Icons.Rounded.AutoAwesome, enabled = !busy, colors = colors, modifier = Modifier.weight(1f)) { run(AiMode.REPLIES) }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 AiModeButton(
                     appString(R.string.glassx_ai_mode_polish),
+                    icon = Icons.Rounded.AutoAwesome,
                     enabled = !busy && !needsDraft,
                     colors = colors,
                     modifier = Modifier.weight(1f),
                 ) { run(AiMode.POLISH) }
                 AiModeButton(
                     appString(R.string.glassx_ai_mode_translate),
+                    icon = Icons.Rounded.Translate,
                     enabled = !busy && !needsDraft,
                     colors = colors,
                     modifier = Modifier.weight(1f),
@@ -482,12 +488,14 @@ fun GlassxAiSheet(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 AiModeButton(
                     appString(R.string.glassx_ai_mode_translate_partner),
+                    icon = Icons.Rounded.Translate,
                     enabled = !busy && !needsDraft && partner != null,
                     colors = colors,
                     modifier = Modifier.weight(1f),
                 ) { run(AiMode.TRANSLATE_PARTNER) }
                 AiModeButton(
                     appString(R.string.glassx_ai_mode_translate_last),
+                    icon = Icons.Rounded.Translate,
                     enabled = !busy && lines.any { !it.fromMe },
                     colors = colors,
                     modifier = Modifier.weight(1f),
@@ -581,6 +589,7 @@ private fun AiModeButton(
     enabled: Boolean,
     colors: WaColors,
     modifier: Modifier = Modifier,
+    icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
     onClick: () -> Unit,
 ) {
     val bg = if (enabled) colors.brightGreen.copy(alpha = 0.16f) else colors.textSecondary.copy(alpha = 0.08f)
@@ -594,7 +603,12 @@ private fun AiModeButton(
             .padding(horizontal = 12.dp, vertical = 11.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, color = fg, fontSize = WuppTextSize.BodyLarge, fontWeight = FontWeight.Medium, maxLines = 1)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            icon?.let {
+                Icon(it, contentDescription = null, tint = fg, modifier = Modifier.size(16.dp))
+            }
+            Text(label, color = fg, fontSize = WuppTextSize.BodyLarge, fontWeight = FontWeight.Medium, maxLines = 1)
+        }
     }
 }
 

@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.88] - 2026-12-08
+
+### AI assistant
+- Long press any message for Copy, Use in reply or Translate, all full-width rows; the assistant buttons carry icons.
 ## [0.2.87] - 2026-12-08
 
 ### AI translation
