@@ -1732,6 +1732,7 @@
     <string name="wupp_updater_github_api">API de GitHub (%1$s): %2$s</string>
     <string name="wupp_updater_invalid_github_repository">Repositorio de GitHub no válido: %1$s</string>
     <string name="wupp_updater_apk_file_not_found">No se encontró el APK: %1$s</string>
+    <string name="wupp_updater_signature_mismatch">Esta actualización está firmada con otra clave. Desinstala GlassX y luego instala la versión nueva.</string>
     <string name="wupp_updater_allow_install_unknown_apps_for_wupp">Permite «Instalar apps desconocidas» para GlassX y vuelve a tocar Instalar ahora.</string>
     <string name="wupp_updater_could_not_open_downloads_output_stream">No se pudo abrir el flujo de salida de Descargas</string>
     <string name="wupp_updater_could_not_create_file_in_downloads">No se pudo crear el archivo en Descargas</string>
