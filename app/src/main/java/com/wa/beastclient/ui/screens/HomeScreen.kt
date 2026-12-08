@@ -459,13 +459,14 @@ fun HomeScreen(
     val mono = LocalWaMonoFamily.current
 
     val chats by viewModel.filteredChats.collectAsStateWithLifecycle()
-    val sourcePrefs = androidx.compose.ui.platform.LocalContext.current
-        .getSharedPreferences("glassx_home_source", android.content.Context.MODE_PRIVATE)
+    val sourceContext = androidx.compose.ui.platform.LocalContext.current
     var sourceFilter by rememberSaveable {
-        mutableStateOf(
-            runCatching { com.wa.beastclient.ui.components.SourceFilter.valueOf(sourcePrefs.getString("filter", "ALL")!!) }
-                .getOrDefault(com.wa.beastclient.ui.components.SourceFilter.ALL)
-        )
+        mutableStateOf(com.wa.beastclient.ui.components.HomeSourceFilter.read(sourceContext))
+    }
+    // Another screen (for example the Odoo sync result) can ask for a filter change.
+    val requestedSource = com.wa.beastclient.ui.components.HomeSourceFilter.current()
+    androidx.compose.runtime.LaunchedEffect(requestedSource) {
+        requestedSource?.let { sourceFilter = it }
     }
     val groupsChats by viewModel.filteredGroups.collectAsStateWithLifecycle()
     val allChats by viewModel.allChats.collectAsStateWithLifecycle()
@@ -1889,7 +1890,7 @@ fun HomeScreen(
             sourceFilter = sourceFilter,
             onSelectSourceFilter = {
                 sourceFilter = it
-                sourcePrefs.edit().putString("filter", it.name).apply()
+                com.wa.beastclient.ui.components.HomeSourceFilter.set(sourceContext, it)
             },
             chats = com.wa.beastclient.ui.components.filterBySource(
                 if (isGroupsTab) groupsChats else chats,

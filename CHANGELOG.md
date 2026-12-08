@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.70] - 2026-12-08
+
+### Odoo bridge
+- View in list now switches the home list to the Odoo side.
 ## [0.2.69] - 2026-12-08
 
 ### Odoo bridge
