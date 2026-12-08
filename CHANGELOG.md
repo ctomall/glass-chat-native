@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.67] - 2026-12-08
+
+### Odoo bridge
+- Long press a message to copy its text; the thread header confirms with Copied.
 ## [0.2.66] - 2026-12-08
 
 ### Odoo bridge

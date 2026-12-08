@@ -2,6 +2,7 @@ package com.wa.beastclient.ui.components
 
 import android.content.SharedPreferences
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -520,7 +521,10 @@ fun OdooThreadScreen(
                     when (entry) {
                         is OdooThreadEntry.Day -> DayHeader(entry.label, colors)
                         is OdooThreadEntry.Divider -> NewMessagesDivider(colors)
-                        is OdooThreadEntry.Msg -> MessageRow(entry.message, colors)
+                        is OdooThreadEntry.Msg -> MessageRow(entry.message, colors) { msg ->
+                            clipboard.setText(androidx.compose.ui.text.AnnotatedString(msg.text))
+                            jidCopied = true
+                        }
                     }
                 }
                 }
@@ -594,15 +598,24 @@ fun OdooThreadScreen(
         }
     }
 }
-
+@kotlin.OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
-private fun MessageRow(message: OdooBridge.Message, colors: com.wa.beastclient.ui.theme.WaColors) {
+private fun MessageRow(
+    message: OdooBridge.Message,
+    colors: com.wa.beastclient.ui.theme.WaColors,
+    onLongPress: (OdooBridge.Message) -> Unit = {},
+) {
     val bubble = if (message.fromMe) colors.outgoingBubble else colors.incomingBubble
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = if (message.fromMe) Arrangement.End else Arrangement.Start,
     ) {
-        Surface(shape = RoundedCornerShape(WuppRadius.Large), color = bubble) {
+        Surface(
+            shape = RoundedCornerShape(WuppRadius.Large),
+            color = bubble,
+            // Long press copies the text; the header flashes the confirmation.
+            modifier = Modifier.combinedClickable(onClick = {}, onLongClick = { onLongPress(message) }),
+        ) {
             Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
                 if (!message.fromMe && message.sender.isNotBlank()) {
                     Text(message.sender, color = colors.brightGreen, fontSize = WuppTextSize.Caption, fontWeight = FontWeight.Medium)
@@ -620,7 +633,6 @@ private fun MessageRow(message: OdooBridge.Message, colors: com.wa.beastclient.u
         }
     }
 }
-
 @Composable
 private fun CenterBox(content: @Composable () -> Unit) {
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { content() }
