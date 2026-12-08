@@ -224,6 +224,11 @@ fun OdooSettingsScreen(
                     repo = OdooBridgeRepository(prefs),
                     onBack = { browsing = false },
                     configured = OdooBridge.config(prefs).configured,
+                    onThreadOpened = { chat ->
+                        scope.launch {
+                            OdooSync.markRead(OdooSync.dao(context), chat.key)
+                        }
+                    },
                     // After a sync the user can leave the module browser in one tap.
                     onOpenLocalList = {
                         com.wa.beastclient.ui.components.HomeSourceFilter.set(context, com.wa.beastclient.ui.components.SourceFilter.ODOO)

@@ -2170,6 +2170,7 @@
     <string name="odoo_settings_clear">Cancella impostazioni Odoo</string>
     <string name="odoo_settings_entry_configured">Configurato · Odoo</string>
     <string name="odoo_settings_entry_host">Connesso a %1$s</string>
+    <string name="odoo_back">Indietro</string>
     <plurals name="odoo_sync_chats">
         <item quantity="one">1 chat</item>
         <item quantity="other">%1$d chat</item>

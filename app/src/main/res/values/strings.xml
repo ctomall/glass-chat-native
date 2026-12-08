@@ -2268,6 +2268,7 @@
     <string name="odoo_settings_clear">Clear Odoo settings</string>
     <string name="odoo_settings_entry_configured">Configured · Odoo</string>
     <string name="odoo_settings_entry_host">Connected to %1$s</string>
+    <string name="odoo_back">Back</string>
     <string name="ai_settings_section_connection">Connection</string>
     <string name="ai_settings_model_label">Model</string>
     <string name="ai_settings_models_title">Choose a model</string>

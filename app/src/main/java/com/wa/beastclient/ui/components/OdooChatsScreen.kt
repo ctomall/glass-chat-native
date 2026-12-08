@@ -62,6 +62,7 @@ fun OdooChatsScreen(
     syncToLocal: (suspend () -> Result<OdooSync.SyncResult>)? = null,
     onOpenLocalList: () -> Unit = {},
     configured: Boolean = true,
+    onThreadOpened: (OdooBridge.Chat) -> Unit = {},
 ) {
     val colors = LocalWaColors.current
     val scope = rememberCoroutineScope()
@@ -123,6 +124,12 @@ fun OdooChatsScreen(
     LaunchedEffect(Unit) { load() }
 
     openChat?.let { chat ->
+        // Opening the thread clears its badge right away, and reports it so the
+        // caller can persist the read state.
+        LaunchedEffect(chat.key) {
+            chats = chats.map { if (it.key == chat.key) it.copy(unread = 0) else it }
+            onThreadOpened(chat)
+        }
         OdooThreadScreen(
             chat = chat,
             repo = repo,
@@ -137,7 +144,11 @@ fun OdooChatsScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, tint = colors.textPrimary)
+                Icon(
+                Icons.AutoMirrored.Rounded.ArrowBack,
+                contentDescription = appString(R.string.odoo_back),
+                tint = colors.textPrimary,
+            )
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
