@@ -230,6 +230,38 @@ class OdooBrowserTest {
 
 
     @Test
+    fun failedSendOffersRetry() {
+        var attempts = 0
+        val flaky = object : OdooRepository {
+            override suspend fun chats() = Result.success(sampleChats)
+            override suspend fun messages(chatKey: String, since: String) = Result.success(sampleMessages)
+            override suspend fun send(chatKey: String, text: String): Result<String> {
+                attempts++
+                return if (attempts == 1) Result.failure(IllegalStateException("offline")) else Result.success("sent-after-retry")
+            }
+        }
+        render(flaky)
+        compose.waitForIdle()
+        compose.onNodeWithText("Cliente SP").performClick()
+        compose.waitForIdle()
+
+        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextInput("teste de envio")
+        compose.onNodeWithContentDescription("Send").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("offline").assertExists()
+        compose.onNodeWithText("Retry").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-send-retry.png")
+
+        compose.onNodeWithText("Retry").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("offline").assertDoesNotExist()
+        compose.onNodeWithText("teste de envio", substring = true).assertExists()
+        assertEquals(2, attempts)
+    }
+
+    @Test
     fun afterSyncingYouCanLeaveForTheList() {
         var opened = 0
         compose.setContent {

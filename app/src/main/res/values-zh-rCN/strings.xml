@@ -7,6 +7,7 @@
     <string name="odoo_message_copy">复制</string>
     <string name="odoo_message_use">填入输入框</string>
     <string name="odoo_sync_view">在列表中查看</string>
+    <string name="odoo_send_retry">重试</string>
     <string name="common_ok">确定</string>
     <string name="common_save">保存</string>
     <string name="common_done">完成</string>

@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.71] - 2026-12-08
+
+### Odoo bridge
+- A failed send keeps the text and offers Retry.
 ## [0.2.70] - 2026-12-08
 
 ### Odoo bridge
