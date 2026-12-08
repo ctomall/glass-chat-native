@@ -418,6 +418,15 @@ fun GlassxAiSheet(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Text(appString(R.string.glassx_ai_title), color = colors.textPrimary, fontSize = WuppTextSize.TitleLarge, fontWeight = FontWeight.Medium)
+            // Which engine is answering: the configured model, or the on-device helpers.
+            Text(
+                if (GlassxAi.configured(prefs)) appString(R.string.glassx_ai_active_model, GlassxAi.model(prefs))
+                else appString(R.string.glassx_ai_local_only),
+                color = colors.textSecondary,
+                fontSize = WuppTextSize.Caption,
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            )
             Text(
                 appString(R.string.glassx_ai_use_hint),
                 color = colors.textSecondary,
