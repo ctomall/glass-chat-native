@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.74] - 2026-12-08
+
+### Tests
+- One end-to-end Odoo test now covers sync, open and send; the build also forwards a screenshot verify flag for later use.
 ## [0.2.73] - 2026-12-08
 
 ### Odoo bridge

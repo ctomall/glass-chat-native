@@ -134,10 +134,14 @@ android {
             all {
                 it.systemProperty("robolectric.graphicsMode", "NATIVE")
                 it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
-                // Screenshots are only written with -Proborazzi.record=true.
+                // Record with -Proborazzi.record=true. The verify flag only takes effect once
                 it.systemProperty(
                     "roborazzi.test.record",
                     (project.findProperty("roborazzi.record") as? String) ?: "false"
+                )
+                it.systemProperty(
+                    "roborazzi.test.verify",
+                    (project.findProperty("roborazzi.verify") as? String) ?: "false"
                 )
             }
         }
