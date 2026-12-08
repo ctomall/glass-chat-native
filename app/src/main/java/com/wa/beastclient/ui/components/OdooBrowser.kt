@@ -761,6 +761,10 @@ private fun ChatGroupHeader(label: String, colors: com.wa.beastclient.ui.theme.W
         color = colors.textSecondary,
         fontSize = WuppTextSize.Caption,
         fontWeight = FontWeight.Medium,
-        modifier = Modifier.padding(start = 6.dp, top = 8.dp, bottom = 2.dp),
+        modifier = Modifier
+            // A solid fill keeps the pinned heading readable over the cards below it.
+            .fillMaxWidth()
+            .background(colors.appSurface)
+            .padding(start = 6.dp, top = 8.dp, bottom = 4.dp),
     )
 }
