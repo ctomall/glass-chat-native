@@ -2164,6 +2164,7 @@
     <string name="odoo_settings_cleared">Odoo ayarları temizlendi</string>
     <string name="odoo_settings_clear">Odoo ayarlarını temizle</string>
     <string name="odoo_settings_entry_configured">Yapılandırıldı · Odoo</string>
+    <string name="odoo_settings_entry_host">%1$s ile bağlı</string>
     <plurals name="odoo_sync_chats">
         <item quantity="one">1 sohbet</item>
         <item quantity="other">%1$d sohbet</item>
