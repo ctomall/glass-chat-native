@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.83] - 2026-12-08
+
+### Composer
+- Without an endpoint the composer only offers the two chips that work on the phone.
 ## [0.2.82] - 2026-12-08
 
 ### Composer
