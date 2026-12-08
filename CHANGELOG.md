@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.66] - 2026-12-08
+
+### Odoo bridge
+- Pinned day headings get a solid background, so they no longer overlap the chat card underneath.
 ## [0.2.65] - 2026-12-08
 
 ### Odoo bridge
