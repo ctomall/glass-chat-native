@@ -1,6 +1,8 @@
 package com.wa.beastclient.ui.components
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Translation targets follow the app language instead of a fixed pair. */
@@ -32,5 +34,13 @@ class TranslationTargetTest {
     fun thePromptLabelIsTheEnglishName() {
         assertEquals("Simplified Chinese", translationTargetFor("zh", "en").promptLabel)
         assertEquals("Portuguese", translationTargetFor("pt", "en").promptLabel)
+    }
+    @Test
+    fun translateAndPolishRunInlineOnlyWhenThereIsADraft() {
+        assertTrue(runsInlineFor(ComposerAiAction.TRANSLATE, "Bom dia"))
+        assertTrue(runsInlineFor(ComposerAiAction.POLISH, "oi"))
+        assertFalse(runsInlineFor(ComposerAiAction.TRANSLATE, "   "))
+        assertFalse(runsInlineFor(ComposerAiAction.SUMMARY, "Bom dia"))
+        assertFalse(runsInlineFor(ComposerAiAction.REPLIES, "Bom dia"))
     }
 }

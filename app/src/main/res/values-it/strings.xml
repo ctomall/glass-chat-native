@@ -2154,6 +2154,7 @@
     <string name="composer_ai_replies">Suggerisci</string>
     <string name="composer_ai_translate">Traduci</string>
     <string name="composer_ai_polish">Rifinisci</string>
+    <string name="composer_ai_undo">Annulla</string>
     <string name="odoo_thread_send">Invia</string>
     <string name="odoo_chats_open">Apri chat Odoo</string>
     <string name="odoo_chats_loading">Caricamento…</string>
