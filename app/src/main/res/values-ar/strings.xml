@@ -2171,4 +2171,43 @@
 %1$d رسالة
 </item>
     </plurals>
+    <string name="glassx_ai_title">المساعد الذكي</string>
+    <string name="glassx_ai_use_hint">اضغط على نتيجة لإضافتها إلى المحرر. لا يُرسل شيء حتى تضغط إرسال.</string>
+    <string name="glassx_ai_mode_summary">تلخيص</string>
+    <string name="glassx_ai_mode_replies">اقتراح ردود</string>
+    <string name="glassx_ai_mode_polish">تحسين المسودة</string>
+    <string name="glassx_ai_mode_translate">ترجمة</string>
+    <string name="glassx_ai_mode_translate_partner">ترجمة لهم</string>
+    <string name="glassx_ai_mode_translate_last">ترجمة رسالتهم الأخيرة</string>
+    <string name="glassx_ai_local">نتيجة على الجهاز (لا يوجد خادم مضبوط).</string>
+    <string name="glassx_ai_local_only">على الجهاز فقط</string>
+    <string name="glassx_ai_active_model">باستخدام %1$s</string>
+    <string name="glassx_ai_local_summary_head">%1$d رسالة، %2$d من الطرف الآخر. الأسطر المهمة:</string>
+    <string name="glassx_ai_me">أنا</string>
+    <string name="glassx_ai_needs_api">اضبط خادمًا متوافقًا مع OpenAI بالأسفل للحصول على نتائج ذكاء اصطناعي حقيقية. الترجمة والتحسين يحتاجان ذلك.</string>
+    <string name="glassx_ai_no_draft">اكتب شيئًا في المحرر لتحسينه أو ترجمته.</string>
+    <string name="glassx_ai_partner_language">لغة الطرف الآخر: %1$s</string>
+    <string name="glassx_ai_reply_placeholder_1">تمام، شكرًا!</string>
+    <string name="glassx_ai_reply_placeholder_2">سأعود إليك قريبًا.</string>
+    <string name="glassx_ai_reply_q">سؤال جيد، سأتحقق وأعود إليك.</string>
+    <string name="glassx_ai_reply_ok">رائع، أراك لاحقًا!</string>
+    <string name="glassx_ai_reply_sorry">لا مشكلة على الإطلاق.</string>
+    <string name="glassx_ai_reply_thanks">على الرحب والسعة!</string>
+    <string name="glassx_ai_settings">إعدادات الخادم</string>
+    <string name="glassx_ai_settings_hint">متوافق مع OpenAI. يُخزَّن على هذا الجهاز فقط ولا يُرسل إلا إلى خادمك.</string>
+    <string name="glassx_ai_save">حفظ</string>
+    <string name="glassx_ai_working">جارٍ العمل…</string>
+    <string name="glassx_ai_bad_response">لم يُرجع الخادم ردًا صالحًا.</string>
+    <string name="glassx_ai_error">فشل الطلب: %1$s</string>
+    <string name="glassx_ai_http_error">أعاد الخادم HTTP %1$d: %2$s</string>
+    <string name="glassx_ai_base">عنوان الخدمة</string>
+    <string name="glassx_ai_key">مفتاح API</string>
+    <string name="glassx_ai_model">النموذج</string>
+    <string name="glassx_ai_too_short">لا يوجد سوى %1$d رسالة حتى الآن، قراءتها أسرع.</string>
+    <string name="chat_ai_translate_action">ترجمة</string>
+    <string name="chat_ai_translate_failed">فشلت الترجمة</string>
+    <string name="chat_ai_translate_less">أقل</string>
+    <string name="chat_ai_translate_more">المزيد</string>
+    <string name="chat_ai_translate_retry">إعادة المحاولة</string>
+    <string name="chat_ai_translate_working">جارٍ الترجمة…</string>
 </resources>

@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.75] - 2026-12-08
+
+### AI assistant
+- The assistant is translated into Arabic, Spanish, French, Italian and Turkish now, not only English and Chinese.
 ## [0.2.74] - 2026-12-08
 
 ### Tests

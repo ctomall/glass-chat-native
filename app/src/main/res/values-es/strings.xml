@@ -2185,4 +2185,43 @@
 %1$d mensajes
 </item>
     </plurals>
+    <string name="glassx_ai_title">Asistente de IA</string>
+    <string name="glassx_ai_use_hint">Toca un resultado para ponerlo en el editor. No se envía nada hasta que pulses Enviar.</string>
+    <string name="glassx_ai_mode_summary">Resumir</string>
+    <string name="glassx_ai_mode_replies">Sugerir respuestas</string>
+    <string name="glassx_ai_mode_polish">Pulir borrador</string>
+    <string name="glassx_ai_mode_translate">Traducir</string>
+    <string name="glassx_ai_mode_translate_partner">Traducir para esa persona</string>
+    <string name="glassx_ai_mode_translate_last">Traducir su último mensaje</string>
+    <string name="glassx_ai_local">Resultado en el dispositivo (sin servicio configurado).</string>
+    <string name="glassx_ai_local_only">Solo en el dispositivo</string>
+    <string name="glassx_ai_active_model">Usando %1$s</string>
+    <string name="glassx_ai_local_summary_head">%1$d mensajes, %2$d de la otra parte. Frases clave:</string>
+    <string name="glassx_ai_me">Yo</string>
+    <string name="glassx_ai_needs_api">Configura abajo un servicio compatible con OpenAI para resultados reales. Traducir y pulir lo necesitan.</string>
+    <string name="glassx_ai_no_draft">Escribe algo en el editor para pulirlo o traducirlo.</string>
+    <string name="glassx_ai_partner_language">Idioma de la otra persona: %1$s</string>
+    <string name="glassx_ai_reply_placeholder_1">Entendido, gracias.</string>
+    <string name="glassx_ai_reply_placeholder_2">Te respondo en un rato.</string>
+    <string name="glassx_ai_reply_q">Buena pregunta, lo reviso y te digo.</string>
+    <string name="glassx_ai_reply_ok">Genial, nos vemos.</string>
+    <string name="glassx_ai_reply_sorry">No hay problema.</string>
+    <string name="glassx_ai_reply_thanks">De nada.</string>
+    <string name="glassx_ai_settings">Ajustes del servicio</string>
+    <string name="glassx_ai_settings_hint">Compatible con OpenAI. Se guarda solo en este teléfono y solo se envía a tu servicio.</string>
+    <string name="glassx_ai_save">Guardar</string>
+    <string name="glassx_ai_working">Trabajando…</string>
+    <string name="glassx_ai_bad_response">El servicio no devolvió una respuesta válida.</string>
+    <string name="glassx_ai_error">Falló la petición: %1$s</string>
+    <string name="glassx_ai_http_error">El servicio respondió HTTP %1$d: %2$s</string>
+    <string name="glassx_ai_base">URL base</string>
+    <string name="glassx_ai_key">Clave de API</string>
+    <string name="glassx_ai_model">Modelo</string>
+    <string name="glassx_ai_too_short">Solo %1$d mensajes por ahora, es más rápido leerlos.</string>
+    <string name="chat_ai_translate_action">Traducir</string>
+    <string name="chat_ai_translate_failed">La traducción falló</string>
+    <string name="chat_ai_translate_less">Menos</string>
+    <string name="chat_ai_translate_more">Más</string>
+    <string name="chat_ai_translate_retry">Reintentar</string>
+    <string name="chat_ai_translate_working">Traduciendo…</string>
 </resources>
