@@ -2167,6 +2167,8 @@
     <string name="glassx_ai_needs_api">在下方配置 OpenAI 兼容接口后才有真正的 AI 结果。翻译和润色必须依赖它。</string>
     <string name="glassx_ai_no_draft">先在输入框里写点内容，才能润色或翻译。</string>
     <string name="glassx_ai_local">本地规则结果（未配置接口）。</string>
+    <string name="glassx_ai_active_model">使用 %1$s</string>
+    <string name="glassx_ai_local_only">仅本机</string>
     <string name="glassx_ai_error">请求失败：%1$s</string>
     <string name="glassx_ai_settings">接口设置</string>
     <string name="glassx_ai_settings_hint">OpenAI 兼容接口。只保存在本机，除了你填的接口不会发往别处。</string>

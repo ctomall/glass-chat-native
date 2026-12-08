@@ -26,6 +26,13 @@ object AppStrings {
         cached = null
     }
 
+    /** Test-only: forget the bound context so later tests fall back to plain strings. */
+    @androidx.annotation.VisibleForTesting
+    fun resetForTests() {
+        baseContext = null
+        cached = null
+    }
+
     fun localizedContext(): Context? {
         val base = baseContext ?: return null
         val key = LocaleHelper.getSavedLanguage(base) + "|" +

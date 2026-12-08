@@ -2310,6 +2310,8 @@
     <string name="glassx_ai_needs_api">Set up an OpenAI-compatible endpoint below for real AI results. Translation and polishing need it.</string>
     <string name="glassx_ai_no_draft">Type something in the composer to polish or translate it.</string>
     <string name="glassx_ai_local">On-device result (no endpoint configured).</string>
+    <string name="glassx_ai_active_model">Using %1$s</string>
+    <string name="glassx_ai_local_only">On-device only</string>
     <string name="glassx_ai_error">Request failed: %1$s</string>
     <string name="glassx_ai_settings">Endpoint settings</string>
     <string name="glassx_ai_settings_hint">OpenAI-compatible. Stored only on this phone and sent nowhere except your endpoint.</string>
