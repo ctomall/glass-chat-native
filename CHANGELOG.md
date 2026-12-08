@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.82] - 2026-12-08
+
+### Composer
+- A Polish chip appears once you have typed something, so polishing the draft is one tap.
 ## [0.2.81] - 2026-12-08
 
 ### AI assistant

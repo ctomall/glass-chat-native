@@ -8456,6 +8456,7 @@ fun ChatScreen(
                                         com.wa.beastclient.ui.components.ComposerAiChips(
 
                                             visible = showAiChips,
+                                            hasDraft = draftValue.text.isNotBlank(),
 
                                             onAction = { action ->
 

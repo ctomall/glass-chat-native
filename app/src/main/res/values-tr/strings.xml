@@ -2146,6 +2146,7 @@
     <string name="composer_ai_summary">Özetle</string>
     <string name="composer_ai_replies">Öner</string>
     <string name="composer_ai_translate">Çevir</string>
+    <string name="composer_ai_polish">Düzelt</string>
     <string name="odoo_thread_send">Gönder</string>
     <string name="odoo_chats_open">Odoo sohbetlerini aç</string>
     <string name="odoo_chats_loading">Yükleniyor…</string>
