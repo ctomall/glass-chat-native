@@ -321,9 +321,19 @@ fun OdooBridgeEntryCard(modifier: Modifier = Modifier) {
         }
     }
 }
-/** Just the host part of a module URL, for the settings row. */
+/**
+ * Host plus the first path segment, so a module mounted on a sub-path is still
+ * recognisable in the settings row.
+ */
 internal fun odooBaseHost(base: String): String {
     val trimmed = base.trim().trimEnd('/')
     if (trimmed.isEmpty()) return ""
-    return runCatching { java.net.URI(trimmed).host.orEmpty() }.getOrDefault("").ifBlank { trimmed }
+    val uri = runCatching { java.net.URI(trimmed) }.getOrNull()
+    val authority = uri?.authority
+    if (authority.isNullOrBlank()) return trimmed
+    val firstSegment = uri.path.orEmpty().trim('/')
+        .split('/')
+        .firstOrNull { it.isNotBlank() }
+        .orEmpty()
+    return if (firstSegment.isBlank()) authority else "$authority/$firstSegment"
 }

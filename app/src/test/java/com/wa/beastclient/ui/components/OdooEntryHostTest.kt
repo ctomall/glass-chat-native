@@ -35,7 +35,9 @@ class OdooEntryHostTest {
     fun hostIsTakenFromTheUrl() {
         assertEquals("erp.example.com", odooBaseHost("https://erp.example.com"))
         assertEquals("erp.example.com", odooBaseHost("https://erp.example.com/"))
-        assertEquals("10.0.0.5", odooBaseHost("http://10.0.0.5:8069"))
+        assertEquals("10.0.0.5:8069", odooBaseHost("http://10.0.0.5:8069"))
+        assertEquals("erp.example.com/odoo", odooBaseHost("https://erp.example.com/odoo"))
+        assertEquals("erp.example.com/odoo", odooBaseHost("https://erp.example.com/odoo/"))
         assertEquals("", odooBaseHost("   "))
     }
 
@@ -50,7 +52,7 @@ class OdooEntryHostTest {
         compose.setContent {
             WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
                 Surface(modifier = Modifier.fillMaxSize(), color = LocalWaColors.current.appSurface) {
-                    OdooBridgeEntryCard(modifier = Modifier.padding(16.dp).height(72.dp))
+                    OdooBridgeEntryCard(modifier = Modifier.padding(16.dp))
                 }
             }
         }
