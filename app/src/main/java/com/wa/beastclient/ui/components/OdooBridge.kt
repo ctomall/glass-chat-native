@@ -38,6 +38,8 @@ object OdooBridge {
         val unread: Int,
         val lastText: String = "",
         val lastTimestamp: Long = 0L,
+    /** Optional id of the first unread message, straight from the module. */
+    val unreadFrom: String = "",
     )
 
     data class Message(
@@ -214,6 +216,7 @@ object OdooBridge {
                     unread = item.optInt("unread", 0),
                     lastText = preview,
                     lastTimestamp = item.optLong("last_ts", item.optLong("timestamp", 0L)),
+            unreadFrom = item.optString("unread_from", item.optString("unreadFrom", "")),
                 )
             )
         }

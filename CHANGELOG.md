@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.79] - 2026-12-08
+
+### Odoo bridge
+- If the module says where unread starts, the New messages divider lands exactly there.
 ## [0.2.78] - 2026-12-08
 
 ### Odoo bridge

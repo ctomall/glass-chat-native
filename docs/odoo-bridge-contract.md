@@ -40,6 +40,10 @@ them is a one-line change per route.
 - `last_text` (or `last_message` / `preview`) fills the preview line.
 - `last_ts` (or `timestamp`) fills the time and drives the sort order.
 - Chats without `last_ts` stay reachable but sort at the bottom.
+- `unread_from` (or `unreadFrom`) is optional: the id of the first unread
+  message. When present and that message is loaded, the "New messages" divider
+  is drawn exactly there. Without it the app falls back to a local guess (the
+  first incoming message after your last outgoing one).
 
 ### GET /api/glassx/messages?chat=&lt;key&gt;&amp;since=&lt;id&gt;
 
@@ -107,9 +111,9 @@ tolerated (the app then makes a local id).
 
 These would need new routes or fields:
 
+- Sending read receipts back to the module: the app does not tell the module that
+  a chat was read.
 - Reactions, quotes and edits.
 - Media upload/download.
 - Message deletion.
 - Typing indicators or presence.
-- Server-side unread cursor (currently the divider is a local guess: the first
-  incoming message after your last outgoing one).
