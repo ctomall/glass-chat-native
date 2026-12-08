@@ -18,6 +18,8 @@ import androidx.compose.ui.test.onRoot
 
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 
@@ -605,6 +607,24 @@ class OdooBrowserTest {
         compose.waitUntil(4_000) {
             compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Jump to latest")).fetchSemanticsNodes().isEmpty()
         }
+    }
+
+    @Test
+    fun longPressingAMessageCopiesItsText() {
+        render(FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)))
+        compose.waitForIdle()
+        compose.onNodeWithText("Cliente SP").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Bom dia, chegou o pedido?").performTouchInput { longClick() }
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Copied").assertExists()
+        val clip = org.robolectric.RuntimeEnvironment.getApplication()
+            .getSystemService(android.content.ClipboardManager::class.java)
+            .primaryClip?.getItemAt(0)?.text?.toString()
+        org.junit.Assert.assertEquals("Bom dia, chegou o pedido?", clip)
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-message-copied.png")
     }
 
     @Test
