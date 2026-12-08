@@ -2141,6 +2141,7 @@
     <string name="composer_ai_translate">ترجمة</string>
     <string name="composer_ai_polish">تحسين</string>
     <string name="composer_ai_undo">تراجع</string>
+    <string name="composer_ai_replace">استبدال</string>
     <string name="odoo_thread_send">إرسال</string>
     <string name="odoo_chats_open">فتح محادثات Odoo</string>
     <string name="odoo_chats_loading">جارٍ التحميل…</string>

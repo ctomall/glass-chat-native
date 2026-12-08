@@ -252,6 +252,7 @@ import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Info
 
 import androidx.compose.material.icons.rounded.Keyboard
+import androidx.compose.material.icons.rounded.Translate
 
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 
@@ -2369,6 +2370,10 @@ fun ChatScreen(
     // Inline translate/polish keeps the previous text so it can be undone in one tap.
     var inlineAiOriginal by remember(chatJid) { mutableStateOf<String?>(null) }
     var inlineAiBusy by remember(chatJid) { mutableStateOf(false) }
+    // Anchored translate popover on the composer: preview, then Replace or Undo.
+    var inlineTranslateOpen by remember(chatJid) { mutableStateOf(false) }
+    var inlineTranslateBusy by remember(chatJid) { mutableStateOf(false) }
+    var inlineTranslateText by remember(chatJid) { mutableStateOf("") }
 
     val density = LocalDensity.current
 
@@ -8741,67 +8746,6 @@ fun ChatScreen(
 
                                                     )
 
-                                                }
-
-                                            }
-
-                                            IconButton(
-
-                                                enabled = canSendOutbound,
-
-                                                onClick = {
-
-                                                    if (showEmojiPicker) {
-
-                                                        holdDockForIme = true
-
-                                                        showEmojiPicker = false
-
-                                                        draftFocusRequester.requestFocus()
-
-                                                        keyboardController?.show()
-
-                                                    } else {
-
-                                                        showAttachTray = false
-
-                                                        holdDockForIme = false
-
-                                                        showEmojiPicker = true
-
-                                                        keyboardController?.hide()
-
-                                                    }
-
-                                                },
-
-                                                modifier = Modifier.size(34.dp)
-
-                                            ) {
-
-                                                if (showEmojiPicker) {
-
-                                                    Icon(
-
-                                                        imageVector = Icons.Rounded.Keyboard,
-
-                                                        contentDescription = stringResource(R.string.chat_switch_to_keyboard),
-
-                                                        tint = colors.brightGreen,
-
-                                                        modifier = Modifier.size(21.dp)
-
-                                                    )
-
-                                                } else {
-
-                                                    ComposerStickerIcon(
-
-                                                        tint = colors.textPrimary.copy(alpha = 0.86f),
-
-                                                        modifier = Modifier.size(21.dp)
-
-                                                    )
 
                                                 }
 
@@ -8819,6 +8763,119 @@ fun ChatScreen(
 
                                 val fabMotion = MaterialTheme.motionScheme
 
+                                            Box {
+                                                IconButton(
+                                                    enabled = draftValue.text.isNotBlank(),
+                                                    onClick = {
+                                                        if (draftValue.text.isBlank()) return@IconButton
+                                                        inlineTranslateOpen = true
+                                                        if (inlineTranslateText.isBlank() && !inlineTranslateBusy) {
+                                                            val source = draftValue.text
+                                                            inlineTranslateBusy = true
+                                                            scope.launch {
+                                                                val prefs = com.wa.beastclient.ui.components.GlassxAi.prefs(context)
+                                                                val target = com.wa.beastclient.ui.components.translationTargetFor(
+                                                                    appLanguageTag = com.wa.beastclient.ui.components.effectiveAppLanguage(context),
+                                                                    sourceTag = com.wa.beastclient.ui.components.LanguageGuess.detect(source)?.code.orEmpty(),
+                                                                )
+                                                                inlineTranslateText = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                                                    runCatching {
+                                                                        com.wa.beastclient.ui.components.GlassxAi.translateTo(prefs, source, target.promptLabel)
+                                                                    }.getOrDefault("")
+                                                                }
+                                                                inlineTranslateBusy = false
+                                                            }
+                                                        }
+                                                    },
+                                                    modifier = Modifier.size(34.dp),
+                                                ) {
+                                                    Icon(
+                                                        imageVector = Icons.Rounded.Translate,
+                                                        contentDescription = stringResource(R.string.chat_ai_translate_action),
+                                                        tint = if (draftValue.text.isNotBlank()) colors.brightGreen
+                                                        else colors.textSecondary.copy(alpha = 0.5f),
+                                                        modifier = Modifier.size(21.dp),
+                                                    )
+                                                }
+                                                androidx.compose.material3.DropdownMenu(
+                                                    expanded = inlineTranslateOpen,
+                                                    onDismissRequest = { inlineTranslateOpen = false },
+                                                ) {
+                                                    Column(
+                                                        modifier = Modifier
+                                                            .width(268.dp)
+                                                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                                                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                                                    ) {
+                                                        Text(
+                                                            stringResource(R.string.chat_ai_translate_action),
+                                                            color = colors.textSecondary,
+                                                            fontSize = WuppTextSize.Caption,
+                                                        )
+                                                        when {
+                                                            inlineTranslateBusy -> Row(
+                                                                verticalAlignment = Alignment.CenterVertically,
+                                                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                                            ) {
+                                                                CircularProgressIndicator(
+                                                                    Modifier.size(14.dp),
+                                                                    strokeWidth = 1.5.dp,
+                                                                    color = colors.brightGreen,
+                                                                )
+                                                                Text(
+                                                                    stringResource(R.string.chat_ai_translate_working),
+                                                                    color = colors.textSecondary,
+                                                                    fontSize = WuppTextSize.BodySmall,
+                                                                )
+                                                            }
+                                                            inlineTranslateText.isBlank() -> Text(
+                                                                stringResource(R.string.chat_ai_translate_failed),
+                                                                color = colors.textSecondary,
+                                                                fontSize = WuppTextSize.BodySmall,
+                                                            )
+                                                            else -> Text(
+                                                                inlineTranslateText,
+                                                                color = colors.textPrimary,
+                                                                fontSize = WuppTextSize.BodyLarge,
+                                                                maxLines = 6,
+                                                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                                            )
+                                                        }
+                                                        Row(
+                                                            modifier = Modifier.fillMaxWidth(),
+                                                            horizontalArrangement = Arrangement.End,
+                                                        ) {
+                                                            androidx.compose.material3.TextButton(onClick = {
+                                                                inlineTranslateOpen = false
+                                                            }) {
+                                                                Text(
+                                                                    stringResource(R.string.composer_ai_undo),
+                                                                    color = colors.textSecondary,
+                                                                    fontSize = WuppTextSize.BodySmall,
+                                                                )
+                                                            }
+                                                            androidx.compose.material3.TextButton(
+                                                                enabled = !inlineTranslateBusy && inlineTranslateText.isNotBlank(),
+                                                                onClick = {
+                                                                    val translated = inlineTranslateText
+                                                                    if (translated.isNotBlank()) {
+                                                                        draftValue = TextFieldValue(translated)
+                                                                        viewModel.saveChatDraft(chatJid, translated)
+                                                                        inlineAiOriginal = null
+                                                                    }
+                                                                    inlineTranslateOpen = false
+                                                                },
+                                                            ) {
+                                                                Text(
+                                                                    stringResource(R.string.composer_ai_replace),
+                                                                    color = colors.brightGreen,
+                                                                    fontSize = WuppTextSize.BodySmall,
+                                                                )
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
                                 AnimatedContent(
 
                                     targetState = hasDraftText,

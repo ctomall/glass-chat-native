@@ -2155,6 +2155,7 @@
     <string name="composer_ai_translate">Traducir</string>
     <string name="composer_ai_polish">Pulir</string>
     <string name="composer_ai_undo">Deshacer</string>
+    <string name="composer_ai_replace">Reemplazar</string>
     <string name="odoo_thread_send">Enviar</string>
     <string name="odoo_chats_open">Abrir chats de Odoo</string>
     <string name="odoo_chats_loading">Cargando…</string>
