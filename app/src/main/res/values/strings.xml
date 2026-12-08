@@ -7,6 +7,7 @@
     <string name="common_cancel">Cancel</string>
     <string name="odoo_message_copy">Copy</string>
     <string name="odoo_message_use">Use in reply</string>
+    <string name="odoo_sync_view">View in list</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Save</string>
     <string name="common_done">Done</string>

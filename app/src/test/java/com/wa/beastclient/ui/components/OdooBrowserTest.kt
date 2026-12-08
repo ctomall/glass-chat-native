@@ -230,6 +230,34 @@ class OdooBrowserTest {
 
 
     @Test
+    fun afterSyncingYouCanLeaveForTheList() {
+        var opened = 0
+        compose.setContent {
+            WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
+                androidx.compose.material3.Surface(
+                    modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+                    color = com.wa.beastclient.ui.theme.LocalWaColors.current.appSurface,
+                ) {
+                    OdooChatsScreen(
+                        repo = FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)),
+                        onBack = {},
+                        syncToLocal = { Result.success(OdooSync.SyncResult(chats = 2, messages = 5)) },
+                        onOpenLocalList = { opened++ },
+                    )
+                }
+            }
+        }
+
+        compose.onNodeWithText("View in list").assertDoesNotExist()
+        compose.onNodeWithText("Sync to phone").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("View in list").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-sync-view.png")
+
+        compose.onNodeWithText("View in list").performClick()
+        assertEquals(1, opened)
+    }
+
 
     fun syncButtonReportsTheCount() {
 
