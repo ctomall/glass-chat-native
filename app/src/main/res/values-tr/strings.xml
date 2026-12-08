@@ -9,6 +9,9 @@
     <string name="odoo_message_use">Yanıtta kullan</string>
     <string name="odoo_sync_view">Listede gör</string>
     <string name="odoo_send_retry">Yeniden dene</string>
+    <string name="odoo_not_connected">Henüz modül bağlı değil</string>
+    <string name="odoo_open_settings">Modül ayarlarını aç</string>
+    <string name="odoo_not_connected_hint">Sohbetleri görmek için Odoo modülünü bağla.</string>
     <string name="common_ok">Tamam</string>
     <string name="common_save">Kaydet</string>
     <string name="common_done">Bitti</string>

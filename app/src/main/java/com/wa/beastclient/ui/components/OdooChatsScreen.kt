@@ -61,6 +61,7 @@ fun OdooChatsScreen(
     onBack: () -> Unit,
     syncToLocal: (suspend () -> Result<OdooSync.SyncResult>)? = null,
     onOpenLocalList: () -> Unit = {},
+    configured: Boolean = true,
 ) {
     val colors = LocalWaColors.current
     val scope = rememberCoroutineScope()
@@ -243,6 +244,26 @@ fun OdooChatsScreen(
                     fontSize = WuppTextSize.BodySmall,
                     modifier = Modifier.padding(top = 10.dp).clickable { load() },
                 )
+            }
+            visibleChats.isEmpty() && !configured -> Column(
+                modifier = Modifier.fillMaxWidth().padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(
+                    appString(R.string.odoo_not_connected),
+                    color = colors.textPrimary,
+                    fontSize = WuppTextSize.BodyLarge,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Text(
+                    appString(R.string.odoo_not_connected_hint),
+                    color = colors.textSecondary,
+                    fontSize = WuppTextSize.BodySmall,
+                    modifier = Modifier.padding(top = 6.dp),
+                )
+                androidx.compose.material3.TextButton(onClick = onBack, modifier = Modifier.padding(top = 8.dp)) {
+                    Text(appString(R.string.odoo_open_settings), color = colors.brightGreen, fontSize = WuppTextSize.BodySmall)
+                }
             }
             visibleChats.isEmpty() -> CenterBox {
                 Text(appString(R.string.odoo_chats_empty), color = colors.textSecondary, fontSize = WuppTextSize.BodySmall)
