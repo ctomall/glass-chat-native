@@ -156,7 +156,11 @@ fun OdooThreadScreen(
             verticalAlignment = Alignment.Top,
         ) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, tint = colors.textPrimary)
+                Icon(
+                Icons.AutoMirrored.Rounded.ArrowBack,
+                contentDescription = appString(R.string.odoo_back),
+                tint = colors.textPrimary,
+            )
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text(chat.name.ifBlank { chat.key }, color = colors.textPrimary, fontSize = WuppTextSize.TitleLarge, fontWeight = FontWeight.SemiBold)

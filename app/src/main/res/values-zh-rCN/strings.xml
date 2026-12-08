@@ -2125,6 +2125,7 @@
     <string name="odoo_settings_clear">清除 Odoo 配置</string>
     <string name="odoo_settings_entry_configured">已配置 · Odoo</string>
     <string name="odoo_settings_entry_host">已连接 %1$s</string>
+    <string name="odoo_back">返回</string>
     <string name="ai_settings_section_connection">连接</string>
     <string name="ai_settings_model_label">模型</string>
     <string name="ai_settings_models_title">选择模型</string>

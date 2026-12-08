@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.78] - 2026-12-08
+
+### Odoo bridge
+- Opening a chat clears its unread badge, and the back arrows are labelled for screen readers.
 ## [0.2.77] - 2026-12-08
 
 ### Odoo bridge

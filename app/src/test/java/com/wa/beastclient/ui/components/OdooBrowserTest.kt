@@ -230,6 +230,24 @@ class OdooBrowserTest {
 
 
     @Test
+    fun openingAThreadClearsItsUnreadBadge() {
+        render(FakeRepo(Result.success(sampleChats), Result.success(sampleMessages)))
+        compose.waitForIdle()
+
+        // The sample chat has 2 unread messages.
+        compose.onNodeWithText("2").assertExists()
+        compose.onNodeWithText("Cliente SP").performClick()
+        compose.waitForIdle()
+        // In the thread now; the list is gone.
+
+        // Back to the list: the badge is gone.
+        compose.onNodeWithContentDescription("Back").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("2").assertDoesNotExist()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-read-cleared.png")
+    }
+
+    @Test
     fun endToEndSyncOpenSendKeepsTheThreadConsistent() {
         compose.setContent {
             WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
