@@ -16,7 +16,10 @@ import androidx.compose.ui.test.onNodeWithText
 
 import androidx.compose.ui.test.onRoot
 
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 
 
 
@@ -524,6 +527,32 @@ class OdooBrowserTest {
         assertEquals("m3", unreadDividerMessageId(msgs))
         assertEquals(null, unreadDividerMessageId(msgs.take(2)))
         assertEquals(null, unreadDividerMessageId(msgs.filter { !it.fromMe }))
+    }
+
+    @Test
+    fun groupHeadingStaysPinnedWhileScrolling() {
+        val now = System.currentTimeMillis()
+        val chats = (1..12).map { n ->
+            OdooBridge.Chat(
+                "chat$n@s.whatsapp.net",
+                "Contato $n",
+                0,
+                lastText = "ultima mensagem $n",
+                lastTimestamp = if (n <= 6) now - n * 60_000L else now - (n + 20) * 86_400_000L,
+            )
+        }
+        render(FakeRepo(Result.success(chats), Result.success(sampleMessages)))
+        compose.waitForIdle()
+
+        val headerBefore = compose.onNodeWithText("Earlier", substring = true)
+            .fetchSemanticsNode().boundsInRoot.top
+        compose.onNode(hasScrollAction()).performScrollToNode(androidx.compose.ui.test.hasText("Contato 12", substring = true))
+        compose.waitForIdle()
+        // Sticky: the heading clamps near the top instead of scrolling off with its chats.
+        val headerAfter = compose.onNodeWithText("Earlier", substring = true)
+            .fetchSemanticsNode().boundsInRoot.top
+        org.junit.Assert.assertTrue("expected sticky header to move up: $headerBefore -> $headerAfter", headerAfter < headerBefore)
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/odoo-chats-sticky.png")
     }
 
     @Test
