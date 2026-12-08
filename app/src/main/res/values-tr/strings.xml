@@ -2219,6 +2219,7 @@
     <string name="glassx_ai_too_short">Şu an yalnızca %1$d mesaj var, okumak daha hızlı.</string>
     <string name="chat_ai_translate_action">Çevir</string>
     <string name="chat_ai_translate_failed">Çeviri başarısız</string>
+    <string name="chat_ai_translate_into">%1$s diline çevrildi</string>
     <string name="chat_ai_translate_less">Daha az</string>
     <string name="chat_ai_translate_more">Daha fazla</string>
     <string name="chat_ai_translate_retry">Yeniden dene</string>

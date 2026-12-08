@@ -2224,6 +2224,7 @@
     <string name="glassx_ai_too_short">Solo %1$d mensajes por ahora, es más rápido leerlos.</string>
     <string name="chat_ai_translate_action">Traducir</string>
     <string name="chat_ai_translate_failed">La traducción falló</string>
+    <string name="chat_ai_translate_into">Traducido a %1$s</string>
     <string name="chat_ai_translate_less">Menos</string>
     <string name="chat_ai_translate_more">Más</string>
     <string name="chat_ai_translate_retry">Reintentar</string>

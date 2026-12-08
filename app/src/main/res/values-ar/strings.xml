@@ -2210,6 +2210,7 @@
     <string name="glassx_ai_too_short">لا يوجد سوى %1$d رسالة حتى الآن، قراءتها أسرع.</string>
     <string name="chat_ai_translate_action">ترجمة</string>
     <string name="chat_ai_translate_failed">فشلت الترجمة</string>
+    <string name="chat_ai_translate_into">تمت الترجمة إلى %1$s</string>
     <string name="chat_ai_translate_less">أقل</string>
     <string name="chat_ai_translate_more">المزيد</string>
     <string name="chat_ai_translate_retry">إعادة المحاولة</string>

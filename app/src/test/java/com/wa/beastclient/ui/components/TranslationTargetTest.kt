@@ -1,0 +1,36 @@
+package com.wa.beastclient.ui.components
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+/** Translation targets follow the app language instead of a fixed pair. */
+class TranslationTargetTest {
+
+    @Test
+    fun fallsBackToTheAppLanguage() {
+        assertEquals("中文", translationTargetFor("zh-CN", "pt").displayLabel)
+        assertEquals("Português", translationTargetFor("pt-BR", "en").displayLabel)
+        assertEquals("Türkçe", translationTargetFor("tr", "en").displayLabel)
+    }
+
+    @Test
+    fun swapsAwayWhenTheMessageIsAlreadyInTheAppLanguage() {
+        // Chinese app reading a Chinese message: translate to English instead.
+        assertEquals("English", translationTargetFor("zh", "zh").displayLabel)
+        // English app reading an English message: go to Chinese.
+        assertEquals("中文", translationTargetFor("en-US", "en").displayLabel)
+    }
+
+    @Test
+    fun unknownLanguagesStillGetAReadableLabel() {
+        val target = translationTargetFor("xx", "")
+        assertEquals("Xx", target.displayLabel)
+        assertEquals("Xx", target.promptLabel)
+    }
+
+    @Test
+    fun thePromptLabelIsTheEnglishName() {
+        assertEquals("Simplified Chinese", translationTargetFor("zh", "en").promptLabel)
+        assertEquals("Portuguese", translationTargetFor("pt", "en").promptLabel)
+    }
+}

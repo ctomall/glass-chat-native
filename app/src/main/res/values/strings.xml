@@ -2305,6 +2305,7 @@
     <string name="chat_ai_translate_action">Translate</string>
     <string name="chat_ai_translate_working">Translating…</string>
     <string name="chat_ai_translate_failed">Translation failed</string>
+    <string name="chat_ai_translate_into">Translated to %1$s</string>
     <string name="chat_ai_translate_retry">Retry</string>
     <string name="chat_ai_translate_more">More</string>
     <string name="chat_ai_translate_less">Less</string>
