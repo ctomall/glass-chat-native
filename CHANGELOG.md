@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.65] - 2026-12-08
+
+### Odoo bridge
+- The day headings stay pinned at the top while the chat list scrolls.
 ## [0.2.64] - 2026-12-07
 
 ### Odoo bridge

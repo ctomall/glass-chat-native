@@ -254,10 +254,15 @@ fun OdooChatsScreen(
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                items(groupOdooChatsByDay(visibleChats), key = { it.key }) { entry ->
+                // Sticky headings keep the current bucket visible while scrolling.
+                for (entry in groupOdooChatsByDay(visibleChats)) {
                     when (entry) {
-                        is OdooChatGroup.Header -> ChatGroupHeader(entry.label, colors)
-                        is OdooChatGroup.Row -> ChatRow(entry.chat, colors) { openChat = entry.chat }
+                        is OdooChatGroup.Header -> stickyHeader(key = entry.key) {
+                            ChatGroupHeader(entry.label, colors)
+                        }
+                        is OdooChatGroup.Row -> item(key = entry.key) {
+                            ChatRow(entry.chat, colors) { openChat = entry.chat }
+                        }
                     }
                 }
             }
