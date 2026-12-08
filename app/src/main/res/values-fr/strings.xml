@@ -4,6 +4,8 @@
     <string name="channel_realtime_desc">Maintient la session chiffrée de l’appareil associé et le coffre local de médias</string>
     <!-- Common -->
     <string name="common_cancel">Annuler</string>
+    <string name="odoo_message_copy">Copier</string>
+    <string name="odoo_message_use">Utiliser en réponse</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Enregistrer</string>
     <string name="common_done">OK</string>

@@ -4,6 +4,8 @@
     <string name="channel_realtime_desc">Mantiene la sesión cifrada de dispositivo vinculado y la bóveda local de archivos</string>
     <!-- Common -->
     <string name="common_cancel">Cancelar</string>
+    <string name="odoo_message_copy">Copiar</string>
+    <string name="odoo_message_use">Usar en la respuesta</string>
     <string name="common_ok">Aceptar</string>
     <string name="common_save">Guardar</string>
     <string name="common_done">Listo</string>

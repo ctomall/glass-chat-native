@@ -3,6 +3,8 @@
     <string name="channel_realtime_name">مزامنة GlassX الفورية</string>
     <string name="channel_realtime_desc">تحافظ على جلسة الجهاز المرتبط المشفرة وخزنة الوسائط المحلية</string>
     <string name="common_cancel">إلغاء</string>
+    <string name="odoo_message_copy">نسخ</string>
+    <string name="odoo_message_use">استخدام في الرد</string>
     <string name="common_ok">موافق</string>
     <string name="common_save">حفظ</string>
     <string name="common_done">تم</string>
