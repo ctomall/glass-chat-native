@@ -2109,6 +2109,7 @@
     <string name="composer_ai_replies">建议</string>
     <string name="composer_ai_translate">翻译</string>
     <string name="composer_ai_polish">润色</string>
+    <string name="composer_ai_undo">撤销</string>
     <string name="odoo_thread_send">发送</string>
     <string name="odoo_chats_open">打开 Odoo 会话</string>
     <string name="odoo_chats_loading">加载中…</string>

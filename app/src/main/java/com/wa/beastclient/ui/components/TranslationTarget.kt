@@ -60,3 +60,9 @@ internal fun effectiveAppLanguage(context: android.content.Context): String {
         saved
     }
 }
+/**
+ * Translate and Polish act on the draft, so tapping them should rewrite the
+ * composer in place instead of opening the whole assistant sheet.
+ */
+internal fun runsInlineFor(action: ComposerAiAction, text: String): Boolean =
+    text.isNotBlank() && (action == ComposerAiAction.TRANSLATE || action == ComposerAiAction.POLISH)

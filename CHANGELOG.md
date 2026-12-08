@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.89] - 2026-12-09
+
+### AI assistant
+- The Translate and Polish chips now rewrite the draft in place instead of opening the assistant panel, with a one-tap Undo.
 ## [0.2.88] - 2026-12-08
 
 ### AI assistant

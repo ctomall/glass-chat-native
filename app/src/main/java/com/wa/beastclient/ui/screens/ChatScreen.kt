@@ -2366,6 +2366,9 @@ fun ChatScreen(
     val draftFocused by draftInteractionSource.collectIsFocusedAsState()
     // Chip row follows the composer: visible while writing, hidden when idle.
     val showAiChips = draftFocused || draftValue.text.isNotBlank()
+    // Inline translate/polish keeps the previous text so it can be undone in one tap.
+    var inlineAiOriginal by remember(chatJid) { mutableStateOf<String?>(null) }
+    var inlineAiBusy by remember(chatJid) { mutableStateOf(false) }
 
     val density = LocalDensity.current
 
@@ -8453,6 +8456,21 @@ fun ChatScreen(
 
                                         // AI chips follow the composer row (added for the expandable composer).
 
+                                        // Undo the inline translate/polish, keeping the original text.
+                                        inlineAiOriginal?.let { original ->
+                                            Text(
+                                                appString(R.string.composer_ai_undo),
+                                                color = colors.brightGreen,
+                                                fontSize = WuppTextSize.Caption,
+                                                modifier = Modifier
+                                                    .padding(start = 14.dp, bottom = 2.dp)
+                                                    .clickable {
+                                                        draftValue = TextFieldValue(original)
+                                                        viewModel.saveChatDraft(chatJid, original)
+                                                        inlineAiOriginal = null
+                                                    },
+                                            )
+                                        }
                                         com.wa.beastclient.ui.components.ComposerAiChips(
 
                                             visible = showAiChips,
@@ -8463,6 +8481,34 @@ fun ChatScreen(
 
                                             onAction = { action ->
 
+                                        val text = draftValue.text
+                                        val inline = com.wa.beastclient.ui.components.runsInlineFor(action, text)
+                                        if (inline) {
+                                            inlineAiBusy = true
+                                            val prefs = com.wa.beastclient.ui.components.GlassxAi.prefs(context)
+                                            scope.launch {
+                                                val result = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                                    runCatching {
+                                                        if (action == com.wa.beastclient.ui.components.ComposerAiAction.POLISH) {
+                                                            com.wa.beastclient.ui.components.GlassxAi.polish(prefs, text)
+                                                        } else {
+                                                            val target = com.wa.beastclient.ui.components.translationTargetFor(
+                                                                appLanguageTag = com.wa.beastclient.ui.components.effectiveAppLanguage(context),
+                                                                sourceTag = com.wa.beastclient.ui.components.LanguageGuess.detect(text)?.code.orEmpty(),
+                                                            )
+                                                            com.wa.beastclient.ui.components.GlassxAi.translateTo(prefs, text, target.promptLabel)
+                                                        }
+                                                    }.getOrNull()
+                                                }
+                                                inlineAiBusy = false
+                                                if (!result.isNullOrBlank()) {
+                                                    inlineAiOriginal = text
+                                                    draftValue = TextFieldValue(result)
+                                                    viewModel.saveChatDraft(chatJid, result)
+                                                }
+                                            }
+                                            return@ComposerAiChips
+                                        }
                                                 aiInitialAction = action
 
                                                 showAiSheet = true
