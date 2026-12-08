@@ -184,6 +184,7 @@ fun ComposerAiChips(
     visible: Boolean,
     onAction: (ComposerAiAction) -> Unit,
     hasDraft: Boolean = false,
+    configured: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalWaColors.current
@@ -203,11 +204,14 @@ fun ComposerAiChips(
             AiChip(appString(R.string.composer_ai_replies), Icons.Rounded.AutoAwesome, colors.brightGreen) {
                 onAction(ComposerAiAction.REPLIES)
             }
-            AiChip(appString(R.string.composer_ai_translate), Icons.Rounded.Translate, colors.brightGreen) {
-                onAction(ComposerAiAction.TRANSLATE)
+            // Translate and Polish need the endpoint; the other two work on the phone.
+            if (configured) {
+                AiChip(appString(R.string.composer_ai_translate), Icons.Rounded.Translate, colors.brightGreen) {
+                    onAction(ComposerAiAction.TRANSLATE)
+                }
             }
             // Polish only makes sense when there is something to polish.
-            if (hasDraft) {
+            if (hasDraft && configured) {
                 AiChip(appString(R.string.composer_ai_polish), Icons.Rounded.AutoAwesome, colors.brightGreen) {
                     onAction(ComposerAiAction.POLISH)
                 }

@@ -8457,6 +8457,9 @@ fun ChatScreen(
 
                                             visible = showAiChips,
                                             hasDraft = draftValue.text.isNotBlank(),
+                                            configured = com.wa.beastclient.ui.components.GlassxAi.configured(
+                                                com.wa.beastclient.ui.components.GlassxAi.prefs(context),
+                                            ),
 
                                             onAction = { action ->
 

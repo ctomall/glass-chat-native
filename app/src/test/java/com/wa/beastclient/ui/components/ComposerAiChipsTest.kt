@@ -140,4 +140,23 @@ class ComposerAiChipsTest {
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/composer-chips-polish.png")
     }
 
+
+    @Test
+    fun withoutAnEndpointOnlyTheOnDeviceChipsShow() {
+        compose.setContent {
+            WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
+                androidx.compose.material3.Surface(color = LocalWaColors.current.appSurface) {
+                    androidx.compose.foundation.layout.Column {
+                        ComposerAiChips(visible = true, onAction = {}, hasDraft = true, configured = false)
+                    }
+                }
+            }
+        }
+
+        compose.onNodeWithText("Summarise").assertExists()
+        compose.onNodeWithText("Suggest").assertExists()
+        compose.onNodeWithText("Translate").assertDoesNotExist()
+        compose.onNodeWithText("Polish").assertDoesNotExist()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/composer-chips-local-only.png")
+    }
 }
