@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.93] - 2026-12-09
+
+### Composer
+- The translate panel now docks under the composer with the same look and motion as the attachment tray.
 ## [0.2.92] - 2026-12-09
 
 ### Composer
