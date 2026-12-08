@@ -2169,6 +2169,7 @@
     <string name="odoo_settings_cleared">Réglages Odoo effacés</string>
     <string name="odoo_settings_clear">Effacer les réglages Odoo</string>
     <string name="odoo_settings_entry_configured">Configuré · Odoo</string>
+    <string name="odoo_settings_entry_host">Connecté à %1$s</string>
     <plurals name="odoo_sync_chats">
         <item quantity="one">1 discussion</item>
         <item quantity="other">%1$d discussions</item>

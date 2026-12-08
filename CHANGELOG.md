@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.76] - 2026-12-08
+
+### Odoo bridge
+- The settings row says which module you are connected to.
 ## [0.2.75] - 2026-12-08
 
 ### AI assistant

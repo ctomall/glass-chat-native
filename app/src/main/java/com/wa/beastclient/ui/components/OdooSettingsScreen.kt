@@ -274,6 +274,7 @@ fun OdooBridgeEntryCard(modifier: Modifier = Modifier) {
     val prefs = remember { OdooBridge.prefs(context) }
     var open by remember { mutableStateOf(false) }
     var configured by remember { mutableStateOf(OdooBridge.config(prefs).configured) }
+    var host by remember { mutableStateOf(odooBaseHost(OdooBridge.config(prefs).base)) }
 
     if (open) {
         androidx.compose.ui.window.Dialog(
@@ -281,7 +282,11 @@ fun OdooBridgeEntryCard(modifier: Modifier = Modifier) {
             properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
         ) {
             Surface(modifier = Modifier.fillMaxSize(), color = colors.appSurface) {
-                OdooSettingsScreen(onBack = { open = false; configured = OdooBridge.config(prefs).configured })
+                OdooSettingsScreen(onBack = {
+                    open = false
+                    configured = OdooBridge.config(prefs).configured
+                    host = odooBaseHost(OdooBridge.config(prefs).base)
+                })
             }
         }
     }
@@ -301,12 +306,24 @@ fun OdooBridgeEntryCard(modifier: Modifier = Modifier) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(appString(R.string.odoo_settings_title), color = colors.textPrimary, fontSize = WuppTextSize.BodyLarge)
                 Text(
-                    if (configured) appString(R.string.odoo_settings_entry_configured) else appString(R.string.odoo_settings_intro),
+                    when {
+                        !configured -> appString(R.string.odoo_settings_intro)
+                        host.isNotBlank() -> appString(R.string.odoo_settings_entry_host, host)
+                        else -> appString(R.string.odoo_settings_entry_configured)
+                    },
                     color = colors.textSecondary,
                     fontSize = WuppTextSize.Caption,
+                    maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 )
             }
             Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = colors.textSecondary, modifier = Modifier.size(18.dp))
         }
     }
+}
+/** Just the host part of a module URL, for the settings row. */
+internal fun odooBaseHost(base: String): String {
+    val trimmed = base.trim().trimEnd('/')
+    if (trimmed.isEmpty()) return ""
+    return runCatching { java.net.URI(trimmed).host.orEmpty() }.getOrDefault("").ifBlank { trimmed }
 }

@@ -2155,6 +2155,7 @@
     <string name="odoo_settings_cleared">تم مسح إعدادات Odoo</string>
     <string name="odoo_settings_clear">مسح إعدادات Odoo</string>
     <string name="odoo_settings_entry_configured">تم الإعداد · Odoo</string>
+    <string name="odoo_settings_entry_host">متصل بـ %1$s</string>
     <plurals name="odoo_sync_chats">
         <item quantity="one">محادثة واحدة</item>
         <item quantity="other">%1$d محادثة</item>
