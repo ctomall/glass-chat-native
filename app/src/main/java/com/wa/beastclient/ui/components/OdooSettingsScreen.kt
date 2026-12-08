@@ -223,6 +223,11 @@ fun OdooSettingsScreen(
                 OdooChatsScreen(
                     repo = OdooBridgeRepository(prefs),
                     onBack = { browsing = false },
+                    // After a sync the user can leave the module browser in one tap.
+                    onOpenLocalList = {
+                        browsing = false
+                        onBack()
+                    },
                     syncToLocal = {
                         OdooSync.sync(
                             db = OdooSync.dao(context),

@@ -76,6 +76,7 @@ fun OdooChatsScreen(
     repo: OdooRepository,
     onBack: () -> Unit,
     syncToLocal: (suspend () -> Result<OdooSync.SyncResult>)? = null,
+    onOpenLocalList: () -> Unit = {},
 ) {
     val colors = LocalWaColors.current
     val scope = rememberCoroutineScope()
@@ -85,6 +86,7 @@ fun OdooChatsScreen(
     var query by remember { mutableStateOf("") }
     var unreadOnly by remember { mutableStateOf(false) }
     var refreshedAt by remember { mutableStateOf("") }
+    var syncedSomething by remember { mutableStateOf(false) }
     var refreshing by remember { mutableStateOf(false) }
     var syncing by remember { mutableStateOf(false) }
     var syncStatus by remember { mutableStateOf<String?>(null) }
@@ -98,6 +100,7 @@ fun OdooChatsScreen(
             job().fold(
                 onSuccess = { result ->
                     syncStatus = buildString {
+                        syncedSomething = true
                         append(
                             appString(
                                 R.string.odoo_sync_done_full,
@@ -199,6 +202,16 @@ fun OdooChatsScreen(
                     CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 1.5.dp, color = colors.brightGreen)
                 }
                 syncStatus?.let { Text(it, color = colors.textSecondary, fontSize = WuppTextSize.Caption) }
+                if (syncedSomething) {
+                    androidx.compose.material3.TextButton(onClick = onOpenLocalList) {
+                        Text(
+                            appString(R.string.odoo_sync_view),
+                            color = colors.brightGreen,
+                            fontSize = WuppTextSize.Caption,
+                            fontWeight = FontWeight.Medium,
+                        )
+                    }
+                }
             }
         }
 

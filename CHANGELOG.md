@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.69] - 2026-12-08
+
+### Odoo bridge
+- After a sync a View in list action appears, so you can leave the module browser in one tap.
 ## [0.2.68] - 2026-12-08
 
 ### Odoo bridge

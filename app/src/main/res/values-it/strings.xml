@@ -6,6 +6,7 @@
     <string name="common_cancel">Annulla</string>
     <string name="odoo_message_copy">Copia</string>
     <string name="odoo_message_use">Usa nella risposta</string>
+    <string name="odoo_sync_view">Vedi nella lista</string>
     <string name="common_ok">OK</string>
     <string name="common_save">Salva</string>
     <string name="common_done">Fatto</string>
