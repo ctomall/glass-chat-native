@@ -66,3 +66,26 @@ internal fun effectiveAppLanguage(context: android.content.Context): String {
  */
 internal fun runsInlineFor(action: ComposerAiAction, text: String): Boolean =
     text.isNotBlank() && (action == ComposerAiAction.TRANSLATE || action == ComposerAiAction.POLISH)
+/** The app language as a bare code (zh, en, pt...), for comparisons. */
+internal fun appLanguageCode(tag: String): String = base(tag).ifBlank { "en" }
+
+/**
+ * The composer writes messages for the other person, so its translation should
+ * land in their language, not in the app's own language. Falls back to the
+ * opposite of the draft's language when the chat gives no confident hint.
+ */
+internal fun sendingTargetFor(appLanguageTag: String, draftTag: String, partnerTag: String): TranslationTarget {
+    val app = appLanguageCode(appLanguageTag)
+    val draft = base(draftTag)
+    val partner = base(partnerTag)
+    val target = when {
+        partner.isNotBlank() && partner != draft -> partner
+        draft == "zh" -> "en"
+        draft == "en" -> "zh"
+        draft.isNotBlank() && draft != "en" -> "en"
+        else -> "en"
+    }
+    val (prompt, display) = knownLanguages[target]
+        ?: target.replaceFirstChar { it.uppercase(Locale.ROOT) }.let { it to it }
+    return TranslationTarget(promptLabel = prompt, displayLabel = display)
+}

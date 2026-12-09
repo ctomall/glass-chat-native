@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.96] - 2026-12-09
+
+### AI translation
+- Composer translation now goes to the other person's language (Detected from the chat) instead of always landing in your own Chinese.
 ## [0.2.95] - 2026-12-09
 
 ### Composer
