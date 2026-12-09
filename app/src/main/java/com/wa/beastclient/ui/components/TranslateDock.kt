@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -46,6 +47,7 @@ fun TranslateDock(
     onUndo: () -> Unit,
     onReplace: () -> Unit,
     modifier: Modifier = Modifier,
+    fillHeight: Boolean = false,
 ) {
     val colors = LocalWaColors.current
     val sheetBg = if (colors.isDark) Color(0xFF0A0C0E) else colors.appSurface
@@ -54,7 +56,7 @@ fun TranslateDock(
 
     Column(
         modifier = modifier
-            .fillMaxWidth()
+            .then(if (fillHeight) Modifier.fillMaxSize() else Modifier.fillMaxWidth())
             .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
             .background(sheetBg)
             .padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 12.dp),
@@ -83,10 +85,10 @@ fun TranslateDock(
 
         Box(
             modifier = Modifier
+                .then(if (fillHeight) Modifier.weight(1f) else Modifier.heightIn(min = 64.dp, max = 200.dp))
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(WuppRadius.Medium))
                 .background(tileBg)
-                .heightIn(min = 64.dp, max = 200.dp)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 12.dp, vertical = 10.dp),
         ) {

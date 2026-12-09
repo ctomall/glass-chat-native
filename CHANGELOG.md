@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.98] - 2026-12-09
+
+### Composer
+- Tapping the Translate button opens a drawer in the same keyboard-height slot as the attachment tray, with the preview filling it and Undo/Replace pinned at the bottom.
 ## [0.2.97] - 2026-12-09
 
 ### Composer
