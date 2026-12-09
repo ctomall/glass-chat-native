@@ -2,6 +2,7 @@ package com.wa.beastclient.ui.components
 
 import android.app.Application
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
@@ -94,5 +95,32 @@ class TranslateDockTest {
 
         compose.onNodeWithText("Translating…").assertExists()
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/translate-dock-busy.png")
+    }
+
+    @Test
+    fun fillsTheKeyboardHeightSlot() {
+        compose.setContent {
+            WuppTheme(assetManager = RuntimeEnvironment.getApplication().assets) {
+                Surface(modifier = Modifier.fillMaxSize(), color = LocalWaColors.current.appSurface) {
+                    androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
+                        TranslateDock(
+                            targetLabel = "English",
+                            preview = "Hello, has the order arrived? The mold takes about 30 days, so the earlier we confirm it the better.",
+                            busy = false,
+                            failed = false,
+                            onUndo = {},
+                            onReplace = {},
+                            modifier = Modifier
+                                .align(androidx.compose.ui.Alignment.BottomCenter)
+                                .height(420.dp),
+                            fillHeight = true,
+                        )
+                    }
+                }
+            }
+        }
+
+        compose.onNodeWithText("Undo").assertExists()
+        compose.onRoot().captureRoboImage("build/outputs/roborazzi/translate-dock-full.png")
     }
 }

@@ -9037,24 +9037,6 @@ fun ChatScreen(
                 }
 
 
-                                        // Translate peek: docked like the attachment tray.
-                                        com.wa.beastclient.ui.components.TranslateDock(
-                                            targetLabel = inlineTranslateTarget,
-                                            preview = inlineTranslateText,
-                                            busy = inlineTranslateBusy,
-                                            failed = !inlineTranslateBusy && inlineTranslateText.isBlank(),
-                                            onUndo = { inlineTranslateOpen = false },
-                                            onReplace = {
-                                                val translated = inlineTranslateText
-                                                if (translated.isNotBlank()) {
-                                                    draftValue = TextFieldValue(translated)
-                                                    viewModel.saveChatDraft(chatJid, translated)
-                                                    inlineAiOriginal = null
-                                                }
-                                                inlineTranslateOpen = false
-                                            },
-                                            modifier = Modifier.fillMaxWidth(),
-                                        )
                 // Sleek Dark Attachment Sheet docked directly beneath the composer
 
                 val trayMotion = MaterialTheme.motionScheme
@@ -9409,7 +9391,7 @@ fun ChatScreen(
 
                 val desiredDockDp = if (isDockExpanded) expandedDockDp else standardDockDp
 
-                val targetDockDp = if (showEmojiPicker || holdDockForIme) {
+        val targetDockDp = if (showEmojiPicker || inlineTranslateOpen || holdDockForIme) {
 
                     (desiredDockDp - imeExclusiveDp).coerceAtLeast(0.dp)
 
@@ -9433,7 +9415,7 @@ fun ChatScreen(
 
                 )
 
-                if (showEmojiPicker || animatedDockDp > 0.dp) {
+        if (showEmojiPicker || inlineTranslateOpen || animatedDockDp > 0.dp) {
 
                     Box(
 
@@ -9447,7 +9429,25 @@ fun ChatScreen(
 
                     ) {
 
-                        if (showEmojiPicker) {
+                if (inlineTranslateOpen) {
+                    com.wa.beastclient.ui.components.TranslateDock(
+                        targetLabel = inlineTranslateTarget,
+                        preview = inlineTranslateText,
+                        busy = inlineTranslateBusy,
+                        failed = !inlineTranslateBusy && inlineTranslateText.isBlank(),
+                        onUndo = { inlineTranslateOpen = false },
+                        onReplace = {
+                            val translated = inlineTranslateText
+                            if (translated.isNotBlank()) {
+                                draftValue = TextFieldValue(translated)
+                                viewModel.saveChatDraft(chatJid, translated)
+                                inlineAiOriginal = null
+                            }
+                            inlineTranslateOpen = false
+                        },
+                        fillHeight = true,
+                    )
+                } else if (showEmojiPicker) {
 
                             ChatEmojiPickerDock(
 
