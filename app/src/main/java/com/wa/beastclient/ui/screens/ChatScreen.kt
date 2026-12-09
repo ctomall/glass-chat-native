@@ -9037,90 +9037,24 @@ fun ChatScreen(
                 }
 
 
-
-                                        // Translate peek: docked exactly like the attachment tray below.
-                                        androidx.compose.animation.AnimatedVisibility(
-                                            visible = inlineTranslateOpen,
-                                            enter = fadeIn() + expandVertically(),
-                                            exit = fadeOut() + shrinkVertically(),
-                                        ) {
-                                            val translateSheetBg = if (colors.isDark) Color(0xFF0A0C0E) else colors.appSurface
-                                            Column(
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .background(translateSheetBg)
-                                                    .padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 14.dp),
-                                                verticalArrangement = Arrangement.spacedBy(10.dp),
-                                            ) {
-                                                Text(
-                                                    stringResource(R.string.chat_ai_translate_action),
-                                                    color = if (colors.isDark) Color(0xFFB8C0C7) else colors.textSecondary,
-                                                    fontSize = WuppTextSize.Caption,
-                                                )
-                                                when {
-                                                    inlineTranslateBusy -> Row(
-                                                        verticalAlignment = Alignment.CenterVertically,
-                                                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                                    ) {
-                                                        CircularProgressIndicator(
-                                                            Modifier.size(16.dp),
-                                                            strokeWidth = 1.5.dp,
-                                                            color = colors.brightGreen,
-                                                        )
-                                                        Text(
-                                                            stringResource(R.string.chat_ai_translate_working),
-                                                            color = colors.textSecondary,
-                                                            fontSize = WuppTextSize.BodySmall,
-                                                        )
-                                                    }
-                                                    inlineTranslateText.isBlank() -> Text(
-                                                        stringResource(R.string.chat_ai_translate_failed),
-                                                        color = colors.textSecondary,
-                                                        fontSize = WuppTextSize.BodySmall,
-                                                    )
-                                                    else -> Text(
-                                                        inlineTranslateText,
-                                                        color = colors.textPrimary,
-                                                        fontSize = WuppTextSize.BodyLarge,
-                                                        maxLines = 8,
-                                                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                                                    )
+                                        // Translate peek: docked like the attachment tray.
+                                        com.wa.beastclient.ui.components.TranslateDock(
+                                            targetLabel = inlineTranslateTarget,
+                                            preview = inlineTranslateText,
+                                            busy = inlineTranslateBusy,
+                                            failed = !inlineTranslateBusy && inlineTranslateText.isBlank(),
+                                            onUndo = { inlineTranslateOpen = false },
+                                            onReplace = {
+                                                val translated = inlineTranslateText
+                                                if (translated.isNotBlank()) {
+                                                    draftValue = TextFieldValue(translated)
+                                                    viewModel.saveChatDraft(chatJid, translated)
+                                                    inlineAiOriginal = null
                                                 }
-                                                Row(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    horizontalArrangement = Arrangement.End,
-                                                ) {
-                                                    androidx.compose.material3.TextButton(onClick = {
-                                                        inlineTranslateOpen = false
-                                                    }) {
-                                                        Text(
-                                                            stringResource(R.string.composer_ai_undo),
-                                                            color = colors.textSecondary,
-                                                            fontSize = WuppTextSize.BodySmall,
-                                                        )
-                                                    }
-                                                    androidx.compose.material3.TextButton(
-                                                        enabled = !inlineTranslateBusy && inlineTranslateText.isNotBlank(),
-                                                        onClick = {
-                                                            val translated = inlineTranslateText
-                                                            if (translated.isNotBlank()) {
-                                                                draftValue = TextFieldValue(translated)
-                                                                viewModel.saveChatDraft(chatJid, translated)
-                                                                inlineAiOriginal = null
-                                                            }
-                                                            inlineTranslateOpen = false
-                                                        },
-                                                    ) {
-                                                        Text(
-                                                            stringResource(R.string.composer_ai_replace),
-                                                            color = colors.brightGreen,
-                                                            fontSize = WuppTextSize.BodySmall,
-                                                            fontWeight = FontWeight.Medium,
-                                                        )
-                                                    }
-                                                }
-                                            }
-                                        }
+                                                inlineTranslateOpen = false
+                                            },
+                                            modifier = Modifier.fillMaxWidth(),
+                                        )
                 // Sleek Dark Attachment Sheet docked directly beneath the composer
 
                 val trayMotion = MaterialTheme.motionScheme
