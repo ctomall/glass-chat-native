@@ -204,12 +204,7 @@ fun ComposerAiChips(
             AiChip(appString(R.string.composer_ai_replies), Icons.Rounded.AutoAwesome, colors.brightGreen) {
                 onAction(ComposerAiAction.REPLIES)
             }
-            // Translate and Polish need the endpoint; the other two work on the phone.
-            if (configured) {
-                AiChip(appString(R.string.composer_ai_translate), Icons.Rounded.Translate, colors.brightGreen) {
-                    onAction(ComposerAiAction.TRANSLATE)
-                }
-            }
+        // Translate lives on the composer button (文A), so the chip row stays short.
             // Polish only makes sense when there is something to polish.
             if (hasDraft && configured) {
                 AiChip(appString(R.string.composer_ai_polish), Icons.Rounded.AutoAwesome, colors.brightGreen) {

@@ -1,4 +1,9 @@
 # Changelog
+## [0.2.100] - 2026-12-09
+
+### Chat
+- The AI chips keep Summarise and Suggest; Translate lives on the composer button now.
+- The per-message translate chip only appears on messages in another language.
 ## [0.2.99] - 2026-12-09
 
 ### Design

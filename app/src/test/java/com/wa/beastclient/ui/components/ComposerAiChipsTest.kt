@@ -98,7 +98,8 @@ class ComposerAiChipsTest {
 
         compose.onNodeWithText("Suggest").assertExists()
 
-        compose.onNodeWithText("Translate").assertExists()
+        // Translate moved to the composer button, so the chip row no longer repeats it.
+        compose.onNodeWithText("Translate").assertDoesNotExist()
 
         compose.onRoot().captureRoboImage("build/outputs/roborazzi/composer-chips.png")
 
