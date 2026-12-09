@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.95] - 2026-12-09
+
+### Composer
+- The translate panel header names the target language, for example Translate - 中文.
 ## [0.2.94] - 2026-12-09
 
 ### Composer
