@@ -207,7 +207,7 @@ fun OdooThreadScreen(
                     modifier = Modifier.fillMaxWidth().padding(20.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Text(error!!, color = Color(0xFFD96459), fontSize = WuppTextSize.BodySmall)
+                    Text(error!!, color = colors.antiDeleteRed, fontSize = WuppTextSize.BodySmall)
                     Text(
                         appString(R.string.odoo_chats_retry),
                         color = colors.brightGreen,
@@ -287,7 +287,7 @@ fun OdooThreadScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text(message, color = Color(0xFFD96459), fontSize = WuppTextSize.Caption, modifier = Modifier.weight(1f))
+                Text(message, color = colors.antiDeleteRed, fontSize = WuppTextSize.Caption, modifier = Modifier.weight(1f))
                 failedText?.let { retry ->
                     Text(
                         appString(R.string.odoo_send_retry),

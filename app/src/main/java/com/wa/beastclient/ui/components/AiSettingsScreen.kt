@@ -201,7 +201,7 @@ fun AiSettingsScreen(
                             Box(
                                 modifier = Modifier
                                     .size(6.dp)
-                                    .background(if (statusOk) colors.brightGreen else Color(0xFFD96459), CircleShape)
+                                    .background(if (statusOk) colors.brightGreen else colors.antiDeleteRed, CircleShape)
                             )
                             Spacer(Modifier.width(8.dp))
                             Text(message, color = colors.textSecondary, fontSize = WuppTextSize.Caption)
@@ -251,7 +251,7 @@ fun AiSettingsScreen(
                 },
                 modifier = Modifier.align(Alignment.CenterHorizontally),
             ) {
-                Text(appString(R.string.ai_settings_clear), color = Color(0xFFD96459), fontSize = WuppTextSize.BodySmall)
+                Text(appString(R.string.ai_settings_clear), color = colors.antiDeleteRed, fontSize = WuppTextSize.BodySmall)
             }
         }
     }
@@ -349,7 +349,7 @@ fun AiSettingsEntryCard(modifier: Modifier = Modifier) {
         }
     }
 
-    val cardColor = if (colors.isDark) Color(0xFF1A1B1E) else colors.elevatedBar
+    val cardColor = colors.elevatedBar
     Surface(
         shape = RoundedCornerShape(WuppRadius.XLarge),
         color = cardColor,
@@ -475,7 +475,7 @@ private fun ModelPicker(
                         Text(appString(R.string.ai_settings_models_loading), color = colors.textSecondary, fontSize = WuppTextSize.Caption)
                     }
                 }
-                error?.let { Text(it, color = Color(0xFFD96459), fontSize = WuppTextSize.Caption) }
+                error?.let { Text(it, color = colors.antiDeleteRed, fontSize = WuppTextSize.Caption) }
                 options.forEach { id ->
                     Row(
                         modifier = Modifier
