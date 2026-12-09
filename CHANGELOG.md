@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.102] - 2026-12-09
+
+### Composer
+- Tapping translate opens a bar under the input box with the translation, a Translate button and a Replace button, styled like the rest of the app.
 ## [0.2.101] - 2026-12-09
 
 ### Composer

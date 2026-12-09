@@ -2391,8 +2391,8 @@ fun ChatScreen(
             .lastOrNull()?.code.orEmpty()
     }
 
-    // One tap translates straight into the composer; long press opens the drawer instead.
-    var previewTranslate by remember(chatJid) { mutableStateOf(false) }
+    // The translate bar under the composer: translate, look, then Replace if it looks right.
+    var translateBarVisible by remember(chatJid) { mutableStateOf(false) }
     val translateDraft: () -> Unit = {
         val source = draftValue.text
         if (source.isNotBlank() && !inlineTranslateBusy) {
@@ -2411,18 +2411,15 @@ fun ChatScreen(
                     }.getOrNull()
                 }
                 inlineTranslateBusy = false
-                if (!translated.isNullOrBlank()) {
-                    inlineTranslateText = translated
-                    if (previewTranslate) {
-                        inlineTranslateOpen = true
-                    } else {
-                        inlineAiOriginal = source
-                        draftValue = TextFieldValue(translated)
-                        viewModel.saveChatDraft(chatJid, translated)
-                        inlineTranslateOpen = false
-                    }
-                }
+                inlineTranslateText = translated.orEmpty()
             }
+        }
+    }
+    // A stale translation must not sit under a draft the user has since edited.
+    LaunchedEffect(draftValue.text) {
+        val current = draftValue.text
+        if (inlineTranslateText.isNotBlank() && current != inlineTranslateText && current != inlineAiOriginal) {
+            inlineTranslateText = ""
         }
     }
 
@@ -8528,6 +8525,25 @@ fun ChatScreen(
                                                     },
                                             )
                                         }
+                                        if (translateBarVisible && draftValue.text.isNotBlank()) {
+                                            com.wa.beastclient.ui.components.ComposerTranslateBar(
+                                                preview = inlineTranslateText,
+                                                targetLabel = inlineTranslateTarget,
+                                                busy = inlineTranslateBusy,
+                                                failed = !inlineTranslateBusy && inlineTranslateText.isBlank() && translateBarVisible,
+                                                canReplace = inlineTranslateText.isNotBlank(),
+                                                onTranslate = { translateDraft() },
+                                                onReplace = {
+                                                    val translated = inlineTranslateText
+                                                    if (translated.isNotBlank()) {
+                                                        inlineAiOriginal = draftValue.text.ifBlank { inlineAiOriginal }
+                                                        draftValue = TextFieldValue(translated)
+                                                        viewModel.saveChatDraft(chatJid, translated)
+                                                        translateBarVisible = false
+                                                    }
+                                                },
+                                            )
+                                        }
                                         com.wa.beastclient.ui.components.ComposerAiChips(
 
                                             visible = showAiChips,
@@ -8824,11 +8840,13 @@ fun ChatScreen(
                                                 .combinedClickable(
                                                     enabled = draftValue.text.isNotBlank(),
                                                     onClick = {
-                                                        previewTranslate = false
+                                                        translateBarVisible = true
+                                                        inlineTranslateOpen = false
                                                         translateDraft()
                                                     },
                                                     onLongClick = {
-                                                        previewTranslate = true
+                                                        translateBarVisible = false
+                                                        inlineTranslateOpen = true
                                                         translateDraft()
                                                     },
                                                 ),
