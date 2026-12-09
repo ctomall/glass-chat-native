@@ -2375,6 +2375,21 @@ fun ChatScreen(
     var inlineTranslateBusy by remember(chatJid) { mutableStateOf(false) }
     var inlineTranslateText by remember(chatJid) { mutableStateOf("") }
     var inlineTranslateTarget by remember(chatJid) { mutableStateOf("") }
+    // What the other person writes in, so composer translations land in their language.
+    val composerPartnerTag = remember(pagedItems.itemSnapshotList) {
+        val mine = com.wa.beastclient.ui.components.appLanguageCode(
+            com.wa.beastclient.ui.components.effectiveAppLanguage(context),
+        )
+        pagedItems.itemSnapshotList.items
+            .mapNotNull { it }
+            .filter { !it.isFromMe && it.body.isNotBlank() }
+            .takeLast(40)
+            .mapNotNull { item ->
+                com.wa.beastclient.ui.components.LanguageGuess.detect(item.body)
+                    ?.takeIf { guess -> guess.confident && !guess.code.equals(mine, ignoreCase = true) }
+            }
+            .lastOrNull()?.code.orEmpty()
+    }
 
     val density = LocalDensity.current
 
@@ -8499,10 +8514,11 @@ fun ChatScreen(
                                                         if (action == com.wa.beastclient.ui.components.ComposerAiAction.POLISH) {
                                                             com.wa.beastclient.ui.components.GlassxAi.polish(prefs, text)
                                                         } else {
-                                                        val target = com.wa.beastclient.ui.components.translationTargetFor(
-                                                            appLanguageTag = com.wa.beastclient.ui.components.effectiveAppLanguage(context),
-                                                            sourceTag = com.wa.beastclient.ui.components.LanguageGuess.detect(text)?.code.orEmpty(),
-                                                        )
+                                                    val target = com.wa.beastclient.ui.components.sendingTargetFor(
+                                                        appLanguageTag = com.wa.beastclient.ui.components.effectiveAppLanguage(context),
+                                                        draftTag = com.wa.beastclient.ui.components.LanguageGuess.detect(text)?.code.orEmpty(),
+                                                        partnerTag = composerPartnerTag,
+                                                    )
                                                         inlineTranslateTarget = target.displayLabel
                                                             com.wa.beastclient.ui.components.GlassxAi.translateTo(prefs, text, target.promptLabel)
                                                         }
@@ -8779,10 +8795,11 @@ fun ChatScreen(
                                                             inlineTranslateBusy = true
                                                             scope.launch {
                                                                 val prefs = com.wa.beastclient.ui.components.GlassxAi.prefs(context)
-                                                                val target = com.wa.beastclient.ui.components.translationTargetFor(
-                                                                    appLanguageTag = com.wa.beastclient.ui.components.effectiveAppLanguage(context),
-                                                                    sourceTag = com.wa.beastclient.ui.components.LanguageGuess.detect(source)?.code.orEmpty(),
-                                                                )
+                                                    val target = com.wa.beastclient.ui.components.sendingTargetFor(
+                                                        appLanguageTag = com.wa.beastclient.ui.components.effectiveAppLanguage(context),
+                                                        draftTag = com.wa.beastclient.ui.components.LanguageGuess.detect(source)?.code.orEmpty(),
+                                                        partnerTag = composerPartnerTag,
+                                                    )
                                                                 inlineTranslateTarget = target.displayLabel
                                                                 inlineTranslateText = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                                                                     runCatching {
