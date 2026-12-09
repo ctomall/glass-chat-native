@@ -84,6 +84,11 @@ fun MessageAiTranslationLine(
         }
     }
 
+    // No chip when the bubble is already in the reader language.
+    if (!showsBubbleTranslate(effectiveAppLanguage(context), com.wa.beastclient.ui.components.LanguageGuess.detect(text)?.code.orEmpty())) {
+        return
+    }
+
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         when (val current = state) {
             is AiLineState.Idle -> {

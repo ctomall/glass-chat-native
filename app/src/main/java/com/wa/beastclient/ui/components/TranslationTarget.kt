@@ -89,3 +89,12 @@ internal fun sendingTargetFor(appLanguageTag: String, draftTag: String, partnerT
         ?: target.replaceFirstChar { it.uppercase(Locale.ROOT) }.let { it to it }
     return TranslationTarget(promptLabel = prompt, displayLabel = display)
 }
+/**
+ * The per-message translate chip is only useful when the bubble is not already
+ * in the reader's language; otherwise it just adds noise to every message.
+ */
+internal fun showsBubbleTranslate(appLanguageTag: String, sourceTag: String): Boolean {
+    val source = base(sourceTag)
+    if (source.isBlank()) return true
+    return source != appLanguageCode(appLanguageTag)
+}
