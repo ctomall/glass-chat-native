@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.97] - 2026-12-09
+
+### Composer
+- The translate drawer is now a proper component with the attachment-tray look: rounded sheet, preview tile, and Undo/Replace pills.
 ## [0.2.96] - 2026-12-09
 
 ### AI translation
