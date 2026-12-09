@@ -8170,6 +8170,7 @@ fun ChatScreen(
                                                 keyboardController?.hide()
 
                                                 showAttachTray = true
+                                                                            inlineTranslateOpen = false
 
                                             }
 
@@ -8769,6 +8770,8 @@ fun ChatScreen(
                                                     onClick = {
                                                         if (draftValue.text.isBlank()) return@IconButton
                                                         inlineTranslateOpen = true
+                                                        showAttachTray = false
+                                                        showEmojiPicker = false
                                                         if (inlineTranslateText.isBlank() && !inlineTranslateBusy) {
                                                             val source = draftValue.text
                                                             inlineTranslateBusy = true

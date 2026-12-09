@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.94] - 2026-12-09
+
+### Composer
+- Opening the translate panel closes the attachment tray and the emoji picker, so the two never stack.
 ## [0.2.93] - 2026-12-09
 
 ### Composer
