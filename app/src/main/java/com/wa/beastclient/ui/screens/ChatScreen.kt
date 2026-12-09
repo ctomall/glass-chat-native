@@ -2374,6 +2374,7 @@ fun ChatScreen(
     var inlineTranslateOpen by remember(chatJid) { mutableStateOf(false) }
     var inlineTranslateBusy by remember(chatJid) { mutableStateOf(false) }
     var inlineTranslateText by remember(chatJid) { mutableStateOf("") }
+    var inlineTranslateTarget by remember(chatJid) { mutableStateOf("") }
 
     val density = LocalDensity.current
 
@@ -8498,10 +8499,11 @@ fun ChatScreen(
                                                         if (action == com.wa.beastclient.ui.components.ComposerAiAction.POLISH) {
                                                             com.wa.beastclient.ui.components.GlassxAi.polish(prefs, text)
                                                         } else {
-                                                            val target = com.wa.beastclient.ui.components.translationTargetFor(
-                                                                appLanguageTag = com.wa.beastclient.ui.components.effectiveAppLanguage(context),
-                                                                sourceTag = com.wa.beastclient.ui.components.LanguageGuess.detect(text)?.code.orEmpty(),
-                                                            )
+                                                        val target = com.wa.beastclient.ui.components.translationTargetFor(
+                                                            appLanguageTag = com.wa.beastclient.ui.components.effectiveAppLanguage(context),
+                                                            sourceTag = com.wa.beastclient.ui.components.LanguageGuess.detect(text)?.code.orEmpty(),
+                                                        )
+                                                        inlineTranslateTarget = target.displayLabel
                                                             com.wa.beastclient.ui.components.GlassxAi.translateTo(prefs, text, target.promptLabel)
                                                         }
                                                     }.getOrNull()
@@ -8781,6 +8783,7 @@ fun ChatScreen(
                                                                     appLanguageTag = com.wa.beastclient.ui.components.effectiveAppLanguage(context),
                                                                     sourceTag = com.wa.beastclient.ui.components.LanguageGuess.detect(source)?.code.orEmpty(),
                                                                 )
+                                                                inlineTranslateTarget = target.displayLabel
                                                                 inlineTranslateText = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                                                                     runCatching {
                                                                         com.wa.beastclient.ui.components.GlassxAi.translateTo(prefs, source, target.promptLabel)
