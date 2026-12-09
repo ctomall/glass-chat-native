@@ -248,7 +248,7 @@ fun OdooChatsScreen(
                 modifier = Modifier.fillMaxWidth().padding(20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text(error!!, color = Color(0xFFD96459), fontSize = WuppTextSize.BodySmall)
+                Text(error!!, color = colors.antiDeleteRed, fontSize = WuppTextSize.BodySmall)
                 Text(
                     appString(R.string.odoo_chats_retry),
                     color = colors.brightGreen,
@@ -326,7 +326,7 @@ private fun FilterPill(
 @Composable
 private fun ChatRow(
 chat: OdooBridge.Chat, colors: com.wa.beastclient.ui.theme.WaColors, onClick: () -> Unit) {
-    val cardColor = if (colors.isDark) Color(0xFF1A1B1E) else colors.elevatedBar
+    val cardColor = colors.elevatedBar
     Surface(
         shape = RoundedCornerShape(WuppRadius.XLarge),
         color = cardColor,

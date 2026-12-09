@@ -156,7 +156,7 @@ fun MessageAiTranslationLine(
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
                         appString(R.string.chat_ai_translate_failed),
-                        color = Color(0xFFD96459),
+                        color = colors.antiDeleteRed,
                         fontSize = WuppTextSize.Caption,
                         modifier = Modifier.padding(start = 2.dp),
                     )

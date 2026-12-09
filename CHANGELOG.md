@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.99] - 2026-12-09
+
+### Design
+- The added screens now take their colours from the app theme, so error text and cards follow every palette instead of two fixed shades.
 ## [0.2.98] - 2026-12-09
 
 ### Composer

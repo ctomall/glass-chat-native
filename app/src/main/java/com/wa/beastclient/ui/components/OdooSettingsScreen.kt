@@ -181,7 +181,7 @@ fun OdooSettingsScreen(
                             Box(
                                 modifier = Modifier
                                     .size(6.dp)
-                                    .background(if (statusOk) colors.brightGreen else Color(0xFFD96459), CircleShape)
+                                    .background(if (statusOk) colors.brightGreen else colors.antiDeleteRed, CircleShape)
                             )
                             Spacer(Modifier.width(8.dp))
                             Text(message, color = colors.textSecondary, fontSize = WuppTextSize.Caption)
@@ -210,7 +210,7 @@ fun OdooSettingsScreen(
                 },
                 modifier = Modifier.align(Alignment.CenterHorizontally),
             ) {
-                Text(appString(R.string.odoo_settings_clear), color = Color(0xFFD96459), fontSize = WuppTextSize.BodySmall)
+                Text(appString(R.string.odoo_settings_clear), color = colors.antiDeleteRed, fontSize = WuppTextSize.BodySmall)
             }
         }
     }
@@ -296,7 +296,7 @@ fun OdooBridgeEntryCard(modifier: Modifier = Modifier) {
         }
     }
 
-    val cardColor = if (colors.isDark) Color(0xFF1A1B1E) else colors.elevatedBar
+    val cardColor = colors.elevatedBar
     Surface(
         shape = RoundedCornerShape(WuppRadius.XLarge),
         color = cardColor,

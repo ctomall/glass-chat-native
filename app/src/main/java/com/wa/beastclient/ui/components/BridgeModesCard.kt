@@ -41,7 +41,7 @@ fun BridgeModesCard(
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalWaColors.current
-    val cardColor = if (colors.isDark) Color(0xFF1A1B1E) else colors.elevatedBar
+    val cardColor = colors.elevatedBar
     val localReady = localJid.isNotBlank()
     androidx.compose.material3.Surface(
         shape = RoundedCornerShape(WuppRadius.XLarge),
