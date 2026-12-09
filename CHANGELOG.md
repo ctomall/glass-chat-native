@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.101] - 2026-12-09
+
+### Composer
+- Tap the translate button to translate the draft straight into the input box, with Undo. Long press still opens the drawer for a look first.
 ## [0.2.100] - 2026-12-09
 
 ### Chat

@@ -2391,6 +2391,41 @@ fun ChatScreen(
             .lastOrNull()?.code.orEmpty()
     }
 
+    // One tap translates straight into the composer; long press opens the drawer instead.
+    var previewTranslate by remember(chatJid) { mutableStateOf(false) }
+    val translateDraft: () -> Unit = {
+        val source = draftValue.text
+        if (source.isNotBlank() && !inlineTranslateBusy) {
+            inlineTranslateBusy = true
+            scope.launch {
+                val prefs = com.wa.beastclient.ui.components.GlassxAi.prefs(context)
+                val target = com.wa.beastclient.ui.components.sendingTargetFor(
+                    appLanguageTag = com.wa.beastclient.ui.components.effectiveAppLanguage(context),
+                    draftTag = com.wa.beastclient.ui.components.LanguageGuess.detect(source)?.code.orEmpty(),
+                    partnerTag = composerPartnerTag,
+                )
+                inlineTranslateTarget = target.displayLabel
+                val translated = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    runCatching {
+                        com.wa.beastclient.ui.components.GlassxAi.translateTo(prefs, source, target.promptLabel)
+                    }.getOrNull()
+                }
+                inlineTranslateBusy = false
+                if (!translated.isNullOrBlank()) {
+                    inlineTranslateText = translated
+                    if (previewTranslate) {
+                        inlineTranslateOpen = true
+                    } else {
+                        inlineAiOriginal = source
+                        draftValue = TextFieldValue(translated)
+                        viewModel.saveChatDraft(chatJid, translated)
+                        inlineTranslateOpen = false
+                    }
+                }
+            }
+        }
+    }
+
     val density = LocalDensity.current
 
     val maxLandscapeDockDp = (LocalConfiguration.current.screenHeightDp * 0.48f).dp
@@ -8782,45 +8817,39 @@ fun ChatScreen(
 
                                 val fabMotion = MaterialTheme.motionScheme
 
-                                            Box {
-                                                IconButton(
+                                        Box(
+                                            modifier = Modifier
+                                                .size(34.dp)
+                                                .clip(androidx.compose.foundation.shape.CircleShape)
+                                                .combinedClickable(
                                                     enabled = draftValue.text.isNotBlank(),
                                                     onClick = {
-                                                        if (draftValue.text.isBlank()) return@IconButton
-                                                        inlineTranslateOpen = true
-                                                        showAttachTray = false
-                                                        showEmojiPicker = false
-                                                        if (inlineTranslateText.isBlank() && !inlineTranslateBusy) {
-                                                            val source = draftValue.text
-                                                            inlineTranslateBusy = true
-                                                            scope.launch {
-                                                                val prefs = com.wa.beastclient.ui.components.GlassxAi.prefs(context)
-                                                    val target = com.wa.beastclient.ui.components.sendingTargetFor(
-                                                        appLanguageTag = com.wa.beastclient.ui.components.effectiveAppLanguage(context),
-                                                        draftTag = com.wa.beastclient.ui.components.LanguageGuess.detect(source)?.code.orEmpty(),
-                                                        partnerTag = composerPartnerTag,
-                                                    )
-                                                                inlineTranslateTarget = target.displayLabel
-                                                                inlineTranslateText = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                                                                    runCatching {
-                                                                        com.wa.beastclient.ui.components.GlassxAi.translateTo(prefs, source, target.promptLabel)
-                                                                    }.getOrDefault("")
-                                                                }
-                                                                inlineTranslateBusy = false
-                                                            }
-                                                        }
+                                                        previewTranslate = false
+                                                        translateDraft()
                                                     },
-                                                    modifier = Modifier.size(34.dp),
-                                                ) {
-                                                    Icon(
-                                                        imageVector = Icons.Rounded.Translate,
-                                                        contentDescription = stringResource(R.string.chat_ai_translate_action),
-                                                        tint = if (draftValue.text.isNotBlank()) colors.brightGreen
-                                                        else colors.textSecondary.copy(alpha = 0.5f),
-                                                        modifier = Modifier.size(21.dp),
-                                                    )
-                                                }
+                                                    onLongClick = {
+                                                        previewTranslate = true
+                                                        translateDraft()
+                                                    },
+                                                ),
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            if (inlineTranslateBusy) {
+                                                CircularProgressIndicator(
+                                                    Modifier.size(18.dp),
+                                                    strokeWidth = 1.6.dp,
+                                                    color = colors.brightGreen,
+                                                )
+                                            } else {
+                                                Icon(
+                                                    imageVector = Icons.Rounded.Translate,
+                                                    contentDescription = stringResource(R.string.chat_ai_translate_action),
+                                                    tint = if (draftValue.text.isNotBlank()) colors.brightGreen
+                                                    else colors.textSecondary.copy(alpha = 0.5f),
+                                                    modifier = Modifier.size(21.dp),
+                                                )
                                             }
+                                        }
                                 AnimatedContent(
 
                                     targetState = hasDraftText,
@@ -9438,10 +9467,10 @@ fun ChatScreen(
                         onUndo = { inlineTranslateOpen = false },
                         onReplace = {
                             val translated = inlineTranslateText
+                            inlineAiOriginal = draftValue.text.ifBlank { inlineAiOriginal }
                             if (translated.isNotBlank()) {
                                 draftValue = TextFieldValue(translated)
                                 viewModel.saveChatDraft(chatJid, translated)
-                                inlineAiOriginal = null
                             }
                             inlineTranslateOpen = false
                         },
